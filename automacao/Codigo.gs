@@ -25,7 +25,7 @@ const PLANILHA_ID = '1mfjpQeJc7Ups1gChC6-SFkMr9QYvu3PmGBIlqY7YkBo'; // planilha 
 const WHATS_CHARLOTTE = '5519989278989';
 const ENDERECO = 'R. Hilário Magro Junior, 113, Bosque, Campinas';
 // Mensagem que já vem escrita no botão de WhatsApp. Os campos entre chaves são preenchidos sozinhos.
-const MSG_WHATS = 'Oi, {nome}. Aqui é a Charlotte, do DVÄRA. Recebi a confirmação da sua Sessão Panorama para {dia}, às {hora}, {local}. Já estou com as suas respostas do Mapeamento. {lembrete} Qualquer coisa, é só me chamar aqui. Até lá.';
+const MSG_WHATS = 'Oi, {nome}. Aqui é a Charlotte, do DVÄRA. Recebi a confirmação da sua {sessao} para {dia}, às {hora}, {local}. Já estou com as suas respostas do Mapeamento. {lembrete} Qualquer coisa, é só me chamar aqui. Até lá.';
 const MSG_WHATS_SEM_DATA = 'Oi, {nome}. Aqui é a Charlotte, do DVÄRA. Recebi a confirmação do seu pagamento. Já estou com as suas respostas do Mapeamento. Qualquer coisa, é só me chamar aqui.';
 // ========================
 
@@ -198,7 +198,7 @@ function enviarLembretes() {
       aba.getRange(i + 2, 9, 1, 3).setValues([[agenda.dia + ' ' + agenda.hora + ' · ' + agenda.localCurto, agenda.inicio, novo || '']]);
       if (!novo || novo > agora) continue;
     }
-    lembrarCliente_({ nome: l[3], email: email, agenda: agenda });
+    lembrarCliente_({ nome: l[3], email: email, agenda: agenda, sessao: nomeSessao_(l[2]) });
     aba.getRange(i + 2, 12).setValue(formatar_(agora, 'dd/MM/yyyy HH:mm'));
   }
 }
@@ -211,10 +211,10 @@ function lembrarCliente_(x) {
   const local = a.presencial
     ? 'Vai ser presencial, na ' + esc_(ENDERECO) + '.'
     : 'Vai ser online, pelo Zoom.' + (a.link ? ' O link: <a href="' + a.link + '">' + a.link + '</a>' : '');
-  const confirma = 'Oi, Charlotte. Confirmo a minha Sessão Panorama de ' + a.dia + ', às ' + a.hora + '.';
+  const confirma = 'Oi, Charlotte. Confirmo a minha ' + x.sessao + ' de ' + a.dia + ', às ' + a.hora + '.';
   const html =
     '<p>Oi, ' + esc_(primeiro) + '.</p>' +
-    '<p>Passando pra lembrar da sua Sessão Panorama: ' + quando + '.</p>' +
+    '<p>Passando pra lembrar da sua ' + x.sessao + ': ' + quando + '.</p>' +
     '<p>' + local + '</p>' +
     '<p>Me confirma que está tudo certo? É só tocar no botão.</p>' +
     '<p><a href="https://wa.me/' + WHATS_CHARLOTTE + '?text=' + encodeURIComponent(confirma) +
@@ -222,7 +222,7 @@ function lembrarCliente_(x) {
     '<p>Se precisar falar comigo antes, é pelo mesmo WhatsApp.' +
     (hoje ? '' : ' Se precisar remarcar, me avise ainda hoje.') + '</p>' +
     '<p>Charlotte · DVÄRA</p>';
-  MailApp.sendEmail({ to: x.email, subject: 'Lembrete: sua Sessão Panorama ' + (hoje ? 'é hoje, às ' + a.hora : 'é amanhã, às ' + a.hora),
+  MailApp.sendEmail({ to: x.email, subject: 'Lembrete: sua ' + x.sessao + ' ' + (hoje ? 'é hoje, às ' + a.hora : 'é amanhã, às ' + a.hora),
     htmlBody: html, name: 'Charlotte · DVÄRA', replyTo: EMAIL_AVISO });
 }
 
@@ -234,7 +234,7 @@ function enviarResumo_(x) {
     (formatar_(x.agenda.inicio, 'yyyy-MM-dd') === formatar_(new Date(), 'yyyy-MM-dd') ? '3 horas antes' : '24 horas antes') +
     ', chega no seu e-mail um lembrete pra você confirmar.';
   const texto = (x.agenda ? MSG_WHATS : MSG_WHATS_SEM_DATA)
-    .replace('{nome}', primeiro).replace('{dia}', x.agenda ? x.agenda.dia : '').replace('{hora}', x.agenda ? x.agenda.hora : '')
+    .replace('{nome}', primeiro).replace('{sessao}', nomeSessao_(x.produto)).replace('{dia}', x.agenda ? x.agenda.dia : '').replace('{hora}', x.agenda ? x.agenda.hora : '')
     .replace('{local}', x.agenda ? x.agenda.localFrase : '').replace('{lembrete} ', aviso ? aviso.charAt(0).toUpperCase() + aviso.slice(1) + ' ' : '');
   const numero = foneWhats_(x.whats);
   const botao = numero
@@ -267,6 +267,12 @@ function aba_(nome, cab) {
   let aba = planilha.getSheetByName(nome);
   if (!aba) { aba = planilha.insertSheet(nome); aba.appendRow(cab); aba.setFrozenRows(1); }
   return aba;
+}
+function nomeSessao_(produto) {
+  const p = String(produto || '');
+  if (/espelho/i.test(p)) return 'Sessão Espelho';
+  if (/panorama/i.test(p)) return 'Sessão Panorama';
+  return p || 'sessão';
 }
 function ultimosDigitos_(t) { const d = String(t || '').replace(/\D/g, ''); return d.length >= 8 ? d.slice(-8) : ''; }
 function foneWhats_(t) { let d = String(t || '').replace(/\D/g, ''); if (!d) return ''; if (d.length <= 11) d = '55' + d; return d; }

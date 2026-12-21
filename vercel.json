@@ -1,5 +1,5 @@
 {
   "framework": null,
-  "buildCommand": "mkdir -p dist && cp index.html dist/",
+  "buildCommand": "mkdir -p dist && cp index.html espelho.html dist/ && cp -r assets dist/",
   "outputDirectory": "dist"
 }
