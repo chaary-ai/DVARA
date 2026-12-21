@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sessão Espelho · DVÄRA</title>
+<meta name="description" content="Leitura de Tarô Zen de Osho, ao vivo, online ou presencial em Campinas. Uma hora e, em até 24 horas, um PDF com a leitura completa.">
+<style>
+  :root{
+    --bg:#0a0908; --paper:#e8e4dc; --ink:#16130f; --gold:#9d86c9; --gold-soft:#c3b3e0;
+    --accent-deep:#7a3b3b;
+    --serif:'Cormorant Garamond',Georgia,serif; --display:'Cinzel',Georgia,serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--bg);color:var(--paper);font-family:var(--serif);min-height:100vh}
+  .wrap{max-width:680px;margin:0 auto;padding:48px 28px 96px}
+  .progress{position:fixed;top:0;left:0;right:0;height:3px;background:rgba(255,255,255,.08);z-index:50}
+  .progress>div{height:100%;background:var(--gold);width:0;transition:width .4s ease}
+  h1,h2{font-family:var(--display);font-weight:500;letter-spacing:.08em}
+  h1{font-size:clamp(1.6rem,4vw,2.2rem);text-align:center;margin-bottom:28px;color:var(--gold-soft)}
+  .card{background:transparent;border:none}
+  .abertura p{font-size:1.15rem;line-height:1.75;margin-bottom:1.2em;color:#e8e0d2}
+  .abertura .aviso{font-style:italic;color:var(--gold-soft)}
+  .btn{display:inline-block;margin-top:24px;padding:16px 44px;border:1px solid var(--gold);
+    background:transparent;color:var(--gold-soft);font-family:var(--display);font-size:.85rem;
+    letter-spacing:.25em;cursor:pointer;transition:all .3s;text-transform:uppercase}
+  .btn:hover{background:var(--gold);color:var(--bg)}
+  .btn:disabled{opacity:.3;cursor:not-allowed}
+  .q-num{font-family:var(--display);font-size:.75rem;letter-spacing:.3em;color:var(--gold);margin-bottom:16px}
+  .q-text{font-size:1.35rem;line-height:1.5;margin-bottom:32px;color:#f4efe6}
+  .opcao{display:block;width:100%;text-align:left;padding:18px 20px;margin-bottom:12px;
+    background:transparent;border:1px solid rgba(195,179,224,.25);color:#e8e0d2;
+    font-family:var(--serif);font-size:1.05rem;line-height:1.5;cursor:pointer;transition:all .25s}
+  .opcao:hover{border-color:var(--gold);background:rgba(157,134,201,.08)}
+  .opcao.sel{border-color:var(--gold);background:rgba(157,134,201,.15)}
+  textarea{width:100%;background:transparent;border:1px solid rgba(195,179,224,.35);color:#f4efe6;
+    font-family:var(--serif);font-size:1.1rem;padding:16px;min-height:90px;resize:vertical}
+  textarea:focus{outline:none;border-color:var(--gold)}
+  .leitura{background:rgba(244,239,230,.03);border:1px solid rgba(195,179,224,.2);padding:40px 32px}
+  .leitura h2{color:var(--gold-soft);font-size:1.05rem;letter-spacing:.2em;margin:32px 0 16px;text-transform:uppercase}
+  .leitura h2:first-child{margin-top:0}
+  .leitura p{font-size:1.12rem;line-height:1.8;margin-bottom:1.1em;color:#ece5d8}
+  .leitura .citacao{font-style:italic;color:var(--gold-soft);border-left:2px solid var(--gold);padding-left:16px;margin:20px 0}
+  .panorama{margin-top:48px;border:1px solid var(--gold);padding:36px 28px;text-align:center}
+  .panorama h3{font-family:var(--display);color:var(--gold-soft);letter-spacing:.15em;font-size:1.3rem;margin-bottom:6px}
+  .panorama .info{font-family:var(--display);font-size:.8rem;letter-spacing:.2em;color:var(--gold);margin-bottom:24px}
+  .panorama p{font-size:1.05rem;line-height:1.7;color:#e8e0d2;text-align:left;margin-bottom:16px}
+  .panorama .confianca{font-style:italic;color:var(--gold-soft);text-align:center;margin-top:20px}
+  .formato-btns{display:flex;gap:12px;justify-content:center;margin:24px 0}
+  .formato-btns .btn{margin-top:0;padding:12px 32px}
+  .formato-btns .btn.sel{background:var(--gold);color:var(--bg)}
+  #calendly-inline{min-height:620px;margin:24px 0;background:rgba(255,255,255,.02)}
+  .hidden{display:none}
+  .panorama .instr{font-size:1rem;color:#cfc6b6;text-align:center;margin:8px 0 0}
+  .panorama .cancel{font-size:.9rem;color:#a89c88;text-align:center;margin-top:12px}
+  .fade{animation:fade .6s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .footer-note{margin-top:40px;font-size:.85rem;color:#8a7f6d;text-align:center;font-style:italic}
+
+  .campo{display:block;width:100%;background:transparent;border:1px solid rgba(195,179,224,.35);color:#f4efe6;font-family:var(--serif);font-size:1.05rem;padding:14px 16px;margin-bottom:12px}
+  .campo:focus{outline:none;border-color:var(--gold)}
+  .lgpd{display:flex;gap:10px;align-items:flex-start;font-size:.95rem;line-height:1.5;color:#cfc6b6;margin:8px 0 4px;text-align:left}
+  .lgpd input{margin-top:4px;accent-color:#9d86c9}
+  .selo{font-family:var(--display);letter-spacing:.2em;font-size:1rem;color:var(--paper);border:1px solid var(--gold);padding:14px 16px;text-align:center;margin-bottom:32px}
+</style>
+<style>
+  .capa{width:100%;display:block;margin:0 0 32px;border:1px solid rgba(195,179,224,.2)}
+  .sub{font-size:1.2rem;line-height:1.6;text-align:center;color:#e8e0d2;margin-bottom:8px}
+  .meta{font-family:var(--display);font-size:.8rem;letter-spacing:.2em;color:var(--gold);text-align:center;margin-bottom:40px}
+  .leitura ul{margin:0 0 1.1em 1.2em}
+  .leitura li{font-size:1.08rem;line-height:1.7;color:#ece5d8;margin-bottom:.5em}
+  .links{text-align:center;margin-top:40px}
+  .links a{display:block;color:var(--gold-soft);font-size:1.05rem;margin:12px 0}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+</head><body><div class="wrap">
+<img class="capa" src="assets/capa-espelho.jpg" alt="Sessão Espelho">
+<h1>SESSÃO ESPELHO</h1>
+<p class="sub">Uma leitura de Tarô Zen de Osho, ao vivo, pra trazer clareza sobre um assunto só.</p>
+<p class="meta">1 HORA · ONLINE OU PRESENCIAL EM CAMPINAS · R$ 333</p>
+
+<div class="leitura">
+<h2>Quando a cabeça já não resolve</h2>
+<p>Tem decisão que fica parada meses. Você pensa, pergunta pra todo mundo, faz lista de prós e contras, e continua no mesmo lugar. Tem relação que você não consegue ler: um dia parece uma coisa, no outro parece outra. E tem momento em que tudo pede uma direção e nada aponta pra ela.</p>
+
+<h2>O que é</h2>
+<p>É o lado místico do DVÄRA: um atendimento com a bruxa. O Tarô Zen de Osho olha pro agora: o que está acontecendo dentro de você diante dessa questão, o que você está segurando e o que está pedindo passagem. A tiragem é feita na sua frente, conectada ao seu campo vibracional, e a leitura de cada carta acontece ali mesmo, ao vivo.</p>
+
+<h2>Como funciona</h2>
+<p>Na hora de agendar, você me conta o que quer explorar. Eu escolho a disposição de cartas que melhor responde à sua pergunta, preparo o meu campo pra me conectar com o seu e faço a leitura ao vivo com você.</p>
+<ul>
+<li><b>Diamante:</b> cinco cartas pra clarear uma questão específica, mostrando o que pesa por dentro, o que pesa por fora e o caminho.</li>
+<li><b>Chave:</b> oito cartas pra trazer à luz o que está escondido, mostrando o que você reprime e o que o seu espírito pede.</li>
+<li><b>Pássaro em Voo:</b> sete cartas sobre o seu momento presente, mostrando o medo que segura o voo, o que te sustenta e o novo nível de consciência que espera por você.</li>
+<li><b>Relacionamento:</b> quatro cartas sobre a dinâmica entre você e outra pessoa, mostrando a essência da relação e os desafios dela.</li>
+<li><b>Espelho das relações:</b> pra enxergar o que uma relação reflete sobre você.</li>
+<li><b>Paradoxo:</b> três cartas, mostrando como você está agora, o que te trouxe até aqui e a chave pra entender essa passagem.</li>
+<li><b>Cruz Celta:</b> dez cartas, a leitura mais completa de uma situação.</li>
+</ul>
+
+<h2>Com o que você sai</h2>
+<p>Na hora, a leitura direta de cada carta e clareza sobre a questão que te trouxe. Em até 24 horas depois da sessão, você recebe um PDF detalhado e profundo, mostrando como as cartas, juntas, falam do seu momento, sempre direcionado ao que você me pediu pra olhar.</p>
+<p>Se quiser, uma vela ritualística moldada à mão depois da leitura, com o que o seu campo pediu: R$ 120, frete incluso.</p>
+
+<h2>Pra quem é</h2>
+<p>Pra quem não quer entrar em processo agora, mas precisa enxergar uma questão específica com mais nitidez.</p>
+</div>
+
+<div class="panorama">
+<h3>SESSÃO ESPELHO</h3>
+<div class="info">R$ 333 · 1 HORA · ONLINE OU PRESENCIAL EM CAMPINAS</div>
+<p class="instr">Escolha o dia e o horário na agenda.</p>
+<div id="calendly-inline"></div>
+<button class="btn" id="btn-agendar" onclick="pagar()" disabled>CONFIRMAR MINHA SESSÃO</button>
+<p class="cancel">Cancelamento ou remarcação sem custo até 24 horas antes do horário agendado.</p>
+</div>
+
+<div class="links">
+<a href="index.html">Quer entender o seu momento como um todo? Faça o Mapeamento</a>
+<a href="https://wa.me/5519989278989?text=Oi%2C%20Charlotte.%20Gostaria%20de%20saber%20mais%20sobre%20a%20encomenda%20de%20velas." target="_blank" rel="noopener">Quer uma vela? Fale comigo</a>
+</div>
+<div class="footer-note">A leitura de Tarô é um atendimento místico e não substitui avaliação médica ou psicológica.</div>
+</div>
+<script src="https://assets.calendly.com/assets/external/widget.js" async></script>
+<script>
+// ===== CONFIGURAÇÃO =====
+const CALENDLY_URL='https://calendly.com/dvara-medicinaviva/sessao-espelho';
+const TICTO_URL='https://pay.ticto.com.br/SEU-CHECKOUT-ESPELHO';
+// ========================
+function abrirAgenda(t){ t=t||0; const box=document.getElementById('calendly-inline');
+  const url=CALENDLY_URL+'?hide_gdpr_banner=1&primary_color=9d86c9';
+  if(window.Calendly&&Calendly.initInlineWidget){ box.innerHTML=''; Calendly.initInlineWidget({url:url,parentElement:box}); return; }
+  if(t<10){ setTimeout(()=>abrirAgenda(t+1),500); return; }
+  box.innerHTML='<p style="text-align:center;padding:24px">Não foi possível carregar a agenda aqui. <a style="color:#c3b3e0" href="'+url+'" target="_blank" rel="noopener">Abrir a agenda em outra aba</a></p>';
+}
+window.addEventListener('message',e=>{ if(e.data&&e.data.event==='calendly.event_scheduled'){ document.getElementById('btn-agendar').disabled=false; } });
+function pagar(){ window.location.href=TICTO_URL; }
+abrirAgenda();
+</script>
+</body></html>
