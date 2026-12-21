@@ -21,6 +21,7 @@ const EMAIL_AVISO = 'dvara.medicinaviva@gmail.com';
 const AVISAR_CADA_MAPEAMENTO = true;  // true = também manda e-mail a cada Mapeamento concluído
 const CALENDLY_USER = 'https://api.calendly.com/users/1664ff87-f9d2-4779-aa27-6c228bc410ca';
 const FUSO = 'America/Sao_Paulo';
+const PLANILHA_ID = '1mfjpQeJc7Ups1gChC6-SFkMr9QYvu3PmGBIlqY7YkBo'; // planilha DVÄRA · Mapeamentos
 const WHATS_CHARLOTTE = '5519989278989';
 const ENDERECO = 'R. Hilário Magro Junior, 113, Bosque, Campinas';
 // Mensagem que já vem escrita no botão de WhatsApp. Os campos entre chaves são preenchidos sozinhos.
@@ -262,7 +263,7 @@ function lerCorpo_(e) {
   try { return JSON.parse(bruto || '{}'); } catch (_) { return (e && e.parameter) || {}; }
 }
 function aba_(nome, cab) {
-  const planilha = SpreadsheetApp.getActiveSpreadsheet();
+  const planilha = SpreadsheetApp.openById(PLANILHA_ID);
   let aba = planilha.getSheetByName(nome);
   if (!aba) { aba = planilha.insertSheet(nome); aba.appendRow(cab); aba.setFrozenRows(1); }
   return aba;

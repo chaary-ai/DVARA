@@ -12,7 +12,7 @@ Enquanto `AUTOMACAO_URL` não começar com `https`, o quiz funciona normalmente 
 
 ## 2. Automação (Google Apps Script)
 
-1. Na planilha **DVÄRA · Mapeamentos**, abra **Extensões > Apps Script**.
+1. Em script.google.com, crie um projeto novo ("DVÄRA · Automação"). O código já aponta para a planilha **DVÄRA · Mapeamentos** pelo ID dela.
 2. Apague o que estiver no editor, cole o conteúdo de `automacao/Codigo.gs` e salve.
 3. Em **Configurações do projeto** (engrenagem) > **Propriedades do script**, crie:
    - `TICTO_TOKEN`: o token que a Ticto mostra na tela de webhook.
