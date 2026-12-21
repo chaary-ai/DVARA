@@ -272,6 +272,10 @@ function nomeSessao_(produto) {
   const p = String(produto || '');
   if (/espelho/i.test(p)) return 'Sessão Espelho';
   if (/panorama/i.test(p)) return 'Sessão Panorama';
+  if (/reset/i.test(p)) return 'sessão do DVÄRA Reset';
+  if (/medicina/i.test(p)) return 'sessão de Medicina a Seco';
+  if (/descida/i.test(p)) return 'sessão de Descida para Si';
+  if (/expans/i.test(p)) return 'sessão de Expansão a Seco';
   return p || 'sessão';
 }
 function ultimosDigitos_(t) { const d = String(t || '').replace(/\D/g, ''); return d.length >= 8 ? d.slice(-8) : ''; }
