@@ -1,0 +1,30 @@
+# Configuração
+
+## 1. Links do quiz (topo do script no `index.html`)
+
+```
+const CALENDLY_URL='https://calendly.com/dvara-medicinaviva/sessao-panorama';
+const TICTO_URL='https://pay.ticto.com.br/SEU-CHECKOUT';      // link de checkout da Sessão Panorama
+const AUTOMACAO_URL='COLE-AQUI-A-URL-DO-APPS-SCRIPT';         // termina em /exec
+```
+
+Enquanto `AUTOMACAO_URL` não começar com `https`, o quiz funciona normalmente e só não envia os dados.
+
+## 2. Automação (Google Apps Script)
+
+1. Na planilha **DVÄRA · Mapeamentos**, abra **Extensões > Apps Script**.
+2. Apague o que estiver no editor, cole o conteúdo de `automacao/Codigo.gs` e salve.
+3. Em **Configurações do projeto** (engrenagem) > **Propriedades do script**, crie:
+   - `TICTO_TOKEN`: o token que a Ticto mostra na tela de webhook.
+   - `CALENDLY_TOKEN`: um token de acesso pessoal do Calendly (Integrações > API e webhooks).
+4. Escolha a função `testarMapeamento` e clique em **Executar**. Na primeira vez o Google pede autorização: aceite. Deve aparecer uma aba **Mapeamentos** com uma linha de teste.
+5. Rode `testarPagamento`. Deve chegar um e-mail "Pagamento aprovado" em dvara.medicinaviva@gmail.com. Depois apague as linhas de teste.
+6. **Implantar > Nova implantação > Tipo: App da Web.** Executar como: **eu**. Quem pode acessar: **qualquer pessoa**. Copie a URL que termina em `/exec`.
+7. Cole essa URL em `AUTOMACAO_URL` no `index.html`.
+8. Na Ticto, em **Tictools > Webhook**, cadastre a mesma URL para o produto Sessão Panorama (e para o Espelho, se quiser o aviso dele também).
+
+Quando mudar o código depois, faça **Implantar > Gerenciar implantações > editar > Nova versão**. Assim a URL continua a mesma.
+
+## 3. Calendly
+
+O evento **Sessão Panorama** precisa ter três perguntas, nesta ordem: WhatsApp, Resultado do Mapeamento, Formato. O quiz preenche as três sozinho.
