@@ -5,7 +5,7 @@
 ```
 const CALENDLY_URL='https://calendly.com/dvara-medicinaviva/sessao-panorama';
 const TICTO_URL='https://pay.ticto.com.br/SEU-CHECKOUT';      // link de checkout da Sessão Panorama
-const AUTOMACAO_URL='COLE-AQUI-A-URL-DO-APPS-SCRIPT';         // termina em /exec
+const AUTOMACAO_URL='https://script.google.com/macros/s/AKfycbz.../exec'; // já preenchida
 ```
 
 Enquanto `AUTOMACAO_URL` não começar com `https`, o quiz funciona normalmente e só não envia os dados.
