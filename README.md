@@ -17,14 +17,15 @@ Quem chega a um trabalho como esse quase nunca sabe dizer o que procura. Uma pá
 1. **Perguntas.** 8 perguntas, mais 2 extras que só aparecem para quem diz estar num impasse prático (dinheiro, sustento, outra pessoa envolvida).
 2. **Classificação.** Cada resposta soma pontos em cinco padrões. A combinação decide entre nove resultados possíveis. Respostas que indicam crise levam a um resultado de acolhimento, que não pede contato nem empurra venda.
 3. **Leitura.** O texto é montado a partir de blocos escritos e revisados por mim. Algumas frases trocam sozinhas quando contradiriam o que a pessoa respondeu. Exemplo: quem diz "não consigo nomear o que me incomoda" não lê "você já entendeu esse padrão inteiro".
-4. **Agenda e pagamento.** Calendly embutido na própria página, já preenchido com nome, e-mail, WhatsApp, resultado e formato da sessão. Depois de marcar o horário, o botão leva ao checkout da Ticto.
-5. **Aviso automático** (pasta `automacao/`). Um Google Apps Script guarda cada Mapeamento numa planilha. Quando a Ticto avisa que um pagamento foi aprovado, ele junta a compra, o Mapeamento e o horário marcado no Calendly num único e-mail para mim, com um botão que abre o WhatsApp da pessoa com a mensagem pronta.
+4. **Agenda e pagamento.** Calendly embutido na própria página, já preenchido com nome, e-mail, WhatsApp e resultado. A pessoa escolhe ali o horário e o local (online pelo Zoom ou presencial). Depois de marcar, o botão leva ao checkout da Ticto.
+5. **Aviso automático** (pasta `automacao/`). Um Google Apps Script guarda cada Mapeamento numa planilha. Quando a Ticto avisa que um pagamento foi aprovado, ele junta a compra, o Mapeamento e o horário marcado no Calendly num único e-mail para mim, com um botão que abre o WhatsApp da pessoa com a mensagem pronta. Depois, manda para a cliente um lembrete por e-mail para confirmar a sessão: 24 horas antes, ou 3 horas antes se ela comprou para o mesmo dia. Antes de mandar, confere no Calendly se a sessão não foi cancelada ou remarcada.
 
 ```
 quiz (index.html) ──► Apps Script ──► planilha "Mapeamentos"
 Ticto (webhook) ────► Apps Script ──► planilha "Pagamentos"
                                   ├─► API do Calendly (dia e horário)
-                                  └─► e-mail único + link de WhatsApp
+                                  ├─► e-mail único + link de WhatsApp
+gatilho a cada 15 min ──► Apps Script ──► lembrete de confirmação para a cliente
 ```
 
 ## Decisões técnicas e por quê
@@ -46,7 +47,7 @@ python3 tests/testar_combinacoes.py   # percorre as 14.000 combinações de resp
 node automacao/teste_node.js          # simula planilha, e-mail, Ticto e Calendly
 ```
 
-O primeiro confere que toda combinação chega a um resultado, que os nove resultados aparecem, que os textos seguem as regras de voz da marca e que as frases com variação continuam batendo com o texto original. O segundo testa a automação com os serviços do Google simulados: aviso de Pix gerado (ignorado), token errado (ignorado), compra aprovada, o mesmo aviso reenviado (não duplica) e compra de quem não passou pelo quiz.
+O primeiro confere que toda combinação chega a um resultado, que os nove resultados aparecem, que os textos seguem as regras de voz da marca e que as frases com variação continuam batendo com o texto original. O segundo testa a automação com os serviços do Google simulados: aviso de Pix gerado (ignorado), token errado (ignorado), compra aprovada, o mesmo aviso reenviado (não duplica), compra de quem não passou pelo quiz, sessão online e presencial, lembrete na hora certa e sem repetir, e sessão cancelada (não manda lembrete).
 
 ## O que ainda não faz
 

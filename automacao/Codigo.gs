@@ -6,6 +6,9 @@
  * 2. Recebe da Ticto o aviso de compra aprovada, guarda na aba "Pagamentos",
  *    procura o Mapeamento da pessoa e o agendamento dela no Calendly,
  *    e manda para a Charlotte um e-mail só, com tudo junto e um botão de WhatsApp.
+ * 3. Manda para a cliente um lembrete por e-mail para confirmar a sessão:
+ *    3 horas antes, se a sessão for no mesmo dia da compra; 24 horas antes, nos outros casos.
+ *    (Rode uma vez a função instalarLembretes para ligar a checagem a cada 15 minutos.)
  *
  * Segredos (nunca escritos aqui no código):
  *   Configurações do projeto (ícone de engrenagem) > Propriedades do script
@@ -18,13 +21,15 @@ const EMAIL_AVISO = 'dvara.medicinaviva@gmail.com';
 const AVISAR_CADA_MAPEAMENTO = true;  // true = também manda e-mail a cada Mapeamento concluído
 const CALENDLY_USER = 'https://api.calendly.com/users/1664ff87-f9d2-4779-aa27-6c228bc410ca';
 const FUSO = 'America/Sao_Paulo';
-// Mensagem que já vem escrita no botão de WhatsApp. {nome}, {dia} e {hora} são preenchidos sozinhos.
-const MSG_WHATS = 'Oi, {nome}. Aqui é a Charlotte, do DVÄRA. Recebi a confirmação da sua Sessão Panorama para {dia}, às {hora}. Já estou com as suas respostas do Mapeamento. Até lá.';
-const MSG_WHATS_SEM_DATA = 'Oi, {nome}. Aqui é a Charlotte, do DVÄRA. Recebi a confirmação do seu pagamento. Já estou com as suas respostas do Mapeamento.';
+const WHATS_CHARLOTTE = '5519989278989';
+const ENDERECO = 'R. Hilário Magro Junior, 113, Bosque, Campinas';
+// Mensagem que já vem escrita no botão de WhatsApp. Os campos entre chaves são preenchidos sozinhos.
+const MSG_WHATS = 'Oi, {nome}. Aqui é a Charlotte, do DVÄRA. Recebi a confirmação da sua Sessão Panorama para {dia}, às {hora}, {local}. Já estou com as suas respostas do Mapeamento. {lembrete} Qualquer coisa, é só me chamar aqui. Até lá.';
+const MSG_WHATS_SEM_DATA = 'Oi, {nome}. Aqui é a Charlotte, do DVÄRA. Recebi a confirmação do seu pagamento. Já estou com as suas respostas do Mapeamento. Qualquer coisa, é só me chamar aqui.';
 // ========================
 
 const CAB_MAP = ['Data', 'Nome', 'WhatsApp', 'E-mail', 'Resultado', 'Frase', 'Emoção', 'Respostas', 'Pago'];
-const CAB_PAG = ['Data', 'Transação', 'Produto', 'Nome', 'E-mail', 'WhatsApp', 'Status', 'Mapeamento encontrado', 'Agendamento'];
+const CAB_PAG = ['Data', 'Transação', 'Produto', 'Nome', 'E-mail', 'WhatsApp', 'Status', 'Mapeamento encontrado', 'Agendamento', 'Início', 'Lembrete em', 'Lembrete enviado'];
 
 function doPost(e) {
   const trava = LockService.getScriptLock();
@@ -90,12 +95,14 @@ function tratarTicto_(d) {
   if (map && map.email && map.email !== emailTicto) emails.push(map.email);
   const agenda = acharAgendamento_(emails);
 
+  const lembrete = agenda ? horaDoLembrete_(agenda.inicio, new Date()) : null;
   pag.appendRow([new Date(), transacao, produto, c.name || '', emailTicto, fone, d.status,
-    map ? 'sim' : 'não', agenda ? agenda.dia + ' ' + agenda.hora : '']);
+    map ? 'sim' : 'não', agenda ? agenda.dia + ' ' + agenda.hora + ' · ' + agenda.localCurto : '',
+    agenda ? agenda.inicio : '', lembrete || '', '']);
   if (map) aba_('Mapeamentos', CAB_MAP).getRange(map.linha, 9).setValue('sim · ' + formatar_(new Date(), 'dd/MM/yyyy'));
 
   enviarResumo_({ produto: produto, nome: c.name || (map && map.nome) || '', email: emailTicto,
-    whats: (map && map.whatsapp) || fone, map: map, agenda: agenda });
+    whats: (map && map.whatsapp) || fone, map: map, agenda: agenda, lembrete: lembrete });
 }
 
 function jaRegistrada_(aba, transacao) {
@@ -136,21 +143,98 @@ function acharAgendamento_(emails) {
     const r = UrlFetchApp.fetch(url, { headers: { Authorization: 'Bearer ' + token }, muteHttpExceptions: true });
     if (r.getResponseCode() !== 200) { console.warn('Calendly respondeu ' + r.getResponseCode()); continue; }
     const ev = (JSON.parse(r.getContentText()).collection || [])[0];
-    if (ev) {
-      const inicio = new Date(ev.start_time);
-      return { dia: formatar_(inicio, 'dd/MM/yyyy'), hora: formatar_(inicio, 'HH:mm'),
-        link: (ev.location && ev.location.join_url) || '' };
-    }
+    if (ev) return descreverEvento_(ev);
   }
   return null;
+}
+
+function descreverEvento_(ev) {
+  const inicio = new Date(ev.start_time);
+  const loc = ev.location || {};
+  const presencial = loc.type === 'physical' || (loc.location && !loc.join_url && !/zoom/i.test(loc.type || ''));
+  return {
+    inicio: inicio, dia: formatar_(inicio, 'dd/MM/yyyy'), hora: formatar_(inicio, 'HH:mm'),
+    presencial: presencial, link: loc.join_url || '',
+    localCurto: presencial ? 'presencial' : 'online (Zoom)',
+    localFrase: presencial ? 'presencial, na ' + ENDERECO : 'online, pelo Zoom'
+  };
+}
+
+// Mesmo dia da compra: 3 horas antes. Outro dia: 24 horas antes (ou 3 horas, se as 24 já passaram).
+function horaDoLembrete_(inicio, compra) {
+  const mesmoDia = formatar_(inicio, 'yyyy-MM-dd') === formatar_(compra, 'yyyy-MM-dd');
+  const h24 = new Date(inicio.getTime() - 24 * 3600 * 1000);
+  const h3 = new Date(inicio.getTime() - 3 * 3600 * 1000);
+  if (!mesmoDia && h24 > compra) return h24;
+  if (h3 > compra) return h3;
+  return null; // menos de 3 horas para a sessão: não manda lembrete
+}
+
+// ---------- Lembretes ----------
+
+function instalarLembretes() {
+  ScriptApp.getProjectTriggers().forEach(function (t) {
+    if (t.getHandlerFunction() === 'enviarLembretes') ScriptApp.deleteTrigger(t);
+  });
+  ScriptApp.newTrigger('enviarLembretes').timeBased().everyMinutes(15).create();
+}
+
+function enviarLembretes() {
+  const aba = aba_('Pagamentos', CAB_PAG);
+  const n = aba.getLastRow();
+  if (n < 2) return;
+  const linhas = aba.getRange(2, 1, n - 1, CAB_PAG.length).getValues();
+  const agora = new Date();
+  for (let i = 0; i < linhas.length; i++) {
+    const l = linhas[i];
+    const quando = l[10], enviado = l[11], email = String(l[4] || '');
+    if (!quando || enviado || !email || new Date(quando) > agora) continue;
+    // Confere no Calendly se a sessão continua marcada (pode ter sido cancelada ou remarcada)
+    const agenda = acharAgendamento_([email]);
+    if (!agenda) { aba.getRange(i + 2, 12).setValue('não enviado: sessão não encontrada'); continue; }
+    if (Math.abs(agenda.inicio.getTime() - new Date(l[9]).getTime()) > 60000) {
+      const novo = horaDoLembrete_(agenda.inicio, new Date(l[0]));
+      aba.getRange(i + 2, 9, 1, 3).setValues([[agenda.dia + ' ' + agenda.hora + ' · ' + agenda.localCurto, agenda.inicio, novo || '']]);
+      if (!novo || novo > agora) continue;
+    }
+    lembrarCliente_({ nome: l[3], email: email, agenda: agenda });
+    aba.getRange(i + 2, 12).setValue(formatar_(agora, 'dd/MM/yyyy HH:mm'));
+  }
+}
+
+function lembrarCliente_(x) {
+  const a = x.agenda;
+  const primeiro = String(x.nome || '').split(' ')[0];
+  const hoje = formatar_(a.inicio, 'yyyy-MM-dd') === formatar_(new Date(), 'yyyy-MM-dd');
+  const quando = hoje ? 'hoje, às ' + a.hora : 'amanhã, ' + a.dia + ', às ' + a.hora;
+  const local = a.presencial
+    ? 'Vai ser presencial, na ' + esc_(ENDERECO) + '.'
+    : 'Vai ser online, pelo Zoom.' + (a.link ? ' O link: <a href="' + a.link + '">' + a.link + '</a>' : '');
+  const confirma = 'Oi, Charlotte. Confirmo a minha Sessão Panorama de ' + a.dia + ', às ' + a.hora + '.';
+  const html =
+    '<p>Oi, ' + esc_(primeiro) + '.</p>' +
+    '<p>Passando pra lembrar da sua Sessão Panorama: ' + quando + '.</p>' +
+    '<p>' + local + '</p>' +
+    '<p>Me confirma que está tudo certo? É só tocar no botão.</p>' +
+    '<p><a href="https://wa.me/' + WHATS_CHARLOTTE + '?text=' + encodeURIComponent(confirma) +
+    '" style="background:#9d86c9;color:#fff;padding:12px 20px;border-radius:6px;text-decoration:none;display:inline-block">Confirmar pelo WhatsApp</a></p>' +
+    '<p>Se precisar falar comigo antes, é pelo mesmo WhatsApp.' +
+    (hoje ? '' : ' Se precisar remarcar, me avise ainda hoje.') + '</p>' +
+    '<p>Charlotte · DVÄRA</p>';
+  MailApp.sendEmail({ to: x.email, subject: 'Lembrete: sua Sessão Panorama ' + (hoje ? 'é hoje, às ' + a.hora : 'é amanhã, às ' + a.hora),
+    htmlBody: html, name: 'Charlotte · DVÄRA', replyTo: EMAIL_AVISO });
 }
 
 // ---------- E-mail ----------
 
 function enviarResumo_(x) {
   const primeiro = String(x.nome || '').split(' ')[0];
+  const aviso = !x.lembrete ? '' :
+    (formatar_(x.agenda.inicio, 'yyyy-MM-dd') === formatar_(new Date(), 'yyyy-MM-dd') ? '3 horas antes' : '24 horas antes') +
+    ', chega no seu e-mail um lembrete pra você confirmar.';
   const texto = (x.agenda ? MSG_WHATS : MSG_WHATS_SEM_DATA)
-    .replace('{nome}', primeiro).replace('{dia}', x.agenda ? x.agenda.dia : '').replace('{hora}', x.agenda ? x.agenda.hora : '');
+    .replace('{nome}', primeiro).replace('{dia}', x.agenda ? x.agenda.dia : '').replace('{hora}', x.agenda ? x.agenda.hora : '')
+    .replace('{local}', x.agenda ? x.agenda.localFrase : '').replace('{lembrete} ', aviso ? aviso.charAt(0).toUpperCase() + aviso.slice(1) + ' ' : '');
   const numero = foneWhats_(x.whats);
   const botao = numero
     ? '<p><a href="https://wa.me/' + numero + '?text=' + encodeURIComponent(texto) +
@@ -159,7 +243,8 @@ function enviarResumo_(x) {
   const m = x.map;
   const html =
     '<h2 style="margin:0 0 12px">Pagamento aprovado: ' + esc_(x.produto) + '</h2>' +
-    '<p><b>Agendamento:</b> ' + (x.agenda ? x.agenda.dia + ', às ' + x.agenda.hora + ' (horário de Brasília)' +
+    '<p><b>Agendamento:</b> ' + (x.agenda ? x.agenda.dia + ', às ' + x.agenda.hora + ' (horário de Brasília), ' + x.agenda.localFrase +
+      (x.lembrete ? '<br>Lembrete para a cliente: ' + formatar_(x.lembrete, 'dd/MM HH:mm') : '') +
       (x.agenda.link ? '<br><a href="' + x.agenda.link + '">Link da chamada</a>' : '')
       : 'não encontrei agendamento no Calendly com esse e-mail. Confira o e-mail do Calendly.') + '</p>' +
     '<p><b>Nome:</b> ' + esc_(x.nome) + '<br><b>E-mail:</b> ' + esc_(x.email) + '<br><b>WhatsApp:</b> ' + esc_(x.whats) + '</p>' +
