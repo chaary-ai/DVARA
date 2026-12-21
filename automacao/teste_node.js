@@ -27,11 +27,19 @@ post({status:'authorized',token:'x',customer:{name:'Ana'},transaction:{hash:'T1'
 // 4 aprovado, achar pelo telefone
 const pago={status:'authorized',token:'tok123',transaction:{hash:'T1'},item:{product_name:'Sessão Panorama'},customer:{name:'Ana Souza',email:'Ana@Mail.com',phone:{ddi:'55',ddd:'19',number:'988887777'}}};
 post(pago); post(pago); // reenviado: nao duplica
-console.log('mapeamentos:',JSON.stringify(sheets.Mapeamentos.rows));
-console.log('pagamentos:',JSON.stringify(sheets.Pagamentos.rows.map(r=>r.slice(1))));
-console.log('emails:',sent.length, sent[0]&&sent[0].subject);
-console.log((sent[0].htmlBody.match(/wa\.me\/[^"]+/)||[''])[0].slice(0,140));
-console.log('calendly url:',decodeURIComponent(fetched[0][0]).slice(0,170), fetched[0][1]);
-// 5 compra sem quiz e sem calendly token
+const pagos=()=>sent.filter(m=>/^Pagamento aprovado/.test(m.subject));
+const leads=sent.filter(m=>/^Mapeamento concluído/.test(m.subject));
+const falhas=[];
+const ok=(cond,msg)=>{ if(!cond) falhas.push(msg); };
+ok(leads.length===1,'devia sair 1 aviso de Mapeamento concluído');
+ok(pagos().length===1,'a compra T1 devia gerar 1 e-mail só, mesmo reenviada');
+ok(sheets.Pagamentos.rows.length===2,'Pix gerado e token errado não podiam virar linha');
+ok(/^sim/.test(sheets.Mapeamentos.rows[1][8]),'o Mapeamento devia ficar marcado como pago (achado pelo telefone)');
+ok(/23\/12\/2026 14:00/.test(pagos()[0].subject),'o horário do Calendly devia aparecer no assunto');
+ok(/wa\.me\/5519988887777/.test(pagos()[0].htmlBody),'o botão de WhatsApp devia ter o número com 55');
 props.CALENDLY_TOKEN=null; post({status:'authorized',token:'tok123',transaction:{hash:'T2'},item:{product_name:'Espelho'},customer:{name:'Bia',email:'bia@x.com',phone:{ddd:'11',number:'91234-5678'}}});
-console.log('email2:',sent[1].subject,'|',/não encontrei pelo e-mail/.test(sent[1].htmlBody),/Calendly/.test(sent[1].htmlBody));
+const e2=pagos()[1];
+ok(e2 && /Espelho/.test(e2.subject),'a compra do Espelho devia gerar e-mail');
+ok(e2 && /não encontrei pelo e-mail/.test(e2.htmlBody),'compra sem quiz devia avisar que não achou o Mapeamento');
+if(falhas.length){ console.log('FALHOU:\n - '+falhas.join('\n - ')); process.exit(1); }
+console.log('Tudo certo: '+sent.length+' e-mails simulados, nenhum repetido.');
