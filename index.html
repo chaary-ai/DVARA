@@ -67,7 +67,7 @@ const D = {"perg": [{"id": "trava", "q": "O que mais te trava hoje?", "opcoes": 
 // ===== CONFIGURAÇÃO (trocar só estas três linhas) =====
 const CALENDLY_URL='https://calendly.com/dvara-medicinaviva/sessao-panorama';
 const TICTO_URL='https://pay.ticto.com.br/SEU-CHECKOUT';
-const FORMSPREE_URL='https://formspree.io/f/SEU-ID';
+const AUTOMACAO_URL='COLE-AQUI-A-URL-DO-APPS-SCRIPT'; // termina em /exec
 // =======================================================
 const S = {i:0, pts:{}, ans:{}, cond:false, cond1:new Set(), tags:[], cond2:'', acol:false, corpo:false, cansaco:false, roteiro:'', r9:'', r10:'', nome:'', whats:'', email:''};
 const app = () => document.getElementById('app');
@@ -184,6 +184,6 @@ function fmt(f){ S.formato=f; ['online','presencial'].forEach(x=>document.getEle
 window.addEventListener('message',e=>{ if(e.data&&e.data.event==='calendly.event_scheduled'){ S.slot=e.data.payload; const b=document.getElementById('btn-agendar'); if(b) b.disabled=false; }});
 function nomeResultado(){ const L=S.L||{}; return L.tipo==='filtro'?'Filtro '+L.filtro:({corpo:'Corpo',impasse_padrao:'Impasse',impasse_metodo:'Método',prontidao:'Prontidão',acolhimento:'Acolhimento'}[L.tipo]||''); }
 function agendar(){ window.location.href=TICTO_URL; }
-function enviar(){ try{ fetch(FORMSPREE_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({_subject:'Mapeamento: '+nomeResultado()+' · '+S.nome,resultado:nomeResultado(),nome:S.nome,whatsapp:S.whats,email:S.email,respostas:S.ans,frase:S.r9,emocao:S.r10,tags:S.tags,leitura:S.L,data:new Date().toISOString()})}).catch(()=>{}); }catch(e){} }
+function enviar(){ if(!/^https:/.test(AUTOMACAO_URL)) return; try{ fetch(AUTOMACAO_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({origem:'mapeamento',nome:S.nome,whatsapp:S.whats,email:S.email,resultado:nomeResultado(),frase:S.r9,emocao:S.r10,respostas:S.ans,tags:S.tags})}).catch(()=>{}); }catch(e){} }
 render();
 </script></body></html>
