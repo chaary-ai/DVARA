@@ -6,16 +6,16 @@ Sheet.prototype.appendRow=function(r){this.rows.push(r.slice());};
 Sheet.prototype.setFrozenRows=function(){};
 Sheet.prototype.getLastRow=function(){return this.rows.length;};
 Sheet.prototype.getRange=function(r,c,nr,nc){ const s=this; nr=nr||1; nc=nc||1;
-  return {getValues:()=>s.rows.slice(r-1,r-1+nr).map(x=>x.slice(c-1,c-1+nc)), setValue:v=>{s.rows[r-1][c-1]=v;}}; };
-const sheets={};
+  return {getValues:()=>s.rows.slice(r-1,r-1+nr).map(x=>x.slice(c-1,c-1+nc)), setValue:v=>{s.rows[r-1][c-1]=v;}, setValues:vs=>{vs.forEach((row,k)=>row.forEach((v,q)=>{s.rows[r-1+k][c-1+q]=v;}));}}; };
+const sheets={}; let eventos=[{start_time:'2026-12-23T17:00:00.000000Z',location:{type:'zoom',join_url:'https://zoom.us/j/123'}}];
 const ctx={console, JSON, Date, String, encodeURIComponent,
  LockService:{getScriptLock:()=>({waitLock(){},releaseLock(){}})},
- ContentService:{createTextOutput:t=>t},
+ ContentService:{createTextOutput:t=>t}, ScriptApp:{getProjectTriggers:()=>[],deleteTrigger(){},newTrigger:()=>({timeBased:()=>({everyMinutes:()=>({create(){}})})})}, Math,
  PropertiesService:{getScriptProperties:()=>({getProperty:k=>props[k]||null})},
  SpreadsheetApp:{getActiveSpreadsheet:()=>({getSheetByName:n=>sheets[n]||null, insertSheet:n=>(sheets[n]=new Sheet(n))})},
  MailApp:{sendEmail:o=>sent.push(o)},
  Utilities:{formatDate:(d,tz,p)=>{const s=new Date(d).toLocaleString('sv-SE',{timeZone:tz}); const [D,T]=s.split(' '); const [y,m,dd]=D.split('-'); return p==='HH:mm'?T.slice(0,5):`${dd}/${m}/${y}`;}},
- UrlFetchApp:{fetch:(u,o)=>{fetched.push([u,o.headers.Authorization]); return {getResponseCode:()=>200,getContentText:()=>JSON.stringify({collection:[{start_time:'2026-12-23T17:00:00.000000Z',location:{join_url:'https://meet.google.com/abc'}}]})};}}};
+ UrlFetchApp:{fetch:(u,o)=>{fetched.push([u,o.headers.Authorization]); return {getResponseCode:()=>200,getContentText:()=>JSON.stringify({collection:eventos})};}}};
 vm.createContext(ctx); vm.runInContext(fs.readFileSync(require('path').join(__dirname,'Codigo.gs'),'utf8'),ctx);
 const post=o=>ctx.doPost({postData:{contents:JSON.stringify(o)}});
 // 1 quiz envia (sem e-mail, so whatsapp)
@@ -41,5 +41,25 @@ props.CALENDLY_TOKEN=null; post({status:'authorized',token:'tok123',transaction:
 const e2=pagos()[1];
 ok(e2 && /Espelho/.test(e2.subject),'a compra do Espelho devia gerar e-mail');
 ok(e2 && /não encontrei pelo e-mail/.test(e2.htmlBody),'compra sem quiz devia avisar que não achou o Mapeamento');
+// Lembretes
+const linhaT1=sheets.Pagamentos.rows[1];
+ok(linhaT1[10] instanceof Date && linhaT1[10].toISOString()==='2026-12-22T17:00:00.000Z','sessão em outro dia: lembrete 24h antes');
+ok(/24 horas antes, chega no seu e-mail/.test(decodeURIComponent(pagos()[0].htmlBody)),'a mensagem de WhatsApp devia avisar do lembrete de 24h');
+ok(/online, pelo Zoom/.test(decodeURIComponent(pagos()[0].htmlBody)),'a mensagem devia dizer o local');
+props.CALENDLY_TOKEN='cal456'; linhaT1[10]=new Date(Date.now()-60000);
+const antes=sent.length; ctx.enviarLembretes();
+const lemb=sent.slice(antes);
+ok(lemb.length===1 && lemb[0].to==='ana@mail.com','devia mandar 1 lembrete para a cliente');
+ok(lemb[0] && /zoom\.us\/j\/123/.test(lemb[0].htmlBody) && /wa\.me\/5519989278989/.test(lemb[0].htmlBody),'lembrete com link do Zoom e WhatsApp da Charlotte');
+ctx.enviarLembretes(); ok(sent.length===antes+1,'lembrete não pode sair duas vezes');
+// sessão cancelada antes do lembrete
+const comp=new Date(); const ini=new Date(comp.getTime()+5*3600*1000);
+ok(+ctx.horaDoLembrete_(ini,comp)===ini.getTime()-3*3600*1000 || ctx.formatar_(ini,'yyyy-MM-dd')!==ctx.formatar_(comp,'yyyy-MM-dd'),'mesmo dia: lembrete 3h antes');
+ok(ctx.horaDoLembrete_(new Date(comp.getTime()+2*3600*1000),comp)===null,'menos de 3h: sem lembrete');
+eventos=[{start_time:'2026-12-24T13:00:00Z',location:{type:'physical',location:'R. Hilário'}}];
+post({status:'authorized',token:'tok123',transaction:{hash:'T3'},item:{product_name:'Sessão Panorama'},customer:{name:'Cris',email:'cris@x.com',phone:{ddd:'19',number:'97777-1111'}}});
+ok(/presencial, na R\. Hilário Magro Junior/.test(decodeURIComponent(pagos()[pagos().length-1].htmlBody)),'presencial devia trazer o endereço');
+const l3=sheets.Pagamentos.rows[sheets.Pagamentos.rows.length-1]; l3[10]=new Date(Date.now()-60000); eventos=[];
+const a2=sent.length; ctx.enviarLembretes(); ok(sent.length===a2 && /não enviado/.test(l3[11]),'sessão cancelada: não manda lembrete');
 if(falhas.length){ console.log('FALHOU:\n - '+falhas.join('\n - ')); process.exit(1); }
 console.log('Tudo certo: '+sent.length+' e-mails simulados, nenhum repetido.');

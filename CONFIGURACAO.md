@@ -19,12 +19,13 @@ Enquanto `AUTOMACAO_URL` não começar com `https`, o quiz funciona normalmente 
    - `CALENDLY_TOKEN`: um token de acesso pessoal do Calendly (Integrações > API e webhooks).
 4. Escolha a função `testarMapeamento` e clique em **Executar**. Na primeira vez o Google pede autorização: aceite. Deve aparecer uma aba **Mapeamentos** com uma linha de teste.
 5. Rode `testarPagamento`. Deve chegar um e-mail "Pagamento aprovado" em dvara.medicinaviva@gmail.com. Depois apague as linhas de teste.
-6. **Implantar > Nova implantação > Tipo: App da Web.** Executar como: **eu**. Quem pode acessar: **qualquer pessoa**. Copie a URL que termina em `/exec`.
-7. Cole essa URL em `AUTOMACAO_URL` no `index.html`.
-8. Na Ticto, em **Tictools > Webhook**, cadastre a mesma URL para o produto Sessão Panorama (e para o Espelho, se quiser o aviso dele também).
+6. Rode uma vez a função `instalarLembretes`. Ela liga a checagem automática a cada 15 minutos, que manda o lembrete de confirmação para a cliente (24 horas antes, ou 3 horas antes se a sessão for no mesmo dia da compra).
+7. **Implantar > Nova implantação > Tipo: App da Web.** Executar como: **eu**. Quem pode acessar: **qualquer pessoa**. Copie a URL que termina em `/exec`.
+8. Cole essa URL em `AUTOMACAO_URL` no `index.html`.
+9. Na Ticto, em **Tictools > Webhook**, cadastre a mesma URL para o produto Sessão Panorama (e para o Espelho, se quiser o aviso dele também).
 
 Quando mudar o código depois, faça **Implantar > Gerenciar implantações > editar > Nova versão**. Assim a URL continua a mesma.
 
 ## 3. Calendly
 
-O evento **Sessão Panorama** precisa ter três perguntas, nesta ordem: WhatsApp, Resultado do Mapeamento, Formato. O quiz preenche as três sozinho.
+O evento **Sessão Panorama** tem duas perguntas, nesta ordem: WhatsApp e Resultado do Mapeamento. O quiz preenche as duas sozinho. O local é escolhido pela própria cliente no Calendly: online (Zoom) ou presencial (R. Hilário Magro Junior, 113, Bosque, Campinas).
