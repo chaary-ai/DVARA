@@ -15,7 +15,7 @@
 
 // ===== CONFIGURAÇÃO =====
 const EMAIL_AVISO = 'dvara.medicinaviva@gmail.com';
-const AVISAR_CADA_MAPEAMENTO = false; // true = também manda e-mail a cada Mapeamento concluído
+const AVISAR_CADA_MAPEAMENTO = true;  // true = também manda e-mail a cada Mapeamento concluído
 const CALENDLY_USER = 'https://api.calendly.com/users/1664ff87-f9d2-4779-aa27-6c228bc410ca';
 const FUSO = 'America/Sao_Paulo';
 // Mensagem que já vem escrita no botão de WhatsApp. {nome}, {dia} e {hora} são preenchidos sozinhos.
