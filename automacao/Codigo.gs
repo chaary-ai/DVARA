@@ -35,7 +35,8 @@ const SEGUIMENTO_DESDE = new Date('2026-12-22T03:00:00Z'); // só Mapeamentos a 
 // Reserva sem pagamento: quem escolheu horário no Calendly e não pagou.
 const RESERVA_DESDE = new Date('2026-12-22T06:00:00Z');   // só reservas feitas a partir de 22/12/2026, 3h
 const LEMBRAR_RESERVA_HORAS = 2;    // lembrete pra pessoa, X horas depois de reservar
-const LIBERAR_RESERVA_HORAS = 24;   // libera o horário, X horas depois de reservar
+const LIBERAR_RESERVA_HORAS = 24;
+const MAX_REMARCACOES = 2; // depois disso, a pessoa fala com a Charlotte   // libera o horário, X horas depois de reservar
 const TICTO_PANORAMA = { '222': 'https://payment.ticto.app/O34C09B72', '177': 'https://payment.ticto.app/O2D231177' };
 // Mensagem que já vem escrita no botão de WhatsApp. Os campos entre chaves são preenchidos sozinhos.
 const MSG_WHATS = 'Oi, {nome}. Aqui é a Charlotte, do DVÄRA. Recebi a confirmação da sua {sessao} pra {dia}, às {hora}, {local}. Já estou com as suas respostas do Mapeamento. {lembrete} Qualquer coisa, é só me chamar aqui. Até lá.';
@@ -400,7 +401,7 @@ function descreverEvento_(ev) {
   const loc = ev.location || {};
   const presencial = loc.type === 'physical' || (loc.location && !loc.join_url && !/zoom/i.test(loc.type || ''));
   return {
-    inicio: inicio, dia: formatar_(inicio, 'dd/MM/yyyy'), hora: formatar_(inicio, 'HH:mm'),
+    uri: ev.uri, inicio: inicio, dia: formatar_(inicio, 'dd/MM/yyyy'), hora: formatar_(inicio, 'HH:mm'),
     presencial: presencial, link: loc.join_url || '',
     localCurto: presencial ? 'presencial' : 'online (Zoom)',
     localFrase: presencial ? 'presencial, na ' + ENDERECO : 'online, pelo Zoom'
@@ -462,15 +463,26 @@ function lembrarCliente_(x) {
     ? 'Vai ser presencial, na ' + esc_(ENDERECO) + '.'
     : 'Vai ser online, pelo Zoom.' + (a.link ? ' O link: <a href="' + a.link + '">' + a.link + '</a>' : '');
   const confirma = 'Oi, Charlotte. Confirmo a minha ' + x.sessao + ' de ' + a.dia + ', às ' + a.hora + '.';
+  let reagendar = '', sobreRemarcar = '';
+  if (!hoje) {
+    const conv = a.uri ? calendly_(a.uri + '/invitees?status=active&count=1') : null;
+    const p = conv && conv.collection && conv.collection[0];
+    const feitas = p ? remarcacoes_(p) : 0;
+    if (p && p.reschedule_url && feitas < MAX_REMARCACOES) {
+      reagendar = ' <a href="' + p.reschedule_url + '" style="border:2px solid ' + COR_BOTAO + ';color:' + COR_BOTAO + ';padding:10px 18px;text-decoration:none;display:inline-block;margin-top:8px">Reagendar</a>';
+      sobreRemarcar = ' Se precisar de outro horário, o botão Reagendar leva direto pra agenda.';
+    } else if (p) {
+      sobreRemarcar = ' Você já remarcou ' + feitas + ' vezes. Se precisar mudar de novo, me chama no WhatsApp.';
+    }
+  }
   const html =
     '<p>Oi, ' + esc_(primeiro) + '.</p>' +
     '<p>Passando pra lembrar da sua ' + x.sessao + ': ' + quando + '.</p>' +
     '<p>' + local + '</p>' +
     '<p>Me confirma que está tudo certo? É só tocar no botão.</p>' +
     '<p><a href="https://wa.me/' + WHATS_CHARLOTTE + '?text=' + encodeURIComponent(confirma) +
-    '" style="background:' + COR_BOTAO + ';color:#fff;padding:12px 20px;text-decoration:none;display:inline-block">Confirmar pelo WhatsApp</a></p>' +
-    '<p>Se precisar falar comigo antes, é pelo mesmo WhatsApp.' +
-    (hoje ? '' : ' Se precisar remarcar, me avise ainda hoje.') + '</p>' +
+    '" style="background:' + COR_BOTAO + ';color:#fff;padding:12px 20px;text-decoration:none;display:inline-block">Confirmar pelo WhatsApp</a>' + reagendar + '</p>' +
+    '<p>Se precisar falar comigo antes, é pelo mesmo WhatsApp.' + sobreRemarcar + '</p>' +
     '<p>Charlotte · DVÄRA</p>';
   MailApp.sendEmail({ to: x.email, subject: 'Lembrete: sua ' + x.sessao + ' ' + (hoje ? 'é hoje, às ' + a.hora : 'é amanhã, às ' + a.hora),
     htmlBody: html, name: 'Charlotte · DVÄRA', replyTo: EMAIL_AVISO });
@@ -540,8 +552,16 @@ function verificarReservas_() {
     const h = horariosDaReserva_(reservado, inicio);
     const valor = (p.tracking && p.tracking.utm_content) === '177' ? '177' : '222';
     const email = String(p.email || '').toLowerCase();
-    const pago = reservaPaga_(pagamentos, email, inicio, reservado);
-    res.appendRow([reservado, uri, p.name || '', email, inicio, valor, h.lembrar, h.liberar, '', pago ? 'paga' : 'aguardando pagamento']);
+    const feitas = p.old_invitee ? remarcacoes_(p) : 0;
+    const pagouAntes = feitas > 0 && pagamentos.some(function (pg) { return String(pg[4]).toLowerCase() === email; });
+    const pago = pagouAntes || reservaPaga_(pagamentos, email, inicio, reservado);
+    let situacao = pago ? (feitas ? 'paga · remarcada ' + feitas + 'x' : 'paga') : 'aguardando pagamento';
+    if (pagouAntes) moverPagamento_(pagAba, pagamentos, email, ev);
+    if (feitas > MAX_REMARCACOES) {
+      situacao = 'conferir: remarcou ' + feitas + ' vezes';
+      avisarCharlotteRemarcacao_({ nome: p.name || '', email: email, inicio: inicio, vezes: feitas });
+    }
+    res.appendRow([reservado, uri, p.name || '', email, inicio, valor, h.lembrar, h.liberar, '', situacao]);
   });
 
   // 3) Lembra ou libera
@@ -579,6 +599,35 @@ function verificarReservas_() {
       res.getRange(linha, 9, 1, 2).setValues([[formatar_(agora, 'dd/MM/yyyy HH:mm'), 'lembrete enviado']]);
     }
   }
+}
+
+// Quantas vezes esse agendamento já foi remarcado (segue o rastro de old_invitee no Calendly)
+function remarcacoes_(convidado) {
+  let n = 0, atual = convidado;
+  while (atual && atual.old_invitee && n < 6) {
+    n++;
+    const r = calendly_(atual.old_invitee);
+    atual = r && r.resource;
+  }
+  return n;
+}
+
+// Quem já pagou e remarcou: o pagamento passa pro horário novo e o lembrete é refeito
+function moverPagamento_(pagAba, pagamentos, email, ev) {
+  for (let i = pagamentos.length - 1; i >= 0; i--) {
+    if (String(pagamentos[i][4]).toLowerCase() !== email) continue;
+    const a = descreverEvento_(ev);
+    const novo = horaDoLembrete_(a.inicio, new Date());
+    pagAba.getRange(i + 2, 9, 1, 4).setValues([[a.dia + ' ' + a.hora + ' · ' + a.localCurto, a.inicio, novo || '', '']]);
+    pagamentos[i][9] = a.inicio;
+    return;
+  }
+}
+
+function avisarCharlotteRemarcacao_(x) {
+  MailApp.sendEmail({ to: EMAIL_AVISO, subject: 'Remarcação além do limite: ' + x.nome + ' · ' + formatar_(x.inicio, 'dd/MM HH:mm'),
+    htmlBody: '<p><b>' + esc_(x.nome) + '</b> (' + esc_(x.email) + ') remarcou pela ' + x.vezes + 'ª vez. O limite é ' + MAX_REMARCACOES + '.</p>' +
+      '<p>Novo horário: ' + formatar_(x.inicio, 'dd/MM/yyyy HH:mm') + '. A automação não mexeu em nada: você decide se mantém.</p>' });
 }
 
 function botaoVermelho_(texto, url) {
