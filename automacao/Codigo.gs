@@ -95,6 +95,8 @@ function enviarLeitura_(d) {
     '<div style="border-left:3px solid ' + COR_BOTAO + ';padding-left:16px;margin:24px 0">' + corpo + '</div>' +
     '<p>Quando quiser dar o próximo passo, a Sessão Panorama é onde a gente olha pra isso junto. Eu já li as suas respostas, então você não começa do zero.</p>' +
     '<p><a href="' + SITE_URL + '/?agendar" style="background:' + COR_BOTAO + ';color:#fff;padding:14px 22px;text-decoration:none;display:inline-block;font-weight:bold;letter-spacing:.06em">AGENDAR A SESSÃO PANORAMA</a></p>' +
+    '<p>Se ficou alguma dúvida antes de agendar, me chama no WhatsApp.</p>' +
+    '<p><a href="https://wa.me/' + WHATS_CHARLOTTE + '?text=' + encodeURIComponent('Olá, Charlotte. Fiz o Mapeamento Visceral e fiquei com uma dúvida.') + '" style="border:2px solid ' + COR_BOTAO + ';color:' + COR_BOTAO + ';padding:12px 20px;text-decoration:none;display:inline-block;font-weight:bold;letter-spacing:.06em">FALAR COM A CHARLOTTE</a></p>' +
     '<p>Charlotte · DVÄRA</p></div>';
   MailApp.sendEmail({ to: d.email, subject: 'A sua leitura do Mapeamento Visceral', htmlBody: html,
     name: 'Charlotte · DVÄRA', replyTo: EMAIL_AVISO });

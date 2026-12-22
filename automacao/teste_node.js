@@ -66,6 +66,7 @@ const b4=sent.length;
 post({origem:'mapeamento',nome:'Caio Lima',whatsapp:'(19) 97777-6666',email:'caio@x.com',resultado:'Filtro Busca',frase:'x',emocao:'medo',respostas:{},leitura:'O SEU FILTRO: BUSCA\n\nVocê já fez muita coisa.\n\n<script>x</script>'});
 const lei=sent.slice(b4).filter(m=>m.to==='caio@x.com');
 ok(lei.length===1 && /A sua leitura/.test(lei[0].subject),'a pessoa devia receber 1 e-mail com a leitura');
+ok(lei.length && /wa\.me\/5519989278989\?text=/.test(lei[0].htmlBody),'o e-mail da leitura devia ter o botão de WhatsApp');
 ok(lei.length && /\?agendar/.test(lei[0].htmlBody) && !/<script>/.test(lei[0].htmlBody),'o e-mail da leitura devia ter o botão de agendar e escapar HTML');
 // anamnese
 const b5=sent.length;
