@@ -6,6 +6,8 @@
  * 2. Recebe da Ticto o aviso de compra aprovada, guarda na aba "Pagamentos",
  *    procura o Mapeamento da pessoa e o agendamento dela no Calendly,
  *    e manda para a Charlotte um e-mail só, com tudo junto e um botão de WhatsApp.
+ * 2b. Manda para a pessoa a cópia da leitura do Mapeamento, com o botão da Panorama.
+ * 2c. Recebe a ficha de anamnese da página de obrigado, guarda na aba "Anamneses" e avisa a Charlotte.
  * 3. Manda para a cliente um lembrete por e-mail para confirmar a sessão:
  *    3 horas antes, se a sessão for no mesmo dia da compra; 24 horas antes, nos outros casos.
  *    (Rode uma vez a função instalarLembretes para ligar a checagem a cada 15 minutos.)
@@ -24,12 +26,15 @@ const FUSO = 'America/Sao_Paulo';
 const PLANILHA_ID = '1mfjpQeJc7Ups1gChC6-SFkMr9QYvu3PmGBIlqY7YkBo'; // planilha DVÄRA · Mapeamentos
 const WHATS_CHARLOTTE = '5519989278989';
 const ENDERECO = 'R. Hilário Magro Junior, 113, Bosque, Campinas';
+const SITE_URL = 'https://dvara-theta.vercel.app'; // endereço oficial do Mapeamento
+const COR_BOTAO = '#8b1e1e';
 // Mensagem que já vem escrita no botão de WhatsApp. Os campos entre chaves são preenchidos sozinhos.
 const MSG_WHATS = 'Oi, {nome}. Aqui é a Charlotte, do DVÄRA. Recebi a confirmação da sua {sessao} para {dia}, às {hora}, {local}. Já estou com as suas respostas do Mapeamento. {lembrete} Qualquer coisa, é só me chamar aqui. Até lá.';
 const MSG_WHATS_SEM_DATA = 'Oi, {nome}. Aqui é a Charlotte, do DVÄRA. Recebi a confirmação do seu pagamento. Já estou com as suas respostas do Mapeamento. Qualquer coisa, é só me chamar aqui.';
 // ========================
 
 const CAB_MAP = ['Data', 'Nome', 'WhatsApp', 'E-mail', 'Resultado', 'Frase', 'Emoção', 'Respostas', 'Pago'];
+const CAB_ANA = ['Data', 'Nome', 'E-mail', 'WhatsApp', 'Nascimento', 'Cidade', 'Já foi hipnotizada(o)', 'O que trouxe', 'Intensidade (0 a 10)', 'Como afeta a vida', 'Há quanto tempo', 'Medicação contínua', 'Acompanhamento médico ou psicológico', 'Terapias e práticas', 'Como chegou', 'Concordou'];
 const CAB_PAG = ['Data', 'Transação', 'Produto', 'Nome', 'E-mail', 'WhatsApp', 'Status', 'Mapeamento encontrado', 'Agendamento', 'Início', 'Lembrete em', 'Lembrete enviado'];
 
 function doPost(e) {
@@ -38,6 +43,7 @@ function doPost(e) {
   try {
     const dados = lerCorpo_(e);
     if (dados.origem === 'mapeamento') salvarMapeamento_(dados);
+    else if (dados.origem === 'anamnese') salvarAnamnese_(dados);
     else if (dados.status && dados.customer) tratarTicto_(dados);
     return ContentService.createTextOutput('ok');
   } catch (erro) {
@@ -70,7 +76,44 @@ function salvarMapeamento_(d) {
         '<p>Ainda não pagou. Está tudo na aba Mapeamentos da planilha.</p>'
     });
   }
+  if (d.email && d.leitura) enviarLeitura_(d);
 }
+
+function enviarLeitura_(d) {
+  const primeiro = String(d.nome || '').split(' ')[0];
+  const corpo = String(d.leitura).split(/\n{2,}/).map(function (bloco) {
+    const t = bloco.trim();
+    if (!t) return '';
+    if (t.length < 60 && t === t.toUpperCase()) return '<p style="margin:28px 0 8px;font-weight:bold;letter-spacing:.06em">' + esc_(t) + '</p>';
+    return '<p style="margin:0 0 14px">' + esc_(t).replace(/\n/g, '<br>') + '</p>';
+  }).join('');
+  const html =
+    '<div style="max-width:600px;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.6;color:#1a1a1a">' +
+    '<p>Oi, ' + esc_(primeiro) + '.</p>' +
+    '<p>Como prometido, aqui está a sua leitura do Mapeamento Visceral.</p>' +
+    '<div style="border-left:3px solid ' + COR_BOTAO + ';padding-left:16px;margin:24px 0">' + corpo + '</div>' +
+    '<p>Quando quiser dar o próximo passo, a Sessão Panorama é onde a gente olha pra isso junto. Eu já li as suas respostas, então você não começa do zero.</p>' +
+    '<p><a href="' + SITE_URL + '/?agendar" style="background:' + COR_BOTAO + ';color:#fff;padding:14px 22px;text-decoration:none;display:inline-block;font-weight:bold;letter-spacing:.06em">AGENDAR A SESSÃO PANORAMA</a></p>' +
+    '<p>Charlotte · DVÄRA</p></div>';
+  MailApp.sendEmail({ to: d.email, subject: 'A sua leitura do Mapeamento Visceral', htmlBody: html,
+    name: 'Charlotte · DVÄRA', replyTo: EMAIL_AVISO });
+}
+
+// ---------- Anamnese ----------
+
+function salvarAnamnese_(d) {
+  const aba = aba_('Anamneses', CAB_ANA);
+  const linha = [new Date(), d.nome, d.email, d.whatsapp, d.nascimento, d.cidade, d.hipnose, (d.motivos || []).join(', '),
+    d.intensidade, d.afeta, d.tempo, d.medicacao, d.acompanhamento, d.praticas, d.chegou, d.concordo ? 'sim' : 'não']
+    .map(function (v, i) { return i === 0 ? v : (v == null ? '' : String(v).slice(0, 3000)); });
+  aba.appendRow(linha);
+  const itens = CAB_ANA.slice(1).map(function (c, i) {
+    return '<tr><td style="padding:6px 12px 6px 0;color:#555;vertical-align:top">' + esc_(c) + '</td><td style="padding:6px 0">' + esc_(linha[i + 1]).replace(/\n/g, '<br>') + '</td></tr>';
+  }).join('');
+  MailApp.sendEmail({ to: EMAIL_AVISO, subject: 'Anamnese recebida · ' + (d.nome || ''),
+    htmlBody: '<p><b>' + esc_(d.nome) + '</b> preencheu a ficha de anamnese.</p><table style="font-family:Arial,sans-serif;font-size:14px">' + itens + '</table><p>Está tudo na aba Anamneses da planilha.</p>' });
+}
+
 
 // ---------- Ticto ----------
 
@@ -218,7 +261,7 @@ function lembrarCliente_(x) {
     '<p>' + local + '</p>' +
     '<p>Me confirma que está tudo certo? É só tocar no botão.</p>' +
     '<p><a href="https://wa.me/' + WHATS_CHARLOTTE + '?text=' + encodeURIComponent(confirma) +
-    '" style="background:#9d86c9;color:#fff;padding:12px 20px;border-radius:6px;text-decoration:none;display:inline-block">Confirmar pelo WhatsApp</a></p>' +
+    '" style="background:' + COR_BOTAO + ';color:#fff;padding:12px 20px;text-decoration:none;display:inline-block">Confirmar pelo WhatsApp</a></p>' +
     '<p>Se precisar falar comigo antes, é pelo mesmo WhatsApp.' +
     (hoje ? '' : ' Se precisar remarcar, me avise ainda hoje.') + '</p>' +
     '<p>Charlotte · DVÄRA</p>';
@@ -239,7 +282,7 @@ function enviarResumo_(x) {
   const numero = foneWhats_(x.whats);
   const botao = numero
     ? '<p><a href="https://wa.me/' + numero + '?text=' + encodeURIComponent(texto) +
-      '" style="background:#9d86c9;color:#fff;padding:12px 20px;border-radius:6px;text-decoration:none;display:inline-block">Abrir WhatsApp com a mensagem pronta</a></p>'
+      '" style="background:' + COR_BOTAO + ';color:#fff;padding:12px 20px;text-decoration:none;display:inline-block">Abrir WhatsApp com a mensagem pronta</a></p>'
     : '<p>Sem WhatsApp no cadastro.</p>';
   const m = x.map;
   const html =

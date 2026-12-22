@@ -61,5 +61,17 @@ post({status:'authorized',token:'tok123',transaction:{hash:'T3'},item:{product_n
 ok(/presencial, na R\. Hilário Magro Junior/.test(decodeURIComponent(pagos()[pagos().length-1].htmlBody)),'presencial devia trazer o endereço');
 const l3=sheets.Pagamentos.rows[sheets.Pagamentos.rows.length-1]; l3[10]=new Date(Date.now()-60000); eventos=[];
 const a2=sent.length; ctx.enviarLembretes(); ok(sent.length===a2 && /não enviado/.test(l3[11]),'sessão cancelada: não manda lembrete');
+// leitura por e-mail: só sai quando tem e-mail e texto
+const b4=sent.length;
+post({origem:'mapeamento',nome:'Caio Lima',whatsapp:'(19) 97777-6666',email:'caio@x.com',resultado:'Filtro Busca',frase:'x',emocao:'medo',respostas:{},leitura:'O SEU FILTRO: BUSCA\n\nVocê já fez muita coisa.\n\n<script>x</script>'});
+const lei=sent.slice(b4).filter(m=>m.to==='caio@x.com');
+ok(lei.length===1 && /A sua leitura/.test(lei[0].subject),'a pessoa devia receber 1 e-mail com a leitura');
+ok(lei.length && /\?agendar/.test(lei[0].htmlBody) && !/<script>/.test(lei[0].htmlBody),'o e-mail da leitura devia ter o botão de agendar e escapar HTML');
+// anamnese
+const b5=sent.length;
+post({origem:'anamnese',nome:'Caio Lima',email:'caio@x.com',whatsapp:'19977776666',nascimento:'1990-01-01',cidade:'Campinas',hipnose:'Não',motivos:['Ansiedade','Insônia'],intensidade:'7',afeta:'durmo mal',tempo:'2 a 4 anos',medicacao:'nenhuma',acompanhamento:'não',praticas:'meditação',chegou:'Instagram',concordo:true});
+ok(sheets.Anamneses && sheets.Anamneses.rows.length===2 && sheets.Anamneses.rows[1][7]==='Ansiedade, Insônia','a anamnese devia virar linha com os motivos juntos');
+ok(sent.slice(b5).some(m=>/^Anamnese recebida/.test(m.subject)&&m.to==='dvara.medicinaviva@gmail.com'),'a Charlotte devia receber o aviso da anamnese');
+ok(!sent.some(m=>/9d86c9/.test(m.htmlBody||'')),'nenhum e-mail pode ter o lilás antigo');
 if(falhas.length){ console.log('FALHOU:\n - '+falhas.join('\n - ')); process.exit(1); }
 console.log('Tudo certo: '+sent.length+' e-mails simulados, nenhum repetido.');
