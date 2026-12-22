@@ -50,7 +50,7 @@
   .passo{margin-top:22px}
   .passo .btn{margin-top:10px;width:100%;max-width:340px;padding:16px 20px}
   .passo-num{font-family:var(--cinzel,Cinzel),serif;font-size:.72rem;letter-spacing:.2em;color:var(--gold-soft)}
-  .reservado{font-size:1rem;color:#cfc6b6;text-align:center;margin:10px 0 0}
+  .panorama .reservado{font-size:1rem;color:#cfc6b6;text-align:center;margin:10px 0 0}
   .reservado b{color:var(--gold-soft);font-weight:500}
   .hidden2{display:none}
   .hidden{display:none}
@@ -165,7 +165,7 @@ function filtroTexto(f){
 }
 function blocoEspelho(){ const e=D.espelho; return `<div class="panorama"><h3>SESSÃO ESPELHO</h3><p style="text-align:center;font-style:italic">${e.titulo}</p><div class="info">${e.info}</div>${P2(e.texto)}<a class="btn" style="text-decoration:none" href="espelho.html">${e.botao}</a></div>`; }
 function blocoPanorama(){ const pn=D.leit.panorama; return `<div class="panorama"><h3>${pn.titulo}</h3><div class="info">${S.desconto?pn.info_desconto:pn.info}</div>
-    <div id="agenda-area">${S.desconto?`<p class="instr" style="color:var(--gold-soft)">${pn.aviso_desconto}</p>`:''}<div class="passo" id="passo1"><div class="passo-num">PASSO 1 DE 2</div><button class="btn" id="btn-horario" onclick="abrirAgenda(true)">ESCOLHER DIA E HORÁRIO</button></div><div class="passo hidden2" id="passo2"><p class="reservado"><b>&#10003; Horário reservado.</b> Agora é só confirmar com o pagamento.</p><div class="passo-num" style="margin-top:18px">PASSO 2 DE 2</div><button class="btn" id="btn-agendar" onclick="agendar()">${D.leit.panorama.botao}</button><p class="instr" style="font-size:.9rem;margin-top:12px"><a href="#" onclick="abrirAgenda(true);return false" style="color:#a89c88">trocar o horário</a></p></div>
+    <div id="agenda-area">${S.desconto?`<p class="instr" style="color:var(--gold-soft)">${pn.aviso_desconto}</p>`:''}<div class="passo" id="passo1"><div class="passo-num">PASSO 1 DE 2</div><button class="btn" id="btn-horario" onclick="abrirAgenda(true)">ESCOLHER DIA E HORÁRIO</button></div><div class="passo hidden2" id="passo2"><p class="reservado"><b>&#10003; Horário reservado.</b> Agora é só confirmar com o pagamento.</p><div class="passo-num" style="margin-top:18px">PASSO 2 DE 2</div><button class="btn" id="btn-agendar" onclick="agendar()">${D.leit.panorama.botao}</button></div>
     <p class="cancel">${D.leit.panorama.cancelamento}</p></div>
     <p class="confianca">${(S.cansaco||S.acol)?'Sem pressa. Quando quiser, a porta está aberta.':D.leit.panorama.confianca}</p></div>`; }
 const P2 = t => '<p>'+t.replace(/\n\n/g,'</p><p>')+'</p>';
