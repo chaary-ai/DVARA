@@ -9,7 +9,7 @@ Sheet.prototype.getRange=function(r,c,nr,nc){ const s=this; nr=nr||1; nc=nc||1;
   return {getValue:()=>(s.rows[r-1]||[])[c-1], getValues:()=>s.rows.slice(r-1,r-1+nr).map(x=>{const y=x.slice(c-1,c-1+nc); while(y.length<nc) y.push(''); return y;}), setValue:v=>{s.rows[r-1][c-1]=v;}, setValues:vs=>{vs.forEach((row,k)=>row.forEach((v,q)=>{s.rows[r-1+k][c-1+q]=v;}));}}; };
 const sheets={};
 // Calendly simulado
-let eventos=[]; const convidados={}; const cancelados=[]; let calendlyFora=false;
+let eventos=[]; const convidados={}; const convidadosPorUri={}; const cancelados=[]; let calendlyFora=false;
 const RealDate=Date; let agora=new RealDate('2026-12-23T13:00:00Z');
 const ctx={console, JSON, String, encodeURIComponent, Math, Buffer,
  Date: class extends RealDate{constructor(...a){ super(...(a.length?a:[agora])); } static now(){return +agora;}},
@@ -24,6 +24,7 @@ const ctx={console, JSON, String, encodeURIComponent, Math, Buffer,
    if(calendlyFora) return {getResponseCode:()=>503,getContentText:()=>''};
    let body={};
    if(/\/cancellation$/.test(u)){ cancelados.push(u.split('/').slice(-2)[0]); const uuid=u.split('/').slice(-2)[0]; eventos=eventos.filter(e=>!e.uri.endsWith(uuid)); return {getResponseCode:()=>201,getContentText:()=>'{"resource":{}}'}; }
+   const mi=u.match(/\/invitees\/([^/?]+)$/); if(mi){ return {getResponseCode:()=>200,getContentText:()=>JSON.stringify({resource:convidadosPorUri[u]||{}})}; }
    const m=u.match(/scheduled_events\/([^/?]+)\/invitees/); if(m) body={collection:convidados[m[1]]?[convidados[m[1]]]:[]};
    else if(/scheduled_events\?/.test(u)) body={collection:eventos};
    return {getResponseCode:()=>200,getContentText:()=>JSON.stringify(body)}; }}};
@@ -44,7 +45,7 @@ const PAG=sheets.Pagamentos;
 const at=t=>{ agora=new RealDate(t); };
 
 at(T0+10*60*1000); ctx.verificarReservas_();
-const R=()=>sheets.Reservas.rows; const sit=n=>(R().find(r=>r[2]===n)||[])[9];
+const R=()=>sheets.Reservas.rows; const sit=n=>(R().find(r=>r[2]===n)||[])[9]; const sit2=u=>(R().find(r=>String(r[1]).endsWith('/'+u))||[])[9];
 ok(R().length===5,'devia registrar 4 Panoramas novas (A, B, C, F), fora o cabeçalho; registrou '+(R().length-1));
 ok(!R().some(r=>r[2]==='Dora Antiga'||r[2]==='Outro Evento'),'reserva antiga e outro evento ficam de fora');
 ok(R().find(r=>r[2]==='Ana Lima')[5]==='177' && R().find(r=>r[2]==='Caio Cedo')[5]==='222','valor vem do utm, e sem utm vale 222');
@@ -92,5 +93,28 @@ reserva('G','Gil','gil@x.com',T0+24*H,T0+5*24*H,'222'); ctx.verificarReservas_()
 eventos=eventos.filter(e=>!e.uri.endsWith('/G')); ctx.verificarReservas_();
 ok(/^cancelada ou remarcada/.test(sit('Gil')),'se a pessoa cancelou, só registra');
 
+// Remarcação: Bia (paga) remarca duas vezes; Gil remarca três vezes
+{ const base='https://api.calendly.com/scheduled_events/';
+  convidadosPorUri[base+'B/invitees/b1']={email:'bia@x.com'};
+  reserva('B2','Bia Paga','bia@x.com',agora.getTime(),T0+5*24*H,'222'); convidados['B2'].old_invitee=base+'B/invitees/b1'; convidados['B2'].reschedule_url='https://calendly.com/reschedulings/b2';
+  convidadosPorUri[base+'G0/invitees/g0']={email:'gil@x.com'};
+  convidadosPorUri[base+'G1/invitees/g1']={email:'gil@x.com',old_invitee:base+'G0/invitees/g0'};
+  convidadosPorUri[base+'G2/invitees/g2']={email:'gil@x.com',old_invitee:base+'G1/invitees/g1'};
+  reserva('G3','Gil Muda','gil@x.com',agora.getTime(),T0+6*24*H,'222'); convidados['G3'].old_invitee=base+'G2/invitees/g2';
+  PAG.appendRow([new RealDate(T0),'T7','Sessão Panorama','Gil Muda','gil@x.com','','authorized','sim','x',new RealDate(T0+24*H),'','enviado']);
+  const n0=sent.length; ctx.verificarReservas_();
+  ok(/^paga · remarcada 1x/.test(sit2('B2')),'Bia remarcou: continua paga ('+sit2('B2')+')');
+  const pb=PAG.rows.find(r=>r[4]==='bia@x.com'); ok(+new RealDate(pb[9])===T0+5*24*H && pb[11]==='','pagamento da Bia passa pro horário novo e o lembrete é refeito');
+  ok(/^conferir: remarcou 3/.test(sit2('G3')),'Gil passou do limite: fica pra Charlotte conferir ('+sit2('G3')+')');
+  ok(sent.slice(n0).some(m=>/Remarcação além do limite: Gil/.test(m.subject)),'Charlotte é avisada da 3ª remarcação');
+  ok(!sent.slice(n0).some(m=>m.to==='bia@x.com'||m.to==='gil@x.com'),'ninguém que pagou recebe cobrança');
+  ok(!cancelados.includes('B2')&&!cancelados.includes('G3'),'nada remarcado é cancelado');
+  const n1=sent.length; const ev=eventos.find(e=>e.uri.endsWith('/B2'));
+  ctx.lembrarCliente_({nome:'Bia Paga',email:'bia@x.com',sessao:'Sessão Panorama',agenda:ctx.descreverEvento_(ev)});
+  const lm=sent[n1]; ok(lm && /calendly.com\/reschedulings\/b2/.test(lm.htmlBody) && /Reagendar/.test(lm.htmlBody),'lembrete traz o botão Reagendar com o link da pessoa');
+  convidados['B2'].old_invitee=base+'G2/invitees/g2';
+  ctx.lembrarCliente_({nome:'Bia Paga',email:'bia@x.com',sessao:'Sessão Panorama',agenda:ctx.descreverEvento_(ev)});
+  const lm2=sent[n1+1]; ok(lm2 && !/reschedulings/.test(lm2.htmlBody) && /me chama no WhatsApp/.test(lm2.htmlBody),'depois de 2 remarcações, o lembrete tira o botão e manda falar com a Charlotte');
+}
 if(falhas.length){ console.log('FALHOU:\n - '+falhas.join('\n - ')); process.exit(1); }
 console.log('Reservas: tudo certo ('+sent.length+' e-mails simulados, '+cancelados.length+' horários liberados).');
