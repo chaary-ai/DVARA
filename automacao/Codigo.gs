@@ -8,6 +8,7 @@
  *    e manda para a Charlotte um e-mail só, com tudo junto e um botão de WhatsApp.
  * 2b. Manda para a pessoa a cópia da leitura do Mapeamento, com o botão da Panorama.
  * 2c. Recebe a ficha de anamnese da página de obrigado, guarda na aba "Anamneses" e avisa a Charlotte.
+ * 2d. Logo depois do pagamento, manda para a cliente a confirmação da sessão, o link da anamnese (Panorama) e as dicas pro dia.
  * 3. Manda para a cliente um lembrete por e-mail para confirmar a sessão:
  *    3 horas antes, se a sessão for no mesmo dia da compra; 24 horas antes, nos outros casos.
  *    (Rode uma vez a função instalarLembretes para ligar a checagem a cada 15 minutos.)
@@ -147,6 +148,37 @@ function tratarTicto_(d) {
 
   enviarResumo_({ produto: produto, nome: c.name || (map && map.nome) || '', email: emailTicto,
     whats: (map && map.whatsapp) || fone, map: map, agenda: agenda, lembrete: lembrete });
+  confirmarCliente_({ produto: produto, nome: c.name || (map && map.nome) || '', email: emailTicto, agenda: agenda });
+}
+
+function confirmarCliente_(x) {
+  if (!x.email) return;
+  const sessao = nomeSessao_(x.produto);
+  const primeiro = String(x.nome || '').split(' ')[0];
+  const a = x.agenda;
+  const quando = a ? ': ' + a.dia + ', às ' + a.hora : '';
+  const local = !a ? '' : (a.presencial
+    ? '<p>Vai ser presencial, na ' + esc_(ENDERECO) + '.</p>'
+    : '<p>Vai ser online, pelo Zoom.' + (a.link ? ' O link da sala: <a href="' + a.link + '">' + a.link + '</a>' : ' O link da sala está no e-mail de confirmação do agendamento.') + '</p>');
+  const botao = function (texto, url) {
+    return '<p><a href="' + url + '" style="background:' + COR_BOTAO + ';color:#fff;padding:14px 22px;text-decoration:none;display:inline-block;font-weight:bold;letter-spacing:.06em">' + texto + '</a></p>';
+  };
+  const ficha = /panorama/i.test(String(x.produto || '')) ?
+    '<p><b>Próximo passo: a sua ficha de anamnese.</b> Leva uns 5 minutos e me ajuda a te receber com segurança. Eu leio antes da nossa sessão.</p>' +
+    botao('PREENCHER MINHA FICHA', SITE_URL + '/obrigado.html#ficha') : '';
+  const html =
+    '<div style="max-width:600px;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.6;color:#1a1a1a">' +
+    '<p>Oi, ' + esc_(primeiro) + '.</p>' +
+    '<p>O seu pagamento foi aprovado e a sua ' + sessao + ' está confirmada' + quando + '.</p>' + local + ficha +
+    '<p><b>Pra aproveitar a sessão</b></p><ul style="padding-left:20px;margin:0 0 14px">' +
+    '<li>Se for online: um lugar silencioso onde ninguém te interrompa, fone de ouvido e uma conexão estável.</li>' +
+    '<li>Celular no silencioso durante toda a sessão.</li>' +
+    '<li>Roupa confortável e chegue alimentada ou alimentado.</li>' +
+    '<li>Evite bebida alcoólica no dia anterior.</li></ul>' +
+    '<p>Um dia antes, chega um lembrete pra você confirmar. Qualquer dúvida, é só me chamar no <a href="https://wa.me/' + WHATS_CHARLOTTE + '">WhatsApp</a>.</p>' +
+    '<p>Charlotte · DVÄRA</p></div>';
+  MailApp.sendEmail({ to: x.email, subject: 'A sua ' + sessao + ' está confirmada', htmlBody: html,
+    name: 'Charlotte · DVÄRA', replyTo: EMAIL_AVISO });
 }
 
 function jaRegistrada_(aba, transacao) {

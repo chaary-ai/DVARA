@@ -73,5 +73,9 @@ post({origem:'anamnese',nome:'Caio Lima',email:'caio@x.com',whatsapp:'1997777666
 ok(sheets.Anamneses && sheets.Anamneses.rows.length===2 && sheets.Anamneses.rows[1][7]==='Ansiedade, Insônia','a anamnese devia virar linha com os motivos juntos');
 ok(sent.slice(b5).some(m=>/^Anamnese recebida/.test(m.subject)&&m.to==='dvara.medicinaviva@gmail.com'),'a Charlotte devia receber o aviso da anamnese');
 ok(!sent.some(m=>/9d86c9/.test(m.htmlBody||'')),'nenhum e-mail pode ter o lilás antigo');
+// confirmação para a cliente depois do pagamento
+const conf=sent.filter(m=>/está confirmada$/.test(m.subject));
+ok(conf.some(m=>m.to==='ana@mail.com' && /Sessão Panorama/.test(m.subject) && /obrigado\.html#ficha/.test(m.htmlBody)),'a cliente da Panorama devia receber a confirmação com o link da ficha');
+ok(conf.some(m=>m.to==='bia@x.com' && /Sessão Espelho/.test(m.subject) && !/obrigado\.html/.test(m.htmlBody)),'Espelho confirma sem a ficha');
 if(falhas.length){ console.log('FALHOU:\n - '+falhas.join('\n - ')); process.exit(1); }
 console.log('Tudo certo: '+sent.length+' e-mails simulados, nenhum repetido.');
