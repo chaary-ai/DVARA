@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sessão Espelho · DVÄRA</title>
+<meta name="description" content="Leitura de Tarô Zen de Osho, ao vivo, online ou presencial em Campinas. 40 minutos, PDF com a leitura completa em até 24 horas e uma vela feita só pra você.">
+<style>
+  @font-face{font-family:'Intel One Mono';src:url(assets/fonts/intel-one-mono-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+  @font-face{font-family:'Intel One Mono';src:url(assets/fonts/intel-one-mono-latin-ext-400-normal.woff2) format('woff2');font-weight:400;font-display:swap;unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+  @font-face{font-family:'Intel One Mono';src:url(assets/fonts/intel-one-mono-latin-700-normal.woff2) format('woff2');font-weight:700;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+  @font-face{font-family:'Intel One Mono';src:url(assets/fonts/intel-one-mono-latin-ext-700-normal.woff2) format('woff2');font-weight:700;font-display:swap;unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+  @font-face{font-family:'Inter';src:url(assets/fonts/inter-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+  @font-face{font-family:'Inter';src:url(assets/fonts/inter-latin-400-italic.woff2) format('woff2');font-weight:400;font-style:italic;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+  @font-face{font-family:'Inter';src:url(assets/fonts/inter-latin-500-normal.woff2) format('woff2');font-weight:500;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+  @font-face{font-family:'Inter';src:url(assets/fonts/inter-latin-700-normal.woff2) format('woff2');font-weight:700;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+  /* ===== Identidade visual: troque aqui quando o Zé mandar os valores exatos ===== */
+  :root{
+    --bg:#0a0a0a; --surface:#121212; --text:#ededed; --text-2:#c8c8c8; --muted:#a3a3a3;
+    --line:rgba(255,255,255,.18); --line-strong:rgba(255,255,255,.45);
+    --red:#8b1e1e; --red-ui:#c0392b; --red-text:#e06a63;
+    --sans:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+    --mono:'Intel One Mono',ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace;
+    --corpo:18px;
+  }
+  @media (min-width:768px){ :root{ --corpo:19px; } }
+
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:var(--corpo);line-height:1.6;min-height:100vh}
+  .wrap{max-width:680px;margin:0 auto;padding:28px 20px 80px}
+  @media (min-width:768px){ .wrap{padding:44px 28px 96px} }
+  b,strong{color:#fff;font-weight:700}
+
+  .progress{position:fixed;top:0;left:0;right:0;height:4px;background:rgba(255,255,255,.08);z-index:50}
+  .progress>div{height:100%;background:var(--red-ui);width:0;transition:width .5s ease}
+
+  .topo{text-align:center;margin:6px 0 26px}
+  .topo .logo{display:inline-block;height:28px;width:auto}
+  @media (min-width:768px){ .topo .logo{height:32px} }
+  .topo .logo-txt{font-family:var(--mono);font-weight:700;letter-spacing:.32em;font-size:15px;color:var(--text)}
+
+  h1,h2,h3{font-family:var(--mono);font-weight:700;text-transform:uppercase;letter-spacing:.04em;line-height:1.25}
+  h1{font-size:clamp(1.5rem,6vw,2rem);text-align:center;margin-bottom:24px;color:#fff}
+  .card{background:transparent;border:none}
+  .abertura p{font-size:var(--corpo);line-height:1.65;margin-bottom:1.1em;color:var(--text-2)}
+  .abertura .aviso{color:#fff;font-weight:500}
+  .abertura .gancho{font-family:var(--mono);font-weight:700;color:#fff;text-align:center;font-size:clamp(1.05rem,4.6vw,1.25rem);line-height:1.45;margin:-8px 0 26px}
+
+  .simbolo{display:block;margin:4px auto 22px;width:132px;height:132px;color:#fff;opacity:.9}
+  .simbolo svg{width:100%;height:100%;stroke-width:.8px}
+  .respira{animation:respira 6s ease-in-out infinite;transform-origin:50% 50%}
+  @keyframes respira{0%,100%{transform:scale(.9);opacity:.55}50%{transform:scale(1.06);opacity:1}}
+
+  .btn{display:inline-block;margin-top:24px;padding:16px 28px;border:1px solid var(--line-strong);background:transparent;color:#fff;
+    font-family:var(--mono);font-weight:700;font-size:15px;letter-spacing:.12em;cursor:pointer;transition:background .25s,border-color .25s;text-transform:uppercase;line-height:1.35}
+  .btn:hover,.btn:focus-visible{background:var(--red);border-color:var(--red);outline:none}
+  .btn:disabled{opacity:.35;cursor:not-allowed}
+  .voltar{background:none;border:none;color:var(--muted);font-family:var(--mono);font-size:14px;letter-spacing:.12em;cursor:pointer;padding:10px 0;margin-bottom:8px}
+  .voltar:hover{color:#fff}
+
+  .q-num{font-family:var(--mono);font-size:14px;letter-spacing:.14em;color:var(--red-text);margin-bottom:14px}
+  .q-text{font-family:var(--mono);font-weight:700;font-size:clamp(1.2rem,5vw,1.45rem);line-height:1.4;margin-bottom:26px;color:#fff}
+  .opcao{display:block;width:100%;text-align:left;padding:16px 18px;margin-bottom:10px;background:transparent;border:1px solid var(--line);color:var(--text);
+    font-family:var(--sans);font-size:17px;line-height:1.5;cursor:pointer;transition:background .25s,border-color .25s,color .25s}
+  @media (min-width:768px){ .opcao{font-size:18px} }
+  .opcao:hover{border-color:var(--line-strong);background:rgba(255,255,255,.04)}
+  .opcao.sel,.opcao.acende{border-color:var(--red-ui);background:var(--red);color:#fff}
+  textarea{width:100%;background:transparent;border:1px solid var(--line-strong);color:#fff;font-family:var(--sans);font-size:18px;padding:14px;min-height:96px;resize:vertical}
+  textarea:focus{outline:none;border-color:var(--red-ui)}
+
+  .leitura{background:var(--surface);border:1px solid var(--line);padding:26px 18px}
+  @media (min-width:768px){ .leitura{padding:40px 36px} }
+  .leitura h2{color:#fff;font-size:16px;letter-spacing:.1em;margin:34px 0 14px;padding-top:18px;border-top:1px solid var(--line)}
+  .leitura h2:first-of-type{border-top:none;padding-top:0}
+  .leitura p{font-size:var(--corpo);line-height:1.7;margin-bottom:1em;color:var(--text-2)}
+  .leitura .citacao{border-left:3px solid var(--red-ui);padding-left:16px;margin:18px 0}
+  .leitura .citacao p{color:#fff}
+  .datilo{font-family:var(--mono);color:#fff}
+  .cursor{display:inline-block;width:.55em;height:1.05em;margin-left:2px;vertical-align:-.15em;background:var(--red-ui);animation:pisca 1s steps(1) infinite}
+  @keyframes pisca{50%{opacity:0}}
+
+  .panorama{margin-top:36px;border:1px solid var(--line-strong);padding:28px 18px;text-align:center;background:var(--surface)}
+  @media (min-width:768px){ .panorama{padding:36px 32px} }
+  .panorama h3{color:#fff;font-size:20px;letter-spacing:.08em;margin-bottom:8px}
+  .panorama .info{font-family:var(--mono);font-size:14px;letter-spacing:.06em;color:var(--text-2);margin-bottom:20px;line-height:1.5}
+  .panorama p{font-size:var(--corpo);line-height:1.65;color:var(--text-2);text-align:left;margin-bottom:14px}
+  .panorama .confianca{font-style:italic;color:var(--text-2);text-align:center;margin-top:18px}
+  .panorama .instr{font-size:17px;color:var(--text-2);text-align:center;margin:8px 0 0}
+  .panorama .cancel{font-size:15px;color:var(--muted);text-align:center;margin-top:12px}
+  .panorama .reservado{font-size:17px;color:var(--text-2);text-align:center;margin:10px 0 0}
+  .formato-btns{display:flex;gap:12px;justify-content:center;margin:24px 0}
+  .formato-btns .btn{margin-top:0;padding:12px 24px}
+  .formato-btns .btn.sel{background:var(--red);border-color:var(--red)}
+  .passo{margin-top:20px}
+  .passo .btn{margin-top:10px;width:100%;max-width:360px;padding:17px 18px}
+  .hidden,.hidden2{display:none}
+
+  .campo{display:block;width:100%;background:transparent;border:1px solid var(--line-strong);color:#fff;font-family:var(--sans);font-size:18px;padding:14px 16px;margin-bottom:12px}
+  .campo::placeholder,textarea::placeholder{color:#8f8f8f}
+  .campo:focus{outline:none;border-color:var(--red-ui)}
+  .lgpd{display:flex;gap:10px;align-items:flex-start;font-size:16px;line-height:1.5;color:var(--text-2);margin:8px 0 4px;text-align:left}
+  .lgpd input{margin-top:5px;width:18px;height:18px;accent-color:var(--red-ui);flex:none}
+  .selo{font-family:var(--mono);font-weight:700;letter-spacing:.1em;font-size:16px;color:#fff;border:1px solid var(--red-ui);padding:14px 16px;text-align:center;margin-bottom:28px}
+  .footer-note{margin-top:36px;font-size:15px;color:var(--muted);text-align:center}
+
+  /* Entrada de cada tela e dos blocos da leitura: só esmaece, sem deslizar */
+  .fade{animation:fade .5s ease}
+  @keyframes fade{from{opacity:0}to{opacity:1}}
+  .revela{opacity:0;transition:opacity .9s ease}
+  .revela.visto{opacity:1}
+
+  /* Pausa de leitura antes do resultado */
+  #lendo{position:fixed;inset:0;z-index:60;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:32px;text-align:center}
+  #lendo .simbolo{width:150px;height:150px;margin-bottom:26px}
+  #lendo .gira-lento{animation:giraLento 9s linear infinite}
+  @keyframes giraLento{to{transform:rotate(360deg)}}
+  #lendo p{font-family:var(--mono);font-size:16px;letter-spacing:.06em;color:var(--text-2);min-height:1.6em;transition:opacity .4s}
+
+  /* Tela depois de reservar o horário */
+  #redir{position:fixed;inset:0;z-index:2147483647;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:32px;text-align:center}
+  #redir .caixa{max-width:420px}
+  #redir .ok{font-size:2.6rem;color:var(--red-text);line-height:1}
+  #redir h3{color:#fff;font-size:18px;letter-spacing:.08em;margin:18px 0 14px}
+  #redir p{color:var(--text-2);font-size:18px;margin:0 0 8px}
+  #redir .gira{width:34px;height:34px;border:2px solid rgba(255,255,255,.2);border-top-color:var(--red-ui);border-radius:50%;margin:26px auto 0;animation:gira 1s linear infinite}
+  @keyframes gira{to{transform:rotate(360deg)}}
+
+  /* Cuidado obrigatório: quem pediu "reduzir movimento" vê tudo parado */
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    .revela{opacity:1}
+  }
+</style>
+<style>
+  .capa{width:100%;display:block;margin:0 0 28px;border:1px solid var(--line)}
+  h1{margin-bottom:14px}
+  .sub{font-size:var(--corpo);line-height:1.6;text-align:center;color:var(--text-2);margin-bottom:10px}
+  .meta{font-family:var(--mono);font-size:14px;letter-spacing:.06em;color:var(--text-2);text-align:center;margin-bottom:32px;line-height:1.5}
+  .leitura > h2:first-child{margin-top:0}
+  .leitura ul{margin:0 0 1em 1.2em}
+  .leitura li{font-size:var(--corpo);line-height:1.65;color:var(--text-2);margin-bottom:.5em}
+  .leitura li::marker{color:var(--red-text)}
+  .panorama .btn{width:100%;max-width:360px;padding:17px 18px;text-decoration:none}
+  .recebe{text-align:left;margin:4px 0 22px}
+  .recebe .rotulo{font-family:var(--mono);font-weight:700;font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:#fff;text-align:center;margin:0 0 14px}
+  .recebe .valor{text-align:center;color:#fff;font-weight:500;border-top:1px solid var(--line);padding-top:14px;margin-top:6px}
+  .links{text-align:center;margin-top:36px}
+  .links a{display:block;color:#fff;font-size:17px;margin:14px 0;text-underline-offset:4px;text-decoration-color:var(--red-ui)}
+</style>
+</head><body><div class="wrap">
+<div class="topo"><img class="logo" src="assets/logo-dvara-branco.png" alt="DVÄRA" width="640" height="165"></div>
+<img class="capa" src="assets/capa-espelho.jpg" alt="Sessão Espelho">
+<h1>SESSÃO ESPELHO</h1>
+<p class="sub">Uma leitura de Tarô Zen de Osho, ao vivo, que traz o conselho que o seu momento pede.</p>
+<p class="meta">40 MINUTOS · ONLINE OU PRESENCIAL EM CAMPINAS · R$ 333</p>
+
+<div class="leitura">
+<h2>Quando a cabeça já não resolve</h2>
+<p>Tem decisão que fica parada meses. Você pensa, pergunta pra todo mundo, faz lista de prós e contras, e continua no mesmo lugar. Tem relação que você não consegue ler: um dia parece uma coisa, no outro parece outra. E tem momento em que tudo pede uma direção e nada aponta pra ela. É quando você precisa de um conselho que ninguém à sua volta consegue dar.</p>
+
+<h2>O que é</h2>
+<p>O tarô tradicional costuma ser usado pra tentar saber o que vai acontecer. O Tarô Zen de Osho olha pro agora e funciona como um conselheiro. Ele parte de um princípio: o que acontece do lado de fora reflete o que você pensa e sente por dentro, mesmo quando você ainda não sabe nomear. Você não precisa chegar com uma pergunta pronta. A energia que você traz naquele momento conduz a tiragem, e as cartas mostram o que está acontecendo dentro de você, o que você está segurando e o que já está pronto pra mudar.</p>
+<p>É o lado místico do DVÄRA, e a tiragem é feita ao vivo, na sua frente.</p>
+
+<h2>Como funciona</h2>
+<p>No começo da sessão, você me conta o que está sentindo e o que está atravessando, do seu jeito, sem precisar formular pergunta. Enquanto você fala, eu me conecto com o seu campo, e é essa energia que direciona a tiragem e a disposição das cartas. Depois eu leio cada carta com você. O Tarô Zen tem sete disposições, cada uma traz um tipo de percepção:</p>
+<ul>
+<li><b>Diamante:</b> cinco cartas sobre um tema que está pesando, mostrando o que influencia por dentro sem você ver, o que influencia por fora e o entendimento que destrava.</li>
+<li><b>Chave:</b> oito cartas pra trazer à luz o que está escondido, mostrando o que você reprime e o que o seu espírito pede.</li>
+<li><b>Pássaro em Voo:</b> sete cartas sobre o seu momento presente, mostrando o medo que segura o voo, o que te sustenta e o novo nível de consciência que espera por você.</li>
+<li><b>Relacionamento:</b> quatro cartas sobre a dinâmica entre você e outra pessoa, mostrando a essência da relação e os desafios dela.</li>
+<li><b>Espelho das relações:</b> doze cartas pra enxergar o que uma relação reflete sobre você, no corpo, no coração e na mente.</li>
+<li><b>Paradoxo:</b> três cartas, mostrando como você está agora, o que te trouxe até aqui e a chave pra entender essa passagem.</li>
+<li><b>Cruz Celta:</b> dez cartas, a leitura mais completa de uma situação.</li>
+</ul>
+
+<h2>Com o que você sai</h2>
+<p>Na hora, a leitura de cada carta e o conselho que elas trazem pro seu momento, com orientações práticas pro que apareceu: ervas, banhos e um primeiro movimento que caiba na sua vida. Em até 24 horas depois da sessão, chega no seu e-mail a leitura completa em PDF: eu junto as cartas numa leitura só, mais profunda, escrita só pra você, um conselho astral a partir do campo vibracional do seu momento, que conversa diretamente com o que você está vivendo.</p>
+<p>E uma vela da Chama da Serpente, feita só pra você. Os detalhes estão logo abaixo.</p>
+
+<h2>Pra quem é</h2>
+<p>Pra quem não quer entrar em processo agora, mas precisa de um conselho pro momento que está vivendo, daqueles que ninguém à sua volta consegue dar.</p>
+</div>
+
+<div class="panorama">
+<h3>SESSÃO ESPELHO</h3>
+<div class="info">R$ 333 · 40 MINUTOS · ONLINE OU PRESENCIAL EM CAMPINAS</div>
+<div class="recebe">
+<p class="rotulo">O que você recebe</p>
+<p><b>1. A leitura ao vivo.</b> 40 minutos com a tiragem feita na sua frente e cada carta lida com você.</p>
+<p><b>2. O conselho por escrito.</b> Em até 24 horas, a leitura completa em PDF no seu e-mail: um conselho astral escrito só pra você.</p>
+<p><b>3. A sua vela da Chama da Serpente.</b> A Chama da Serpente é o meu ateliê de velas ritualísticas. Cada vela é moldada à mão, uma de cada vez, em cera de abelha 100% natural. A sua só começa depois da nossa sessão: eu faço a minha limpeza, defumo o espaço, me conecto de novo com o seu campo e monto a vela com as ervas, as especiarias e os cristais que apareceram nas suas cartas. Ela sai imantada com a direção que a leitura trouxe e chega na sua casa com frete incluso.</p>
+<p><i>Por que ela vem junto.</i> A leitura abre um caminho, e o dia a dia costuma apagar o que se abriu. A serpente troca de pele sem deixar de ser quem é, e a vela carrega esse movimento: cada vez que você acende, volta ao conselho das cartas e ao primeiro passo que a gente definiu, num gesto de dois minutos. Salve suas forças.</p>
+<p class="valor">Sozinha, uma vela da Chama da Serpente sai por R$ 150. Na Sessão Espelho, ela já vem incluída.</p>
+</div>
+<p class="instr">Me chama no WhatsApp pra gente combinar o dia e o horário. Depois eu te mando o link de pagamento.</p>
+<a class="btn" href="https://wa.me/5519989278989?text=Ol%C3%A1%2C%20Charlotte.%20Gostaria%20de%20agendar%20uma%20Sess%C3%A3o%20Espelho%20%F0%9F%AA%9E" target="_blank" rel="noopener">AGENDAR PELO WHATSAPP</a>
+<p class="cancel">Cancelamento ou remarcação sem custo até 24 horas antes do horário agendado.</p>
+</div>
+
+<div class="links">
+<a href="index.html">Quer entender o seu momento como um todo? Faça o Mapeamento</a>
+<a href="https://wa.me/5519989278989?text=Ol%C3%A1%2C%20Charlotte.%20Gostaria%20de%20encomendar%20uma%20vela." target="_blank" rel="noopener">Encomendas de velas: fale comigo</a>
+</div>
+<div class="footer-note">A leitura de Tarô é um atendimento místico e não substitui avaliação médica ou psicológica.</div>
+</div>
+
+</body></html>
