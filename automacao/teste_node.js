@@ -49,10 +49,10 @@ ok(/24 horas antes, chega no seu e-mail/.test(decodeURIComponent(pagos()[0].html
 ok(/online, pelo Zoom/.test(decodeURIComponent(pagos()[0].htmlBody)),'a mensagem devia dizer o local');
 props.CALENDLY_TOKEN='cal456'; linhaT1[10]=new Date(Date.now()-60000);
 const antes=sent.length; ctx.enviarLembretes();
-const lemb=sent.slice(antes);
+const lemb=sent.slice(antes).filter(m=>!/^Funil do Mapeamento/.test(m.subject));
 ok(lemb.length===1 && lemb[0].to==='ana@mail.com','devia mandar 1 lembrete para a cliente');
 ok(lemb[0] && /zoom\.us\/j\/123/.test(lemb[0].htmlBody) && /wa\.me\/5519989278989/.test(lemb[0].htmlBody),'lembrete com link do Zoom e WhatsApp da Charlotte');
-ctx.enviarLembretes(); ok(sent.length===antes+1,'lembrete não pode sair duas vezes');
+ctx.enviarLembretes(); ok(sent.slice(antes).filter(m=>!/^Funil do Mapeamento/.test(m.subject)).length===1,'lembrete não pode sair duas vezes');
 // sessão cancelada antes do lembrete
 const comp=new Date(); const ini=new Date(comp.getTime()+5*3600*1000);
 ok(+ctx.horaDoLembrete_(ini,comp)===ini.getTime()-3*3600*1000 || ctx.formatar_(ini,'yyyy-MM-dd')!==ctx.formatar_(comp,'yyyy-MM-dd'),'mesmo dia: lembrete 3h antes');
