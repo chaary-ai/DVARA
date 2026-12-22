@@ -43,7 +43,7 @@ const MSG_WHATS_SEM_DATA = 'Oi, {nome}. Aqui é a Charlotte, do DVÄRA. Recebi a
 // ========================
 
 const CAB_MAP = ['Data', 'Nome', 'WhatsApp', 'E-mail', 'Resultado', 'Frase', 'Emoção', 'Respostas', 'Pago', 'Seguimento 1', 'Seguimento 2'];
-const CAB_ANA = ['Data', 'Nome', 'E-mail', 'WhatsApp', 'Nascimento', 'Cidade', 'Já foi hipnotizada(o)', 'O que trouxe', 'Intensidade (0 a 10)', 'Como afeta a vida', 'Há quanto tempo', 'Medicação contínua', 'Acompanhamento médico ou psicológico', 'Terapias e práticas', 'Como chegou', 'Concordou'];
+const CAB_ANA = ['Data', 'Nome', 'E-mail', 'WhatsApp', 'Nascimento', 'Cidade', 'Já foi hipnotizada(o)', 'O que trouxe', 'Intensidade (0 a 10)', 'Como afeta a vida', 'Há quanto tempo', 'Medicação contínua', 'Acompanhamento médico ou psicológico', 'Terapias e práticas', 'Como chegou', 'Concordou', 'Condições de saúde', 'Sobre as condições', 'Responsável (menor de 18)', 'WhatsApp do responsável'];
 const CAB_SAIR = ['Data', 'E-mail'];
 const CAB_FUN = ['Dia', 'Etapa', 'Pessoas'];
 const CAB_RES = ['Reservado em', 'Evento', 'Nome', 'E-mail', 'Início', 'Valor', 'Lembrete em', 'Liberar em', 'Lembrete enviado', 'Situação'];
@@ -246,13 +246,14 @@ function enviarLeitura_(d) {
 function salvarAnamnese_(d) {
   const aba = aba_('Anamneses', CAB_ANA);
   const linha = [new Date(), d.nome, d.email, d.whatsapp, d.nascimento, d.cidade, d.hipnose, (d.motivos || []).join(', '),
-    d.intensidade, d.afeta, d.tempo, d.medicacao, d.acompanhamento, d.praticas, d.chegou, d.concordo ? 'sim' : 'não']
+    d.intensidade, d.afeta, d.tempo, d.medicacao, d.acompanhamento, d.praticas, d.chegou, d.concordo ? 'sim' : 'não',
+    (d.condicoes || []).join(', '), d.condicoesDetalhe, d.responsavel, d.responsavelWhats]
     .map(function (v, i) { return i === 0 ? v : (v == null ? '' : String(v).slice(0, 3000)); });
   aba.appendRow(linha);
   const itens = CAB_ANA.slice(1).map(function (c, i) {
     return '<tr><td style="padding:6px 12px 6px 0;color:#555;vertical-align:top">' + esc_(c) + '</td><td style="padding:6px 0">' + esc_(linha[i + 1]).replace(/\n/g, '<br>') + '</td></tr>';
   }).join('');
-  MailApp.sendEmail({ to: EMAIL_AVISO, subject: 'Anamnese recebida · ' + (d.nome || ''),
+  MailApp.sendEmail({ to: EMAIL_AVISO, subject: 'Anamnese recebida · ' + (d.nome || '') + (d.responsavel ? ' · menor de idade' : ''),
     htmlBody: '<p><b>' + esc_(d.nome) + '</b> preencheu a ficha de anamnese.</p><table style="font-family:Arial,sans-serif;font-size:14px">' + itens + '</table><p>Está tudo na aba Anamneses da planilha.</p>' });
 }
 
@@ -687,6 +688,7 @@ function aba_(nome, cab) {
   const planilha = SpreadsheetApp.openById(PLANILHA_ID);
   let aba = planilha.getSheetByName(nome);
   if (!aba) { aba = planilha.insertSheet(nome); aba.appendRow(cab); aba.setFrozenRows(1); }
+  else if (aba.getLastColumn && aba.getLastColumn() < cab.length) aba.getRange(1, 1, 1, cab.length).setValues([cab]); // colunas novas ganham título
   return aba;
 }
 function nomeSessao_(produto) {
