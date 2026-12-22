@@ -253,7 +253,7 @@ function salvarAnamnese_(d) {
   const itens = CAB_ANA.slice(1).map(function (c, i) {
     return '<tr><td style="padding:6px 12px 6px 0;color:#555;vertical-align:top">' + esc_(c) + '</td><td style="padding:6px 0">' + esc_(linha[i + 1]).replace(/\n/g, '<br>') + '</td></tr>';
   }).join('');
-  MailApp.sendEmail({ to: EMAIL_AVISO, subject: 'Anamnese recebida · ' + (d.nome || '') + (d.responsavel ? ' · menor de idade' : ''),
+  MailApp.sendEmail({ to: EMAIL_AVISO, subject: 'Anamnese recebida · ' + (d.nome || '') + (d.responsavel ? ' · menor de idade' : '') + (/psicose/i.test((d.condicoes || []).join(' ')) ? ' · conferir antes da sessão: psicose' : ''),
     htmlBody: '<p><b>' + esc_(d.nome) + '</b> preencheu a ficha de anamnese.</p><table style="font-family:Arial,sans-serif;font-size:14px">' + itens + '</table><p>Está tudo na aba Anamneses da planilha.</p>' });
 }
 

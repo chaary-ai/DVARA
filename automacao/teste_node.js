@@ -74,6 +74,8 @@ const b5=sent.length;
 post({origem:'anamnese',nome:'Caio Lima',email:'caio@x.com',whatsapp:'19977776666',nascimento:'1990-01-01',cidade:'Campinas',hipnose:'Não',motivos:['Ansiedade','Insônia'],intensidade:'7',afeta:'durmo mal',tempo:'2 a 4 anos',medicacao:'nenhuma',acompanhamento:'não',praticas:'meditação',chegou:'Instagram',concordo:true,condicoes:['Diabetes'],condicoesDetalhe:'tipo 2, controlado',responsavel:'Rita Lima',responsavelWhats:'(19) 97777-1111'});
 ok(sheets.Anamneses.rows[1][16]==='Diabetes'&&sheets.Anamneses.rows[1][18]==='Rita Lima'&&sheets.Anamneses.rows[0].length===20,'condições e responsável deviam ir pra planilha');
 ok(sent.some(m=>/^Anamnese recebida · Caio Lima · menor de idade/.test(m.subject)),'menor de idade devia aparecer no assunto do aviso');
+post({origem:'anamnese',nome:'Lia',email:'lia@x.com',motivos:['Ansiedade'],condicoes:['Psicose ou esquizofrenia'],concordo:true});
+ok(sent.some(m=>/^Anamnese recebida · Lia · conferir antes da sessão: psicose/.test(m.subject)),'psicose devia aparecer no assunto do aviso');
 ok(sheets.Anamneses && sheets.Anamneses.rows.length===2 && sheets.Anamneses.rows[1][7]==='Ansiedade, Insônia','a anamnese devia virar linha com os motivos juntos');
 ok(sent.slice(b5).some(m=>/^Anamnese recebida/.test(m.subject)&&m.to==='dvara.medicinaviva@gmail.com'),'a Charlotte devia receber o aviso da anamnese');
 ok(!sent.some(m=>/9d86c9/.test(m.htmlBody||'')),'nenhum e-mail pode ter o lilás antigo');
