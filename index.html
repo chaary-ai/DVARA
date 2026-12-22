@@ -163,7 +163,7 @@ function render(){
   const step=passos()[S.i]; prog(); snap();
   if(step==='abertura'){
     app().innerHTML=`<div class="card fade abertura">${simbolo('respira')}<h1>MAPEAMENTO VISCERAL</h1><p class="gancho">${D.gancho}</p><p>${D.abertura.replace(/\n\n/g,'</p><p>')}</p>
-      <p class="aviso">O Mapeamento é gratuito.</p>
+      <p class="aviso">O Mapeamento é gratuito. Você lê a sua leitura na hora e recebe uma cópia no seu e-mail.</p>
       <button class="btn" onclick="ir()">COMEÇAR</button></div>`;
   } else if(step.startsWith('q')){
     const k=+step.slice(1), q=D.perg[k];
