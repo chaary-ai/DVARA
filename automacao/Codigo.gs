@@ -30,6 +30,7 @@ const WHATS_CHARLOTTE = '5519989278989';
 const ENDERECO = 'R. Hilário Magro Junior, 113, Bosque, Campinas';
 const SITE_URL = 'https://dvara-theta.vercel.app'; // endereço oficial do Mapeamento
 const COR_BOTAO = '#8b1e1e';
+const WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbzCNlmo9rC4Qy0Neo0WJUIsSS93OVcimLUQHcigZYUzyXv0sIy-DbvMH3JFd31x2_KB/exec'; // o endereço deste próprio script
 const SEGUIMENTO_DESDE = new Date('2026-12-22T03:00:00Z'); // só Mapeamentos a partir de 22/12/2026
 // Mensagem que já vem escrita no botão de WhatsApp. Os campos entre chaves são preenchidos sozinhos.
 const MSG_WHATS = 'Oi, {nome}. Aqui é a Charlotte, do DVÄRA. Recebi a confirmação da sua {sessao} para {dia}, às {hora}, {local}. Já estou com as suas respostas do Mapeamento. {lembrete} Qualquer coisa, é só me chamar aqui. Até lá.';
@@ -38,6 +39,7 @@ const MSG_WHATS_SEM_DATA = 'Oi, {nome}. Aqui é a Charlotte, do DVÄRA. Recebi a
 
 const CAB_MAP = ['Data', 'Nome', 'WhatsApp', 'E-mail', 'Resultado', 'Frase', 'Emoção', 'Respostas', 'Pago', 'Seguimento 1', 'Seguimento 2'];
 const CAB_ANA = ['Data', 'Nome', 'E-mail', 'WhatsApp', 'Nascimento', 'Cidade', 'Já foi hipnotizada(o)', 'O que trouxe', 'Intensidade (0 a 10)', 'Como afeta a vida', 'Há quanto tempo', 'Medicação contínua', 'Acompanhamento médico ou psicológico', 'Terapias e práticas', 'Como chegou', 'Concordou'];
+const CAB_SAIR = ['Data', 'E-mail'];
 const CAB_PAG = ['Data', 'Transação', 'Produto', 'Nome', 'E-mail', 'WhatsApp', 'Status', 'Mapeamento encontrado', 'Agendamento', 'Início', 'Lembrete em', 'Lembrete enviado'];
 
 function doPost(e) {
@@ -57,8 +59,43 @@ function doPost(e) {
   }
 }
 
-function doGet() {
+function doGet(e) {
+  const p = (e && e.parameter) || {};
+  if (p.sair) return sairDaLista_(p.sair, p.k);
   return ContentService.createTextOutput('DVÄRA: automação no ar.');
+}
+
+// ---------- Descadastro: link "não quero mais receber" nos e-mails de seguimento ----------
+
+function assinatura_(email) {
+  const props = PropertiesService.getScriptProperties();
+  let segredo = props.getProperty('SEGREDO_SAIR');
+  if (!segredo) { segredo = Utilities.getUuid(); props.setProperty('SEGREDO_SAIR', segredo); }
+  const bytes = Utilities.computeHmacSha256Signature(String(email).toLowerCase(), segredo);
+  return Utilities.base64EncodeWebSafe(bytes).slice(0, 16);
+}
+
+function linkSair_(email) {
+  return WEBAPP_URL + '?sair=' + encodeURIComponent(email) + '&k=' + assinatura_(email);
+}
+
+function descadastrados_() {
+  const aba = aba_('Descadastros', CAB_SAIR);
+  const n = aba.getLastRow();
+  if (n < 2) return {};
+  const m = {};
+  aba.getRange(2, 2, n - 1, 1).getValues().forEach(function (l) { m[String(l[0]).toLowerCase()] = true; });
+  return m;
+}
+
+function sairDaLista_(email, k) {
+  email = String(email || '').toLowerCase().trim();
+  let texto = 'Esse link não é válido.';
+  if (email && k === assinatura_(email)) {
+    if (!descadastrados_()[email]) aba_('Descadastros', CAB_SAIR).appendRow([new Date(), email]);
+    texto = 'Pronto. Você não vai mais receber esses e-mails. A porta continua aberta: quando quiser, é só me chamar.';
+  }
+  return HtmlService.createHtmlOutput('<div style="max-width:520px;margin:60px auto;font-family:Arial,sans-serif;font-size:17px;line-height:1.6;color:#1a1a1a;padding:0 20px"><p>' + texto + '</p><p>Charlotte · DVÄRA</p></div>').setTitle('DVÄRA');
 }
 
 // ---------- Mapeamento ----------
@@ -388,12 +425,14 @@ function enviarSeguimentos_() {
   if (hora < 9 || hora >= 21) return; // e-mail de venda só em horário comercial
   const linhas = aba.getRange(2, 1, n - 1, 11).getValues();
   const DIA = 24 * 60 * 60 * 1000;
+  const sairam = descadastrados_();
   for (let i = 0; i < linhas.length; i++) {
     const l = linhas[i];
     const data = l[0] instanceof Date ? l[0] : new Date(l[0]);
     const email = String(l[3] || '').trim();
     if (!email || isNaN(data) || data < SEGUIMENTO_DESDE) continue;
     if (String(l[8] || '').indexOf('sim') === 0) continue;   // já pagou
+    if (sairam[email.toLowerCase()]) continue;               // pediu pra não receber
     if (/acolhimento/i.test(String(l[4] || ''))) continue;   // não recebe e-mail de venda
     const passou = agora - data;
     const x = { nome: l[1], email: email, resultado: l[4], frase: desfazerEsc_(l[5]), emocao: desfazerEsc_(l[6]) };
@@ -412,7 +451,7 @@ function enviarSeguimento_(x, qual) {
   const botao = '<p><a href="' + SITE_URL + '/?agendar" style="background:' + COR_BOTAO + ';color:#fff;padding:14px 22px;text-decoration:none;display:inline-block;font-weight:bold;letter-spacing:.06em">AGENDAR A SESSÃO PANORAMA</a></p>';
   const whats = '<p>Se ficou alguma dúvida, me chama no <a href="https://wa.me/' + WHATS_CHARLOTTE + '?text=' +
     encodeURIComponent('Olá, Charlotte. Fiz o Mapeamento Visceral e fiquei com uma dúvida.') + '">WhatsApp</a>.</p>';
-  const sair = '<p style="font-size:13px;color:#777">Se não quiser receber mais e-mails como este, é só responder com a palavra parar.</p>';
+  const sair = '<p style="font-size:13px;color:#777">Se não quiser receber mais e-mails como este, <a href="' + linkSair_(x.email) + '" style="color:#777">toque aqui</a>.</p>';
   let assunto, miolo;
   if (qual === 1) {
     assunto = 'Sobre o que você escreveu no Mapeamento';

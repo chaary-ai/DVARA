@@ -10,11 +10,11 @@ Sheet.prototype.getRange=function(r,c,nr,nc){ const s=this; nr=nr||1; nc=nc||1;
 const sheets={}; let eventos=[{start_time:'2026-12-23T17:00:00.000000Z',location:{type:'zoom',join_url:'https://zoom.us/j/123'}}];
 const ctx={console, JSON, Date, String, encodeURIComponent,
  LockService:{getScriptLock:()=>({waitLock(){},releaseLock(){}})},
- ContentService:{createTextOutput:t=>t}, ScriptApp:{getProjectTriggers:()=>[],deleteTrigger(){},newTrigger:()=>({timeBased:()=>({everyMinutes:()=>({create(){}})})})}, Math,
- PropertiesService:{getScriptProperties:()=>({getProperty:k=>props[k]||null})},
+ ContentService:{createTextOutput:t=>t}, HtmlService:{createHtmlOutput:h=>({h, setTitle(){return this;}})}, ScriptApp:{getService:()=>({getUrl:()=>'https://script.google.com/exec'}), getProjectTriggers:()=>[],deleteTrigger(){},newTrigger:()=>({timeBased:()=>({everyMinutes:()=>({create(){}})})})}, Math, Buffer,
+ PropertiesService:{getScriptProperties:()=>({getProperty:k=>props[k]||null, setProperty:(k,v)=>{props[k]=v;}})},
  SpreadsheetApp:{openById:()=>({getSheetByName:n=>sheets[n]||null, insertSheet:n=>(sheets[n]=new Sheet(n))})},
  MailApp:{sendEmail:o=>sent.push(o)},
- Utilities:{formatDate:(d,tz,p)=>{const s=new Date(d).toLocaleString('sv-SE',{timeZone:tz}); const [D,T]=s.split(' '); const [y,m,dd]=D.split('-'); return p==='H'?String(Number(T.slice(0,2))):p==='HH:mm'?T.slice(0,5):`${dd}/${m}/${y}`;}},
+ Utilities:{getUuid:()=>'segredo-teste', computeHmacSha256Signature:(m,k)=>Array.from(require('crypto').createHmac('sha256',k).update(m).digest()), base64EncodeWebSafe:b=>Buffer.from(b).toString('base64url'),formatDate:(d,tz,p)=>{const s=new Date(d).toLocaleString('sv-SE',{timeZone:tz}); const [D,T]=s.split(' '); const [y,m,dd]=D.split('-'); return p==='H'?String(Number(T.slice(0,2))):p==='HH:mm'?T.slice(0,5):`${dd}/${m}/${y}`;}},
  UrlFetchApp:{fetch:(u,o)=>{fetched.push([u,o.headers.Authorization]); return {getResponseCode:()=>200,getContentText:()=>JSON.stringify({collection:eventos})};}}};
 vm.createContext(ctx); vm.runInContext(fs.readFileSync(require('path').join(__dirname,'Codigo.gs'),'utf8'),ctx);
 const post=o=>ctx.doPost({postData:{contents:JSON.stringify(o)}});
@@ -97,6 +97,17 @@ ok(conf.some(m=>m.to==='bia@x.com' && /Sessão Espelho/.test(m.subject) && !/obr
   ctx.enviarSeguimentos_(); ok(sent.length===b6+2,'não pode repetir o seguimento 2');
   const noite=new RealDate('2026-12-24T02:00:00Z'); M.rows[1][9]=''; M.rows[1][10]=''; ctx.Date=class extends RealDate{constructor(...a){ super(...(a.length?a:[noite])); } static now(){return +noite;}};
   ctx.enviarSeguimentos_(); ok(sent.length===b6+2,'de madrugada não manda');
+  // descadastro: link válido grava, link inválido não; quem saiu não recebe mais
+  ctx.Date=RealDate;
+  const lk=(sent[sent.length-1].htmlBody.match(/href="(https:\/\/script\.google\.com\/macros\/s\/[^"]+\/exec\?sair=[^"]+)"/)||[])[1];
+  ok(!!lk,'o seguimento devia ter o link de descadastro');
+  const q=new URL(lk.replace(/&amp;/g,'&')).searchParams;
+  const r1=ctx.doGet({parameter:{sair:q.get('sair'),k:'errado'}}); ok(/não é válido/.test(r1.h),'link adulterado não descadastra');
+  const r2=ctx.doGet({parameter:{sair:q.get('sair'),k:q.get('k')}}); ok(/Pronto/.test(r2.h) && sheets.Descadastros.rows.length===2,'link certo descadastra uma vez');
+  ctx.doGet({parameter:{sair:q.get('sair'),k:q.get('k')}}); ok(sheets.Descadastros.rows.length===2,'clicar duas vezes não duplica');
+  M.rows[1][9]=''; M.rows[1][10]=''; const b7=sent.length;
+  const dia2=new RealDate('2026-12-27T15:00:00Z'); ctx.Date=class extends RealDate{constructor(...a){ super(...(a.length?a:[dia2])); } static now(){return +dia2;}};
+  ctx.enviarSeguimentos_(); ok(sent.length===b7,'quem se descadastrou não recebe mais');
   ctx.Date=RealDate; }
 if(falhas.length){ console.log('FALHOU:\n - '+falhas.join('\n - ')); process.exit(1); }
 console.log('Tudo certo: '+sent.length+' e-mails simulados, nenhum repetido.');
