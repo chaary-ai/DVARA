@@ -22,7 +22,7 @@
 
 // ===== CONFIGURAÇÃO =====
 const EMAIL_AVISO = 'dvara.medicinaviva@gmail.com';
-const AVISAR_CADA_MAPEAMENTO = true;  // true = também manda e-mail a cada Mapeamento concluído
+const AVISAR_CADA_MAPEAMENTO = false;  // true = também manda e-mail a cada Mapeamento concluído
 const CALENDLY_USER = 'https://api.calendly.com/users/1664ff87-f9d2-4779-aa27-6c228bc410ca';
 const FUSO = 'America/Sao_Paulo';
 const PLANILHA_ID = '1mfjpQeJc7Ups1gChC6-SFkMr9QYvu3PmGBIlqY7YkBo'; // planilha DVÄRA · Mapeamentos
@@ -45,6 +45,7 @@ const MSG_WHATS_SEM_DATA = 'Oi, {nome}. Aqui é a Charlotte, do DVÄRA. Recebi a
 const CAB_MAP = ['Data', 'Nome', 'WhatsApp', 'E-mail', 'Resultado', 'Frase', 'Emoção', 'Respostas', 'Pago', 'Seguimento 1', 'Seguimento 2'];
 const CAB_ANA = ['Data', 'Nome', 'E-mail', 'WhatsApp', 'Nascimento', 'Cidade', 'Já foi hipnotizada(o)', 'O que trouxe', 'Intensidade (0 a 10)', 'Como afeta a vida', 'Há quanto tempo', 'Medicação contínua', 'Acompanhamento médico ou psicológico', 'Terapias e práticas', 'Como chegou', 'Concordou'];
 const CAB_SAIR = ['Data', 'E-mail'];
+const CAB_FUN = ['Dia', 'Etapa', 'Pessoas'];
 const CAB_RES = ['Reservado em', 'Evento', 'Nome', 'E-mail', 'Início', 'Valor', 'Lembrete em', 'Liberar em', 'Lembrete enviado', 'Situação'];
 const CAB_PAG = ['Data', 'Transação', 'Produto', 'Nome', 'E-mail', 'WhatsApp', 'Status', 'Mapeamento encontrado', 'Agendamento', 'Início', 'Lembrete em', 'Lembrete enviado'];
 
@@ -55,6 +56,7 @@ function doPost(e) {
     const dados = lerCorpo_(e);
     if (dados.origem === 'mapeamento') salvarMapeamento_(dados);
     else if (dados.origem === 'anamnese') salvarAnamnese_(dados);
+    else if (dados.origem === 'etapa') registrarEtapa_(dados.etapa);
     else if (dados.status && dados.customer) tratarTicto_(dados);
     return ContentService.createTextOutput('ok');
   } catch (erro) {
@@ -105,6 +107,25 @@ function sairDaLista_(email, k) {
   return HtmlService.createHtmlOutput('<div style="max-width:520px;margin:60px auto;font-family:Arial,sans-serif;font-size:17px;line-height:1.6;color:#1a1a1a;padding:0 20px"><p>' + texto + '</p><p>Charlotte · DVÄRA</p></div>').setTitle('DVÄRA');
 }
 
+// ---------- Funil: quantas pessoas chegaram em cada etapa, por dia (sem nome nem e-mail) ----------
+
+function registrarEtapa_(etapa) {
+  etapa = String(etapa || '');
+  if (!/^[a-z0-9_]{1,30}$/.test(etapa)) return;
+  const aba = aba_('Funil', CAB_FUN);
+  const dia = formatar_(new Date(), 'dd/MM/yyyy');
+  const n = aba.getLastRow();
+  const ini = Math.max(2, n - 300);
+  if (n >= 2) {
+    const linhas = aba.getRange(ini, 1, n - ini + 1, 3).getValues();
+    for (let i = linhas.length - 1; i >= 0; i--) {
+      const d = linhas[i][0] instanceof Date ? formatar_(linhas[i][0], 'dd/MM/yyyy') : String(linhas[i][0]);
+      if (d === dia && linhas[i][1] === etapa) { aba.getRange(ini + i, 3).setValue(Number(linhas[i][2] || 0) + 1); return; }
+    }
+  }
+  aba.appendRow([dia, etapa, 1]);
+}
+
 // ---------- Mapeamento ----------
 
 function salvarMapeamento_(d) {
@@ -113,7 +134,7 @@ function salvarMapeamento_(d) {
     new Date(), d.nome || '', d.whatsapp || '', (d.email || '').toLowerCase(),
     d.resultado || '', d.frase || '', d.emocao || '', JSON.stringify(d.respostas || {}), ''
   ]);
-  if (AVISAR_CADA_MAPEAMENTO) {
+  if (AVISAR_CADA_MAPEAMENTO || /acolhimento/i.test(String(d.resultado || ''))) { // acolhimento sempre avisa: essa pessoa fica com a Charlotte
     MailApp.sendEmail({
       to: EMAIL_AVISO,
       subject: 'Mapeamento concluído: ' + (d.resultado || '') + ' · ' + (d.nome || ''),
@@ -127,6 +148,7 @@ function salvarMapeamento_(d) {
 }
 
 function enviarLeitura_(d) {
+  if (cota_() <= 5) { alarmeCota_(cota_()); return; } // os últimos envios do dia ficam pra quem pagou
   const primeiro = String(d.nome || '').split(' ')[0];
   const corpo = String(d.leitura).split(/\n{2,}/).map(function (bloco) {
     const t = bloco.trim();
@@ -529,6 +551,30 @@ function manterReserva_(uuid, k) {
   return HtmlService.createHtmlOutput('<div style="max-width:520px;margin:60px auto;font-family:Arial,sans-serif;font-size:17px;line-height:1.6;color:#1a1a1a;padding:0 20px"><p>' + texto + '</p><p>DVÄRA</p></div>').setTitle('DVÄRA');
 }
 
+// ---------- Cota de e-mail ----------
+// O Gmail comum manda pra 100 destinatários por dia pelo Apps Script. Os últimos COTA_RESERVA envios do dia
+// ficam guardados pra confirmação de pagamento e lembretes; e-mail de venda espera o dia seguinte.
+const COTA_RESERVA = 15;
+
+function cota_() {
+  try { return MailApp.getRemainingDailyQuota(); } catch (e) { return 999; }
+}
+
+function alarmeCota_(restam) {
+  const props = PropertiesService.getScriptProperties();
+  const hoje = formatar_(new Date(), 'dd/MM/yyyy');
+  if (props.getProperty('ALARME_COTA') === hoje || restam < 1) return;
+  props.setProperty('ALARME_COTA', hoje);
+  MailApp.sendEmail({ to: EMAIL_AVISO, subject: 'Cota de e-mail do dia quase no fim',
+    htmlBody: '<p>Restam ' + restam + ' envios de e-mail hoje.</p><p>Os e-mails de acompanhamento ficam pra amanhã. Confirmação de pagamento, lembretes e reservas continuam saindo.</p><p>Se isso começar a acontecer com frequência, é hora de passar os envios pra uma conta Google Workspace.</p>' });
+}
+
+function podeVender_() {
+  const restam = cota_();
+  if (restam <= COTA_RESERVA) { alarmeCota_(restam); return false; }
+  return true;
+}
+
 // ---------- E-mail ----------
 
 function enviarResumo_(x) {
@@ -621,6 +667,7 @@ function enviarSeguimentos_() {
     if (sairam[email.toLowerCase()]) continue;               // pediu pra não receber
     if (/acolhimento/i.test(String(l[4] || ''))) continue;   // não recebe e-mail de venda
     const passou = agora - data;
+    if ((!l[9] && passou >= DIA) || (l[9] && !l[10] && passou >= 3 * DIA)) { if (!podeVender_()) break; } // cota no fim: fica pra amanhã
     const x = { nome: l[1], email: email, resultado: l[4], frase: desfazerEsc_(l[5]), emocao: desfazerEsc_(l[6]) };
     if (!l[9] && passou >= DIA) {
       enviarSeguimento_(x, 1);

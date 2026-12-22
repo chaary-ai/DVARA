@@ -31,7 +31,8 @@ const pagos=()=>sent.filter(m=>/^Pagamento aprovado/.test(m.subject));
 const leads=sent.filter(m=>/^Mapeamento concluído/.test(m.subject));
 const falhas=[];
 const ok=(cond,msg)=>{ if(!cond) falhas.push(msg); };
-ok(leads.length===1,'devia sair 1 aviso de Mapeamento concluído');
+ok(leads.length===0,'Mapeamento comum não avisa mais a Charlotte (aviso desligado pra poupar cota)');
+{ const n=sent.length; ctx.salvarMapeamento_({nome:'Bia',email:'b@x.com',resultado:'acolhimento',respostas:{}}); ok(sent.slice(n).filter(m=>/^Mapeamento concluído: acolhimento/.test(m.subject)).length===1,'acolhimento continua avisando a Charlotte'); }
 ok(pagos().length===1,'a compra T1 devia gerar 1 e-mail só, mesmo reenviada');
 ok(sheets.Pagamentos.rows.length===2,'Pix gerado e token errado não podiam virar linha');
 ok(/^sim/.test(sheets.Mapeamentos.rows[1][8]),'o Mapeamento devia ficar marcado como pago (achado pelo telefone)');
