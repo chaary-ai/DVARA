@@ -194,7 +194,7 @@ function render(){
   } else if(step==='contato'){
     app().innerHTML=`${btnVoltar()}<div class="card fade abertura"><h1>${D.contato.titulo}</h1><p>${D.contato.texto}</p>
       <input id="nome" class="campo" placeholder="Seu nome"><input id="whats" class="campo" type="tel" inputmode="tel" autocomplete="tel-national" maxlength="15" placeholder="WhatsApp com DDD: (19) 99999-9999" oninput="mascaraFone(this)"><input id="email" class="campo" type="email" inputmode="email" autocomplete="email" placeholder="Seu e-mail">
-      <label class="lgpd"><input type="checkbox" id="ok"> ${D.contato.lgpd}</label>
+      <label class="lgpd"><input type="checkbox" id="ok"><span>${D.contato.lgpd}</span></label>
       <button class="btn" onclick="ct()">${D.contato.botao}</button></div>`;
   } else { if(S.lido) leitura(); else mostrarLendo(); }
 }
