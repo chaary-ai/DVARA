@@ -76,7 +76,7 @@ ok(sheets.Anamneses.rows[1][16]==='Diabetes'&&sheets.Anamneses.rows[1][18]==='Ri
 ok(sent.some(m=>/^Anamnese recebida · Caio Lima · menor de idade/.test(m.subject)),'menor de idade devia aparecer no assunto do aviso');
 post({origem:'anamnese',nome:'Lia',email:'lia@x.com',motivos:['Ansiedade'],condicoes:['Psicose ou esquizofrenia'],concordo:true});
 ok(sent.some(m=>/^Anamnese recebida · Lia · conferir antes da sessão: psicose/.test(m.subject)),'psicose devia aparecer no assunto do aviso');
-ok(sheets.Anamneses && sheets.Anamneses.rows.length===2 && sheets.Anamneses.rows[1][7]==='Ansiedade, Insônia','a anamnese devia virar linha com os motivos juntos');
+ok(sheets.Anamneses && sheets.Anamneses.rows.length===3 && sheets.Anamneses.rows[1][7]==='Ansiedade, Insônia','a anamnese devia virar linha com os motivos juntos');
 ok(sent.slice(b5).some(m=>/^Anamnese recebida/.test(m.subject)&&m.to==='dvara.medicinaviva@gmail.com'),'a Charlotte devia receber o aviso da anamnese');
 ok(!sent.some(m=>/9d86c9/.test(m.htmlBody||'')),'nenhum e-mail pode ter o lilás antigo');
 // confirmação para a cliente depois do pagamento
