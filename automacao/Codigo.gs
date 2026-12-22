@@ -38,7 +38,7 @@ const LEMBRAR_RESERVA_HORAS = 2;    // lembrete pra pessoa, X horas depois de re
 const LIBERAR_RESERVA_HORAS = 24;   // libera o horário, X horas depois de reservar
 const TICTO_PANORAMA = { '222': 'https://payment.ticto.app/O34C09B72', '177': 'https://payment.ticto.app/O2D231177' };
 // Mensagem que já vem escrita no botão de WhatsApp. Os campos entre chaves são preenchidos sozinhos.
-const MSG_WHATS = 'Oi, {nome}. Aqui é a Charlotte, do DVÄRA. Recebi a confirmação da sua {sessao} para {dia}, às {hora}, {local}. Já estou com as suas respostas do Mapeamento. {lembrete} Qualquer coisa, é só me chamar aqui. Até lá.';
+const MSG_WHATS = 'Oi, {nome}. Aqui é a Charlotte, do DVÄRA. Recebi a confirmação da sua {sessao} pra {dia}, às {hora}, {local}. Já estou com as suas respostas do Mapeamento. {lembrete} Qualquer coisa, é só me chamar aqui. Até lá.';
 const MSG_WHATS_SEM_DATA = 'Oi, {nome}. Aqui é a Charlotte, do DVÄRA. Recebi a confirmação do seu pagamento. Já estou com as suas respostas do Mapeamento. Qualquer coisa, é só me chamar aqui.';
 // ========================
 
@@ -697,11 +697,11 @@ function enviarResumo_(x) {
   const html =
     '<h2 style="margin:0 0 12px">Pagamento aprovado: ' + esc_(x.produto) + '</h2>' +
     '<p><b>Agendamento:</b> ' + (x.agenda ? x.agenda.dia + ', às ' + x.agenda.hora + ' (horário de Brasília), ' + x.agenda.localFrase +
-      (x.lembrete ? '<br>Lembrete para a cliente: ' + formatar_(x.lembrete, 'dd/MM HH:mm') : '') +
+      (x.lembrete ? '<br>Lembrete pra pessoa: ' + formatar_(x.lembrete, 'dd/MM HH:mm') : '') +
       (x.agenda.link ? '<br><a href="' + x.agenda.link + '">Link da chamada</a>' : '')
       : 'não encontrei agendamento no Calendly com esse e-mail. Confira o e-mail do Calendly.') + '</p>' +
     '<p><b>Nome:</b> ' + esc_(x.nome) + '<br><b>E-mail:</b> ' + esc_(x.email) + '<br><b>WhatsApp:</b> ' + esc_(x.whats) + '</p>' +
-    (m ? '<p><b>Resultado do Mapeamento:</b> ' + esc_(m.resultado) + '<br><b>Frase que ela escreveu:</b> ' + esc_(m.frase) +
+    (m ? '<p><b>Resultado do Mapeamento:</b> ' + esc_(m.resultado) + '<br><b>Frase que a pessoa escreveu:</b> ' + esc_(m.frase) +
       '<br><b>Emoção:</b> ' + esc_(m.emocao) + '</p>'
       : '<p><b>Mapeamento:</b> não encontrei pelo e-mail nem pelo WhatsApp. Ela pode ter comprado sem passar pelo quiz.</p>') +
     botao + '<p style="color:#888;font-size:12px">As respostas completas estão na planilha, aba Mapeamentos.</p>';
