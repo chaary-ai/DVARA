@@ -118,7 +118,7 @@ function render(){
       <button class="btn" onclick="emo(document.getElementById('r10').value.trim())">CONTINUAR</button></div></div>`;
   } else if(step==='contato'){
     app().innerHTML=`${btnVoltar()}<div class="card fade abertura"><h1>${D.contato.titulo}</h1><p>${D.contato.texto}</p>
-      <input id="nome" class="campo" placeholder="Seu nome"><input id="whats" class="campo" inputmode="tel" placeholder="Seu WhatsApp com DDD"><input id="email" class="campo" inputmode="email" placeholder="Seu e-mail (opcional)">
+      <input id="nome" class="campo" placeholder="Seu nome"><input id="whats" class="campo" type="tel" inputmode="tel" autocomplete="tel-national" maxlength="15" placeholder="WhatsApp com DDD: (19) 99999-9999" oninput="mascaraFone(this)"><input id="email" class="campo" inputmode="email" placeholder="Seu e-mail (opcional)">
       <label class="lgpd"><input type="checkbox" id="ok"> ${D.contato.lgpd}</label>
       <button class="btn" onclick="ct()">${D.contato.botao}</button></div>`;
   } else { leitura(); }
@@ -131,6 +131,7 @@ function resp(k,i){
 }
 function c1(i){ S.cond1.has(i)?S.cond1.delete(i):S.cond1.add(i); document.getElementById('c1-'+i).classList.toggle('sel'); document.getElementById('c1ok').disabled=!S.cond1.size; }
 function c1ok(){ S.cond1.forEach(i=>{const o=D.cond.parte1.opcoes[i]; if(o.acolhimento) S.acol=true; if(o.tag) S.tags.push(o.tag);}); ir(); }
+function mascaraFone(el){ let d=el.value.replace(/\D/g,''); if(d.length>11&&d.startsWith('55')) d=d.slice(2); d=d.slice(0,11); let v=''; if(d.length>0) v='('+d.slice(0,2); if(d.length>2){ v+=') '; const corte=d.length>10?7:6; v+=d.slice(2,corte); if(d.length>corte) v+='-'+d.slice(corte); } el.value=v; }
 function fr(){ const v=document.getElementById('r9').value.trim(); if(!v) return alert('Uma frase basta, mas precisa escrever algo.'); S.r9=esc(v); ir(); }
 function emo(v){ if(!v) return alert('Escreve em poucas palavras o que acende em você.'); S.r10=esc(v.charAt(0).toLowerCase()+v.slice(1)); ir(); }
 function ct(){
