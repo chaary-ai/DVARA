@@ -252,7 +252,7 @@ function enviarFicha(e){
     condicoes,condicoesDetalhe:val('a-cond'),responsavel:menor?val('a-resp'):'',responsavelWhats:menor?val('a-resp-whats'):''};
   const b=document.getElementById('a-btn'); b.disabled=true; b.textContent='ENVIANDO…';
   const fim=()=>{ document.getElementById('form-ana').classList.add('hidden'); document.getElementById('ficha-ok').classList.remove('hidden'); document.getElementById('ficha').scrollIntoView({behavior:'smooth',block:'start'}); };
-  try{ fetch(AUTOMACAO_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(dados)}).then(fim).catch(()=>{ b.disabled=false; b.textContent='ENVIAR MINHA FICHA'; alert('Não consegui enviar agora. Confere a sua internet e tenta de novo.'); }); }catch(x){ fim(); }
+  try{ fetch(AUTOMACAO_URL,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(dados)}).then(fim).catch(()=>{ b.disabled=false; b.textContent='ENVIAR MINHA FICHA'; alert('Não consegui enviar agora. Confere a sua internet e tenta de novo.'); }); }catch(x){ fim(); }
   return false;
 }
 </script></body></html>

@@ -315,8 +315,8 @@ function textoLeitura(){ const el0=document.querySelector('.leitura'); if(!el0) 
 function etapa(n){ try{ if(!/^https:/.test(AUTOMACAO_URL)||!n) return; const k='dv_etapa_'+n; if(sessionStorage.getItem(k)) return; sessionStorage.setItem(k,'1');
   const b=JSON.stringify({origem:'etapa',etapa:String(n)});
   if(navigator.sendBeacon) navigator.sendBeacon(AUTOMACAO_URL,new Blob([b],{type:'text/plain;charset=utf-8'}));
-  else fetch(AUTOMACAO_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:b}); }catch(e){} }
-function enviar(){ if(!/^https:/.test(AUTOMACAO_URL)) return; try{ fetch(AUTOMACAO_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({origem:'mapeamento',nome:S.nome,whatsapp:S.whats,email:S.email,resultado:nomeResultado(),frase:S.r9,emocao:S.r10,respostas:S.ans,tags:S.tags,leitura:textoLeitura()})}).catch(()=>{}); }catch(e){} }
+  else fetch(AUTOMACAO_URL,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain;charset=utf-8'},body:b}); }catch(e){} }
+function enviar(){ if(!/^https:/.test(AUTOMACAO_URL)) return; try{ fetch(AUTOMACAO_URL,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({origem:'mapeamento',nome:S.nome,whatsapp:S.whats,email:S.email,resultado:nomeResultado(),frase:S.r9,emocao:S.r10,respostas:S.ans,tags:S.tags,leitura:textoLeitura()})}).catch(()=>{}); }catch(e){} }
 const QS=new URLSearchParams(location.search);
 if(QS.has('agendar')){ etapa(QS.get('c')?'agenda_pelo_email_177':'agenda_pelo_email'); S.cupom=(QS.get('c')||'').toLowerCase()==='eumeescolho'; S.desconto=S.cupom; S.lido=true;
   app().innerHTML=`<div class="fade">${blocoPanorama()}</div><div class="footer-note">${D.rodape}</div>`;
