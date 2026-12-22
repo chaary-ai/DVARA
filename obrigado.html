@@ -158,7 +158,13 @@
   <label class="rot" for="a-nome">Nome completo</label><input id="a-nome" class="campo" required autocomplete="name">
   <label class="rot" for="a-email">E-mail usado na compra</label><input id="a-email" class="campo" type="email" required autocomplete="email">
   <label class="rot" for="a-whats">WhatsApp com DDD</label><input id="a-whats" class="campo" type="tel" inputmode="tel" maxlength="15" placeholder="(19) 99999-9999" required oninput="mascaraFone(this)">
-  <label class="rot" for="a-nasc">Data de nascimento</label><input id="a-nasc" class="campo" type="date" required>
+  <label class="rot" for="a-nasc">Data de nascimento</label><input id="a-nasc" class="campo" type="date" required onchange="conferirIdade()">
+  <div id="resp" class="hidden">
+    <p class="ajuda" style="margin-top:14px">Como você tem menos de 18 anos, preciso dos dados do seu responsável. Antes da sessão, eu peço a autorização dele por escrito.</p>
+    <p class="ajuda hidden" id="resp-16">Eu atendo a partir de 16 anos. Envia a ficha assim mesmo, que eu entro em contato.</p>
+    <label class="rot" for="a-resp">Nome completo do responsável</label><input id="a-resp" class="campo">
+    <label class="rot" for="a-resp-whats">WhatsApp do responsável</label><input id="a-resp-whats" class="campo" type="tel" inputmode="tel" maxlength="15" placeholder="(19) 99999-9999" oninput="mascaraFone(this)">
+  </div>
   <label class="rot" for="a-cidade">Cidade onde mora</label><input id="a-cidade" class="campo" required>
 
   <span class="rot">Você já passou por hipnose antes?</span>
@@ -190,6 +196,15 @@
   <select id="a-tempo" class="campo" required><option value="">Escolha</option><option>Menos de 1 ano</option><option>1 a 2 anos</option><option>2 a 4 anos</option><option>4 a 6 anos</option><option>Mais de 6 anos</option><option>Mais de 10 anos</option><option>Desde que me entendo por gente</option></select>
   <label class="rot" for="a-med">Usa algum medicamento contínuo? Qual?</label><input id="a-med" class="campo" required placeholder="se não usa, escreve não">
   <label class="rot" for="a-acomp">Está em acompanhamento médico ou psicológico? Por qual motivo?</label><input id="a-acomp" class="campo" required placeholder="se não está, escreve não">
+  <span class="rot">Você tem ou já teve alguma destas condições?</span><p class="ajuda">Pode marcar mais de uma.</p>
+  <div class="escolhas" id="condicoes">
+    <label><input type="checkbox" value="Problema cardíaco" onchange="marcarCondicao(this)"> Problema cardíaco</label>
+    <label><input type="checkbox" value="Epilepsia ou convulsão" onchange="marcarCondicao(this)"> Epilepsia ou convulsão</label>
+    <label><input type="checkbox" value="Diabetes" onchange="marcarCondicao(this)"> Diabetes</label>
+    <label><input type="checkbox" value="Uso frequente de álcool ou drogas" onchange="marcarCondicao(this)"> Uso frequente de álcool ou drogas</label>
+    <label><input type="checkbox" value="Nenhuma" onchange="marcarCondicao(this)"> Nenhuma</label>
+  </div>
+  <div id="cond-mais" class="hidden"><label class="rot" for="a-cond">Me conta um pouco sobre isso</label><textarea id="a-cond" placeholder="desde quando, se está controlado, se faz acompanhamento"></textarea></div>
   <label class="rot" for="a-prat">Já fez terapia, outras práticas ou medicinas? Quais?</label><textarea id="a-prat" placeholder="opcional"></textarea>
   <label class="rot" for="a-chegou">Como você chegou até o DVÄRA?</label>
   <select id="a-chegou" class="campo"><option value="">Escolha</option><option>Indicação</option><option>Instagram</option><option>Google</option><option>WhatsApp</option><option>Outro</option></select>
@@ -218,13 +233,20 @@
 const AUTOMACAO_URL='https://script.google.com/macros/s/AKfycbzCNlmo9rC4Qy0Neo0WJUIsSS93OVcimLUQHcigZYUzyXv0sIy-DbvMH3JFd31x2_KB/exec';
 function mascaraFone(el){ let d=el.value.replace(/\D/g,''); if(d.length>11&&d.startsWith('55')) d=d.slice(2); d=d.slice(0,11); let v=''; if(d.length>0) v='('+d.slice(0,2); if(d.length>2){ v+=') '; const corte=d.length>10?7:6; v+=d.slice(2,corte); if(d.length>corte) v+='-'+d.slice(corte); } el.value=v; }
 const val=id=>document.getElementById(id).value.trim();
+function idade(){ const v=val('a-nasc'); if(!v) return null; const n=new Date(v+'T12:00:00'), h=new Date(); let a=h.getFullYear()-n.getFullYear(); if(h.getMonth()<n.getMonth()||(h.getMonth()===n.getMonth()&&h.getDate()<n.getDate())) a--; return a; }
+function conferirIdade(){ const a=idade(), menor=a!==null&&a<18; document.getElementById('resp').classList.toggle('hidden',!menor); document.getElementById('resp-16').classList.toggle('hidden',!(menor&&a<16)); ['a-resp','a-resp-whats'].forEach(id=>document.getElementById(id).required=menor); }
+function marcarCondicao(el){ const todas=[...document.querySelectorAll('#condicoes input')]; if(el.checked){ todas.forEach(i=>{ if(i!==el&&((el.value==='Nenhuma')||(i.value==='Nenhuma'))) i.checked=false; }); } const alguma=todas.some(i=>i.checked&&i.value!=='Nenhuma'); document.getElementById('cond-mais').classList.toggle('hidden',!alguma); }
 function enviarFicha(e){
   e.preventDefault();
   const motivos=[...document.querySelectorAll('#motivos input:checked')].map(i=>i.value);
   if(!motivos.length){ alert('Marca pelo menos uma opção em \"O que te trouxe até aqui\".'); return false; }
+  const condicoes=[...document.querySelectorAll('#condicoes input:checked')].map(i=>i.value);
+  if(!condicoes.length){ alert('Marca uma opção nas condições de saúde. Se não tem nenhuma, marca \"Nenhuma\".'); return false; }
+  const menor=(idade()??99)<18;
   const dados={origem:'anamnese',nome:val('a-nome'),email:val('a-email').toLowerCase(),whatsapp:val('a-whats'),nascimento:val('a-nasc').split('-').reverse().join('/'),cidade:val('a-cidade'),
     hipnose:(document.querySelector('input[name=hip]:checked')||{}).value||'',motivos,intensidade:val('a-int'),afeta:val('a-afeta'),tempo:val('a-tempo'),
-    medicacao:val('a-med'),acompanhamento:val('a-acomp'),praticas:val('a-prat'),chegou:val('a-chegou'),concordo:document.getElementById('a-ok').checked};
+    medicacao:val('a-med'),acompanhamento:val('a-acomp'),praticas:val('a-prat'),chegou:val('a-chegou'),concordo:document.getElementById('a-ok').checked,
+    condicoes,condicoesDetalhe:val('a-cond'),responsavel:menor?val('a-resp'):'',responsavelWhats:menor?val('a-resp-whats'):''};
   const b=document.getElementById('a-btn'); b.disabled=true; b.textContent='ENVIANDO…';
   const fim=()=>{ document.getElementById('form-ana').classList.add('hidden'); document.getElementById('ficha-ok').classList.remove('hidden'); document.getElementById('ficha').scrollIntoView({behavior:'smooth',block:'start'}); };
   try{ fetch(AUTOMACAO_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(dados)}).then(fim).catch(()=>{ b.disabled=false; b.textContent='ENVIAR MINHA FICHA'; alert('Não consegui enviar agora. Confere a sua internet e tenta de novo.'); }); }catch(x){ fim(); }

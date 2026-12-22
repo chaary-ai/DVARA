@@ -71,7 +71,9 @@ ok(lei.length && /wa\.me\/5519989278989\?text=/.test(lei[0].htmlBody),'o e-mail 
 ok(lei.length && /\?agendar/.test(lei[0].htmlBody) && !/<script>/.test(lei[0].htmlBody),'o e-mail da leitura devia ter o botão de agendar e escapar HTML');
 // anamnese
 const b5=sent.length;
-post({origem:'anamnese',nome:'Caio Lima',email:'caio@x.com',whatsapp:'19977776666',nascimento:'1990-01-01',cidade:'Campinas',hipnose:'Não',motivos:['Ansiedade','Insônia'],intensidade:'7',afeta:'durmo mal',tempo:'2 a 4 anos',medicacao:'nenhuma',acompanhamento:'não',praticas:'meditação',chegou:'Instagram',concordo:true});
+post({origem:'anamnese',nome:'Caio Lima',email:'caio@x.com',whatsapp:'19977776666',nascimento:'1990-01-01',cidade:'Campinas',hipnose:'Não',motivos:['Ansiedade','Insônia'],intensidade:'7',afeta:'durmo mal',tempo:'2 a 4 anos',medicacao:'nenhuma',acompanhamento:'não',praticas:'meditação',chegou:'Instagram',concordo:true,condicoes:['Diabetes'],condicoesDetalhe:'tipo 2, controlado',responsavel:'Rita Lima',responsavelWhats:'(19) 97777-1111'});
+ok(sheets.Anamneses.rows[1][16]==='Diabetes'&&sheets.Anamneses.rows[1][18]==='Rita Lima'&&sheets.Anamneses.rows[0].length===20,'condições e responsável deviam ir pra planilha');
+ok(sent.some(m=>/^Anamnese recebida · Caio Lima · menor de idade/.test(m.subject)),'menor de idade devia aparecer no assunto do aviso');
 ok(sheets.Anamneses && sheets.Anamneses.rows.length===2 && sheets.Anamneses.rows[1][7]==='Ansiedade, Insônia','a anamnese devia virar linha com os motivos juntos');
 ok(sent.slice(b5).some(m=>/^Anamnese recebida/.test(m.subject)&&m.to==='dvara.medicinaviva@gmail.com'),'a Charlotte devia receber o aviso da anamnese');
 ok(!sent.some(m=>/9d86c9/.test(m.htmlBody||'')),'nenhum e-mail pode ter o lilás antigo');
