@@ -6,7 +6,7 @@ Sheet.prototype.appendRow=function(r){this.rows.push(r.slice());};
 Sheet.prototype.setFrozenRows=function(){};
 Sheet.prototype.getLastRow=function(){return this.rows.length;};
 Sheet.prototype.getRange=function(r,c,nr,nc){ const s=this; nr=nr||1; nc=nc||1;
-  return {getValues:()=>s.rows.slice(r-1,r-1+nr).map(x=>x.slice(c-1,c-1+nc)), setValue:v=>{s.rows[r-1][c-1]=v;}, setValues:vs=>{vs.forEach((row,k)=>row.forEach((v,q)=>{s.rows[r-1+k][c-1+q]=v;}));}}; };
+  return {getValue:()=>(s.rows[r-1]||[])[c-1], getValues:()=>s.rows.slice(r-1,r-1+nr).map(x=>{const y=x.slice(c-1,c-1+nc); while(y.length<nc) y.push(''); return y;}), setValue:v=>{s.rows[r-1][c-1]=v;}, setValues:vs=>{vs.forEach((row,k)=>row.forEach((v,q)=>{s.rows[r-1+k][c-1+q]=v;}));}}; };
 const sheets={}; let eventos=[{start_time:'2026-12-23T17:00:00.000000Z',location:{type:'zoom',join_url:'https://zoom.us/j/123'}}];
 const ctx={console, JSON, Date, String, encodeURIComponent,
  LockService:{getScriptLock:()=>({waitLock(){},releaseLock(){}})},
@@ -14,7 +14,7 @@ const ctx={console, JSON, Date, String, encodeURIComponent,
  PropertiesService:{getScriptProperties:()=>({getProperty:k=>props[k]||null})},
  SpreadsheetApp:{openById:()=>({getSheetByName:n=>sheets[n]||null, insertSheet:n=>(sheets[n]=new Sheet(n))})},
  MailApp:{sendEmail:o=>sent.push(o)},
- Utilities:{formatDate:(d,tz,p)=>{const s=new Date(d).toLocaleString('sv-SE',{timeZone:tz}); const [D,T]=s.split(' '); const [y,m,dd]=D.split('-'); return p==='HH:mm'?T.slice(0,5):`${dd}/${m}/${y}`;}},
+ Utilities:{formatDate:(d,tz,p)=>{const s=new Date(d).toLocaleString('sv-SE',{timeZone:tz}); const [D,T]=s.split(' '); const [y,m,dd]=D.split('-'); return p==='H'?String(Number(T.slice(0,2))):p==='HH:mm'?T.slice(0,5):`${dd}/${m}/${y}`;}},
  UrlFetchApp:{fetch:(u,o)=>{fetched.push([u,o.headers.Authorization]); return {getResponseCode:()=>200,getContentText:()=>JSON.stringify({collection:eventos})};}}};
 vm.createContext(ctx); vm.runInContext(fs.readFileSync(require('path').join(__dirname,'Codigo.gs'),'utf8'),ctx);
 const post=o=>ctx.doPost({postData:{contents:JSON.stringify(o)}});
@@ -78,5 +78,25 @@ ok(!sent.some(m=>/9d86c9/.test(m.htmlBody||'')),'nenhum e-mail pode ter o lilás
 const conf=sent.filter(m=>/está confirmada$/.test(m.subject));
 ok(conf.some(m=>m.to==='ana@mail.com' && /Sessão Panorama/.test(m.subject) && /obrigado\.html#ficha/.test(m.htmlBody)),'a cliente da Panorama devia receber a confirmação com o link da ficha');
 ok(conf.some(m=>m.to==='bia@x.com' && /Sessão Espelho/.test(m.subject) && !/obrigado\.html/.test(m.htmlBody)),'Espelho confirma sem a ficha');
+// seguimento: 1 dia e 3 dias depois, só pra quem não pagou e não é Acolhimento
+{ const M=sheets.Mapeamentos; const DIA=864e5; const RealDate=Date;
+  M.rows=[M.rows[0]]; // só o cabeçalho
+  const base=new RealDate('2026-12-23T15:00:00Z'); // 12h em São Paulo
+  M.appendRow([new RealDate(base-DIA-1000),'Dani Rocha','19 9','dani@x.com','Filtro Controle','me &quot;ignora&quot;','raiva','{}','']);
+  M.appendRow([new RealDate(base-DIA-1000),'Eva Paga','19 9','eva@x.com','Filtro Busca','x','y','{}','sim · 22/12/2026']);
+  M.appendRow([new RealDate(base-DIA-1000),'Fábio','19 9','fabio@x.com','Acolhimento','x','y','{}','']);
+  M.appendRow([new RealDate('2026-12-20T15:00:00Z'),'Antigo','19 9','velho@x.com','Filtro Busca','x','y','{}','']);
+  const b6=sent.length; ctx.Date=class extends RealDate{constructor(...a){ super(...(a.length?a:[base])); } static now(){return +base;}};
+  ctx.enviarSeguimentos_();
+  let novos=sent.slice(b6); ok(novos.length===1 && novos[0].to==='dani@x.com' && /Sobre o que você escreveu/.test(novos[0].subject),'dia 1: só a Dani recebe');
+  ok(novos.length && /me "ignora"/.test(novos[0].htmlBody.replace(/&quot;/g,'"')) && !/&amp;quot;/.test(novos[0].htmlBody),'a frase volta sem escape dobrado');
+  ok(M.rows[0][9]==='Seguimento 1' && M.rows[1][9],'o cabeçalho e a data do seguimento 1 deviam ser gravados');
+  ctx.enviarSeguimentos_(); ok(sent.length===b6+1,'não pode repetir o seguimento 1');
+  const tres=new RealDate(+base+2*DIA+5000); ctx.Date=class extends RealDate{constructor(...a){ super(...(a.length?a:[tres])); } static now(){return +tres;}};
+  ctx.enviarSeguimentos_(); novos=sent.slice(b6+1); ok(novos.length===1 && /Três dias depois/.test(novos[0].subject),'dia 3: segundo e-mail');
+  ctx.enviarSeguimentos_(); ok(sent.length===b6+2,'não pode repetir o seguimento 2');
+  const noite=new RealDate('2026-12-24T02:00:00Z'); M.rows[1][9]=''; M.rows[1][10]=''; ctx.Date=class extends RealDate{constructor(...a){ super(...(a.length?a:[noite])); } static now(){return +noite;}};
+  ctx.enviarSeguimentos_(); ok(sent.length===b6+2,'de madrugada não manda');
+  ctx.Date=RealDate; }
 if(falhas.length){ console.log('FALHOU:\n - '+falhas.join('\n - ')); process.exit(1); }
 console.log('Tudo certo: '+sent.length+' e-mails simulados, nenhum repetido.');

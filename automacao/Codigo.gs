@@ -9,6 +9,7 @@
  * 2b. Manda para a pessoa a cópia da leitura do Mapeamento, com o botão da Panorama.
  * 2c. Recebe a ficha de anamnese da página de obrigado, guarda na aba "Anamneses" e avisa a Charlotte.
  * 2d. Logo depois do pagamento, manda para a cliente a confirmação da sessão, o link da anamnese (Panorama) e as dicas pro dia.
+ * 2e. Para quem fez o Mapeamento e não fechou: um e-mail no dia seguinte e outro 3 dias depois (das 9h às 21h).
  * 3. Manda para a cliente um lembrete por e-mail para confirmar a sessão:
  *    3 horas antes, se a sessão for no mesmo dia da compra; 24 horas antes, nos outros casos.
  *    (Rode uma vez a função instalarLembretes para ligar a checagem a cada 15 minutos.)
@@ -29,12 +30,13 @@ const WHATS_CHARLOTTE = '5519989278989';
 const ENDERECO = 'R. Hilário Magro Junior, 113, Bosque, Campinas';
 const SITE_URL = 'https://dvara-theta.vercel.app'; // endereço oficial do Mapeamento
 const COR_BOTAO = '#8b1e1e';
+const SEGUIMENTO_DESDE = new Date('2026-12-22T03:00:00Z'); // só Mapeamentos a partir de 22/12/2026
 // Mensagem que já vem escrita no botão de WhatsApp. Os campos entre chaves são preenchidos sozinhos.
 const MSG_WHATS = 'Oi, {nome}. Aqui é a Charlotte, do DVÄRA. Recebi a confirmação da sua {sessao} para {dia}, às {hora}, {local}. Já estou com as suas respostas do Mapeamento. {lembrete} Qualquer coisa, é só me chamar aqui. Até lá.';
 const MSG_WHATS_SEM_DATA = 'Oi, {nome}. Aqui é a Charlotte, do DVÄRA. Recebi a confirmação do seu pagamento. Já estou com as suas respostas do Mapeamento. Qualquer coisa, é só me chamar aqui.';
 // ========================
 
-const CAB_MAP = ['Data', 'Nome', 'WhatsApp', 'E-mail', 'Resultado', 'Frase', 'Emoção', 'Respostas', 'Pago'];
+const CAB_MAP = ['Data', 'Nome', 'WhatsApp', 'E-mail', 'Resultado', 'Frase', 'Emoção', 'Respostas', 'Pago', 'Seguimento 1', 'Seguimento 2'];
 const CAB_ANA = ['Data', 'Nome', 'E-mail', 'WhatsApp', 'Nascimento', 'Cidade', 'Já foi hipnotizada(o)', 'O que trouxe', 'Intensidade (0 a 10)', 'Como afeta a vida', 'Há quanto tempo', 'Medicação contínua', 'Acompanhamento médico ou psicológico', 'Terapias e práticas', 'Como chegou', 'Concordou'];
 const CAB_PAG = ['Data', 'Transação', 'Produto', 'Nome', 'E-mail', 'WhatsApp', 'Status', 'Mapeamento encontrado', 'Agendamento', 'Início', 'Lembrete em', 'Lembrete enviado'];
 
@@ -258,6 +260,7 @@ function instalarLembretes() {
 }
 
 function enviarLembretes() {
+  try { enviarSeguimentos_(); } catch (e) { console.error(e); }
   const aba = aba_('Pagamentos', CAB_PAG);
   const n = aba.getLastRow();
   if (n < 2) return;
@@ -371,3 +374,63 @@ function testarPagamento() {
     transaction: { hash: 'TESTE-' + Date.now() }, item: { product_name: 'Sessão Panorama' },
     customer: { name: 'Teste DVÄRA', email: 'teste@exemplo.com', phone: { ddi: '55', ddd: '19', number: '999990000' } } });
 }
+
+// ---------- Seguimento de quem fez o Mapeamento e não fechou ----------
+// 1 dia depois e 3 dias depois, só para quem deixou e-mail, não pagou e não caiu em Acolhimento.
+
+function enviarSeguimentos_() {
+  const aba = aba_('Mapeamentos', CAB_MAP);
+  if (!aba.getRange(1, 10).getValue()) aba.getRange(1, 10, 1, 2).setValues([['Seguimento 1', 'Seguimento 2']]);
+  const n = aba.getLastRow();
+  if (n < 2) return;
+  const agora = new Date();
+  const hora = Number(Utilities.formatDate(agora, FUSO, 'H'));
+  if (hora < 9 || hora >= 21) return; // e-mail de venda só em horário comercial
+  const linhas = aba.getRange(2, 1, n - 1, 11).getValues();
+  const DIA = 24 * 60 * 60 * 1000;
+  for (let i = 0; i < linhas.length; i++) {
+    const l = linhas[i];
+    const data = l[0] instanceof Date ? l[0] : new Date(l[0]);
+    const email = String(l[3] || '').trim();
+    if (!email || isNaN(data) || data < SEGUIMENTO_DESDE) continue;
+    if (String(l[8] || '').indexOf('sim') === 0) continue;   // já pagou
+    if (/acolhimento/i.test(String(l[4] || ''))) continue;   // não recebe e-mail de venda
+    const passou = agora - data;
+    const x = { nome: l[1], email: email, resultado: l[4], frase: desfazerEsc_(l[5]), emocao: desfazerEsc_(l[6]) };
+    if (!l[9] && passou >= DIA) {
+      enviarSeguimento_(x, 1);
+      aba.getRange(i + 2, 10).setValue(formatar_(agora, 'dd/MM/yyyy HH:mm'));
+    } else if (l[9] && !l[10] && passou >= 3 * DIA) {
+      enviarSeguimento_(x, 2);
+      aba.getRange(i + 2, 11).setValue(formatar_(agora, 'dd/MM/yyyy HH:mm'));
+    }
+  }
+}
+
+function enviarSeguimento_(x, qual) {
+  const primeiro = String(x.nome || '').split(' ')[0];
+  const botao = '<p><a href="' + SITE_URL + '/?agendar" style="background:' + COR_BOTAO + ';color:#fff;padding:14px 22px;text-decoration:none;display:inline-block;font-weight:bold;letter-spacing:.06em">AGENDAR A SESSÃO PANORAMA</a></p>';
+  const whats = '<p>Se ficou alguma dúvida, me chama no <a href="https://wa.me/' + WHATS_CHARLOTTE + '?text=' +
+    encodeURIComponent('Olá, Charlotte. Fiz o Mapeamento Visceral e fiquei com uma dúvida.') + '">WhatsApp</a>.</p>';
+  const sair = '<p style="font-size:13px;color:#777">Se não quiser receber mais e-mails como este, é só responder com a palavra parar.</p>';
+  let assunto, miolo;
+  if (qual === 1) {
+    assunto = 'Sobre o que você escreveu no Mapeamento';
+    miolo =
+      (x.frase ? '<p>Ontem, no Mapeamento, você escreveu: "' + esc_(x.frase) + '".' + (x.emocao ? ' E deu nome ao que sente: "' + esc_(x.emocao) + '".' : '') + '</p>' : '<p>Ontem você fez o Mapeamento Visceral.</p>') +
+      '<p>Vale reler isso hoje, com um dia de distância. O que incomoda de forma desproporcional quase sempre aponta pra um registro antigo, e ele continua decidindo por você até alguém olhar pra ele.</p>' +
+      '<p>É isso que a gente faz na Sessão Panorama: olhar junto pra esse padrão, entender de onde ele vem e sentir, na experiência, como ele pode se desfazer. Eu já li as suas respostas.</p>';
+  } else {
+    assunto = 'Três dias depois do seu Mapeamento';
+    miolo =
+      '<p>Faz três dias que você viu o seu ' + esc_(x.resultado && /^Filtro/.test(x.resultado) ? x.resultado : 'Filtro') + '. Depois de ver, fica difícil não ver: talvez você já tenha reparado nele em ação desde então.</p>' +
+      '<p>Entender é o primeiro passo. O que muda o padrão é ir até onde ele foi gravado, e é pra isso que existe a Panorama: 1h50, online ou presencial em Campinas, com um teste de imersão pra você sentir na experiência antes de decidir qualquer processo.</p>';
+  }
+  const html = '<div style="max-width:600px;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.6;color:#1a1a1a">' +
+    '<p>Oi, ' + esc_(primeiro) + '.</p>' + miolo + botao +
+    (qual === 2 ? '<p>Se não for o momento, tudo bem. A porta continua aberta, e a sua leitura está guardada no seu e-mail.</p>' : '') +
+    whats + '<p>Charlotte · DVÄRA</p>' + sair + '</div>';
+  MailApp.sendEmail({ to: x.email, subject: assunto, htmlBody: html, name: 'Charlotte · DVÄRA', replyTo: EMAIL_AVISO });
+}
+
+function desfazerEsc_(t) { return String(t || '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&amp;/g, '&'); }
