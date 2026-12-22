@@ -8,7 +8,9 @@ Sheet.prototype.getLastRow=function(){return this.rows.length;};
 Sheet.prototype.getRange=function(r,c,nr,nc){ const s=this; nr=nr||1; nc=nc||1;
   return {getValue:()=>(s.rows[r-1]||[])[c-1], getValues:()=>s.rows.slice(r-1,r-1+nr).map(x=>{const y=x.slice(c-1,c-1+nc); while(y.length<nc) y.push(''); return y;}), setValue:v=>{s.rows[r-1][c-1]=v;}, setValues:vs=>{vs.forEach((row,k)=>row.forEach((v,q)=>{s.rows[r-1+k][c-1+q]=v;}));}}; };
 const sheets={}; let eventos=[{start_time:'2026-12-23T17:00:00.000000Z',location:{type:'zoom',join_url:'https://zoom.us/j/123'}}];
-const ctx={console, JSON, Date, String, encodeURIComponent,
+// Relógio fixo: o teste não pode depender da hora em que roda
+const AGORA0=new Date('2026-12-22T12:00:00Z'); const Fixo=class extends Date{constructor(...a){ super(...(a.length?a:[AGORA0])); } static now(){return +AGORA0;}};
+const ctx={console, JSON, Date: Fixo, String, encodeURIComponent,
  LockService:{getScriptLock:()=>({waitLock(){},releaseLock(){}})},
  ContentService:{createTextOutput:t=>t}, HtmlService:{createHtmlOutput:h=>({h, setTitle(){return this;}})}, ScriptApp:{getService:()=>({getUrl:()=>'https://script.google.com/exec'}), getProjectTriggers:()=>[],deleteTrigger(){},newTrigger:()=>({timeBased:()=>({everyMinutes:()=>({create(){}})})})}, Math, Buffer,
  PropertiesService:{getScriptProperties:()=>({getProperty:k=>props[k]||null, setProperty:(k,v)=>{props[k]=v;}})},
@@ -47,7 +49,7 @@ const linhaT1=sheets.Pagamentos.rows[1];
 ok(linhaT1[10] instanceof Date && linhaT1[10].toISOString()==='2026-12-22T17:00:00.000Z','sessão em outro dia: lembrete 24h antes');
 ok(/24 horas antes, chega no seu e-mail/.test(decodeURIComponent(pagos()[0].htmlBody)),'a mensagem de WhatsApp devia avisar do lembrete de 24h');
 ok(/online, pelo Zoom/.test(decodeURIComponent(pagos()[0].htmlBody)),'a mensagem devia dizer o local');
-props.CALENDLY_TOKEN='cal456'; linhaT1[10]=new Date(Date.now()-60000);
+props.CALENDLY_TOKEN='cal456'; linhaT1[10]=new Date(+AGORA0-60000);
 const antes=sent.length; ctx.enviarLembretes();
 const lemb=sent.slice(antes).filter(m=>!/^Funil do Mapeamento/.test(m.subject));
 ok(lemb.length===1 && lemb[0].to==='ana@mail.com','devia mandar 1 lembrete para a cliente');
@@ -60,7 +62,7 @@ ok(ctx.horaDoLembrete_(new Date(comp.getTime()+2*3600*1000),comp)===null,'menos 
 eventos=[{start_time:'2026-12-24T13:00:00Z',location:{type:'physical',location:'R. Hilário'}}];
 post({status:'authorized',token:'tok123',transaction:{hash:'T3'},item:{product_name:'Sessão Panorama'},customer:{name:'Cris',email:'cris@x.com',phone:{ddd:'19',number:'97777-1111'}}});
 ok(/presencial, na R\. Hilário Magro Junior/.test(decodeURIComponent(pagos()[pagos().length-1].htmlBody)),'presencial devia trazer o endereço');
-const l3=sheets.Pagamentos.rows[sheets.Pagamentos.rows.length-1]; l3[10]=new Date(Date.now()-60000); eventos=[];
+const l3=sheets.Pagamentos.rows[sheets.Pagamentos.rows.length-1]; l3[10]=new Date(+AGORA0-60000); eventos=[];
 const a2=sent.length; ctx.enviarLembretes(); ok(sent.length===a2 && /não enviado/.test(l3[11]),'sessão cancelada: não manda lembrete');
 // leitura por e-mail: só sai quando tem e-mail e texto
 const b4=sent.length;
@@ -104,7 +106,7 @@ ok(conf.some(m=>m.to==='bia@x.com' && /Sessão Espelho/.test(m.subject) && !/obr
   const noite=new RealDate('2026-12-24T02:00:00Z'); M.rows[1][9]=''; M.rows[1][10]=''; ctx.Date=class extends RealDate{constructor(...a){ super(...(a.length?a:[noite])); } static now(){return +noite;}};
   ctx.enviarSeguimentos_(); ok(sent.length===b6+2,'de madrugada não manda');
   // descadastro: link válido grava, link inválido não; quem saiu não recebe mais
-  ctx.Date=RealDate;
+  ctx.Date=Fixo;
   const lk=(sent[sent.length-1].htmlBody.match(/href="(https:\/\/script\.google\.com\/macros\/s\/[^"]+\/exec\?sair=[^"]+)"/)||[])[1];
   ok(!!lk,'o seguimento devia ter o link de descadastro');
   const q=new URL(lk.replace(/&amp;/g,'&')).searchParams;
@@ -114,6 +116,6 @@ ok(conf.some(m=>m.to==='bia@x.com' && /Sessão Espelho/.test(m.subject) && !/obr
   M.rows[1][9]=''; M.rows[1][10]=''; const b7=sent.length;
   const dia2=new RealDate('2026-12-27T15:00:00Z'); ctx.Date=class extends RealDate{constructor(...a){ super(...(a.length?a:[dia2])); } static now(){return +dia2;}};
   ctx.enviarSeguimentos_(); ok(sent.length===b7,'quem se descadastrou não recebe mais');
-  ctx.Date=RealDate; }
+  ctx.Date=Fixo; }
 if(falhas.length){ console.log('FALHOU:\n - '+falhas.join('\n - ')); process.exit(1); }
 console.log('Tudo certo: '+sent.length+' e-mails simulados, nenhum repetido.');
