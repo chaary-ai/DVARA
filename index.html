@@ -47,7 +47,12 @@
   .formato-btns{display:flex;gap:12px;justify-content:center;margin:24px 0}
   .formato-btns .btn{margin-top:0;padding:12px 32px}
   .formato-btns .btn.sel{background:var(--gold);color:var(--bg)}
-  #calendly-inline{min-height:620px;margin:24px 0;background:rgba(255,255,255,.02)}
+  .passo{margin-top:22px}
+  .passo .btn{margin-top:10px;width:100%;max-width:340px;padding:16px 20px}
+  .passo-num{font-family:var(--cinzel,Cinzel),serif;font-size:.72rem;letter-spacing:.2em;color:var(--gold-soft)}
+  .reservado{font-size:1rem;color:#cfc6b6;text-align:center;margin:10px 0 0}
+  .reservado b{color:var(--gold-soft);font-weight:500}
+  .hidden2{display:none}
   .hidden{display:none}
   .panorama .instr{font-size:1rem;color:#cfc6b6;text-align:center;margin:8px 0 0}
   .panorama .cancel{font-size:.9rem;color:#a89c88;text-align:center;margin-top:12px}
@@ -61,6 +66,7 @@
   .lgpd input{margin-top:4px;accent-color:#9d86c9}
   .selo{font-family:var(--display);letter-spacing:.2em;font-size:1rem;color:var(--paper);border:1px solid var(--gold);padding:14px 16px;text-align:center;margin-bottom:32px}
 </style>
+<link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
 </head><body><div class="progress"><div id="pbar"></div></div><div class="wrap"><div id="app"></div></div>
 <script src="https://assets.calendly.com/assets/external/widget.js" async></script>
@@ -159,8 +165,8 @@ function filtroTexto(f){
 }
 function blocoEspelho(){ const e=D.espelho; return `<div class="panorama"><h3>SESSÃO ESPELHO</h3><p style="text-align:center;font-style:italic">${e.titulo}</p><div class="info">${e.info}</div>${P2(e.texto)}<a class="btn" style="text-decoration:none" href="espelho.html">${e.botao}</a></div>`; }
 function blocoPanorama(){ const pn=D.leit.panorama; return `<div class="panorama"><h3>${pn.titulo}</h3><div class="info">${S.desconto?pn.info_desconto:pn.info}</div>
-    <div id="agenda-area">${S.desconto?`<p class="instr" style="color:var(--gold-soft)">${pn.aviso_desconto}</p>`:''}<p class="instr">${pn.instrucao}</p><div id="calendly-inline"></div>
-    <button class="btn" id="btn-agendar" onclick="agendar()" disabled>${D.leit.panorama.botao}</button><p class="cancel">${D.leit.panorama.cancelamento}</p></div>
+    <div id="agenda-area">${S.desconto?`<p class="instr" style="color:var(--gold-soft)">${pn.aviso_desconto}</p>`:''}<div class="passo" id="passo1"><div class="passo-num">PASSO 1 DE 2</div><button class="btn" id="btn-horario" onclick="abrirAgenda(true)">ESCOLHER DIA E HORÁRIO</button></div><div class="passo hidden2" id="passo2"><p class="reservado"><b>&#10003; Horário reservado.</b> Agora é só confirmar com o pagamento.</p><div class="passo-num" style="margin-top:18px">PASSO 2 DE 2</div><button class="btn" id="btn-agendar" onclick="agendar()">${D.leit.panorama.botao}</button><p class="instr" style="font-size:.9rem;margin-top:12px"><a href="#" onclick="abrirAgenda(true);return false" style="color:#a89c88">trocar o horário</a></p></div>
+    <p class="cancel">${D.leit.panorama.cancelamento}</p></div>
     <p class="confianca">${(S.cansaco||S.acol)?'Sem pressa. Quando quiser, a porta está aberta.':D.leit.panorama.confianca}</p></div>`; }
 const P2 = t => '<p>'+t.replace(/\n\n/g,'</p><p>')+'</p>';
 function leitura(){
@@ -182,15 +188,17 @@ function leitura(){
   h+=`<h2>${D.h_sai}</h2><p>${D.comum}</p><p>${D.leit.fecho}</p></div>`;
   h+=blocoPanorama()+blocoEspelho()+`
     <div class="footer-note">${D.rodape}</div>`;
-  app().innerHTML=h; enviar(); abrirAgenda();
+  app().innerHTML=h; enviar();
 }
-function abrirAgenda(tent){ tent=tent||0; const box=document.getElementById('calendly-inline'); if(!box) return;
+function abrirAgenda(abrir){ if(abrir!==true) return; // só abre quando a pessoa toca no botão
   const url=CALENDLY_URL+'?hide_gdpr_banner=1&primary_color=9d86c9';
-  if(window.Calendly&&Calendly.initInlineWidget){ box.innerHTML=''; Calendly.initInlineWidget({url:url,parentElement:box,prefill:{name:S.nome,email:S.email,customAnswers:{a1:S.whats,a2:nomeResultado()}}}); return; }
-  if(tent<10){ setTimeout(()=>abrirAgenda(tent+1),500); return; }
-  box.innerHTML='<p style="text-align:center;padding:24px">Não foi possível carregar a agenda aqui. <a style="color:#c3b3e0" href="'+url+'" target="_blank" rel="noopener">Abrir a agenda em outra aba</a></p>';
+  const pre={name:S.nome.replace(/&amp;/g,'&'),email:S.email,customAnswers:{a1:S.whats,a2:nomeResultado()}};
+  if(window.Calendly&&Calendly.initPopupWidget){ Calendly.initPopupWidget({url:url,prefill:pre}); return; }
+  window.open(url,'_blank','noopener'); liberarPagamento(); // agenda não carregou: abre o Calendly em outra aba
 }
-window.addEventListener('message',e=>{ if(e.data&&e.data.event==='calendly.event_scheduled'){ S.slot=e.data.payload; const b=document.getElementById('btn-agendar'); if(b) b.disabled=false; }});
+function liberarPagamento(){ const a=document.getElementById('passo1'), b=document.getElementById('passo2'); if(!b) return;
+  a.classList.add('hidden2'); b.classList.remove('hidden2'); b.scrollIntoView({behavior:'smooth',block:'center'}); }
+window.addEventListener('message',e=>{ if(e.data&&e.data.event==='calendly.event_scheduled'){ S.slot=e.data.payload; setTimeout(()=>{ try{ Calendly.closePopupWidget(); }catch(x){} liberarPagamento(); },1800); }});
 function nomeResultado(){ const L=S.L||{}; return L.tipo==='filtro'?'Filtro '+L.filtro:({corpo:'Corpo',impasse_padrao:'Impasse',impasse_metodo:'Método',prontidao:'Prontidão',acolhimento:'Acolhimento'}[L.tipo]||''); }
 function agendar(){ window.location.href = S.desconto ? TICTO_URL_MAPEAMENTO : TICTO_URL; }
 function enviar(){ if(!/^https:/.test(AUTOMACAO_URL)) return; try{ fetch(AUTOMACAO_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({origem:'mapeamento',nome:S.nome,whatsapp:S.whats,email:S.email,resultado:nomeResultado(),frase:S.r9,emocao:S.r10,respostas:S.ans,tags:S.tags})}).catch(()=>{}); }catch(e){} }
