@@ -5,6 +5,7 @@ let cota=100;
 function Sheet(){ this.rows=[]; }
 Sheet.prototype.appendRow=function(r){this.rows.push(r.slice());};
 Sheet.prototype.setFrozenRows=function(){};
+Sheet.prototype.deleteRow=function(r){this.rows.splice(r-1,1);};
 Sheet.prototype.getLastRow=function(){return this.rows.length;};
 Sheet.prototype.getRange=function(r,c,nr,nc){ const s=this; nr=nr||1; nc=nc||1;
   return {getValue:()=>(s.rows[r-1]||[])[c-1], getValues:()=>s.rows.slice(r-1,r-1+nr).map(x=>{const y=x.slice(c-1,c-1+nc); while(y.length<nc) y.push(''); return y;}), setValue:v=>{s.rows[r-1][c-1]=v;}, setValues:vs=>{vs.forEach((row,k)=>row.forEach((v,q)=>{s.rows[r-1+k][c-1+q]=v;}));}}; };
@@ -55,5 +56,12 @@ ok(!F.some(r=>/script/.test(r[1])),'etapa com nome estranho é ignorada');
   ok(rel[0] && /100 abriram, 2 pagaram/.test(rel[0].subject),'assunto com abriram e pagaram: '+(rel[0]&&rel[0].subject));
   ok(rel[0] && /Abriram a agenda/.test(rel[0].htmlBody) && /73%/.test(rel[0].htmlBody),'aponta a maior perda (leitura → agenda, 73%)');
 }
+// Limpeza mensal: só apaga Mapeamento de mais de 12 meses sem pagamento, uma vez por mês
+{ const L=new Sheet(); L.appendRow(['Data']); const velho=new RealDate('2025-11-01T12:00:00Z'), novo=new RealDate('2026-06-01T12:00:00Z');
+  L.appendRow([velho,'Velho','1','v@x.com','','','','','','','']); L.appendRow([velho,'Velho pago','1','vp@x.com','','','','','sim · 02/11/2025','','']); L.appendRow([novo,'Recente','1','r@x.com','','','','','','','']);
+  const guarda=sheets.Mapeamentos; sheets.Mapeamentos=L; delete props.LIMPEZA_MES; ctx.limpezaMensal_();
+  ok(L.rows.length===3 && !L.rows.some(r=>r[1]==='Velho') && L.rows.some(r=>r[1]==='Velho pago') && L.rows.some(r=>r[1]==='Recente'),'limpeza apaga só o antigo sem pagamento');
+  L.appendRow([velho,'Outro velho','1','o@x.com','','','','','','','']); ctx.limpezaMensal_(); ok(L.rows.some(r=>r[1]==='Outro velho'),'limpeza roda uma vez por mês');
+  sheets.Mapeamentos=guarda; }
 if(falhas.length){ console.log('FALHOU:\n - '+falhas.join('\n - ')); process.exit(1); }
 console.log('Cota: tudo certo.');

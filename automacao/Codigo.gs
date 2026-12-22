@@ -197,6 +197,35 @@ function relatorioDiario_() {
   MailApp.sendEmail({ to: EMAIL_AVISO, subject: 'Funil do Mapeamento · ' + formatar_(ontem, 'dd/MM') + ': ' + (d1.base || 0) + ' abriram, ' + pagamentosEntre_(ontem, inicioHoje) + ' pagaram', htmlBody: html });
 }
 
+// ---------- Limpeza mensal (política de privacidade: 12 meses pra quem não agendou) ----------
+const GUARDA_MESES = 12;
+
+function apagarAntigas_(aba, limite, manter) {
+  const n = aba.getLastRow();
+  if (n < 2) return 0;
+  const linhas = aba.getRange(2, 1, n - 1, aba.getLastColumn ? aba.getLastColumn() : 12).getValues();
+  let apagadas = 0;
+  for (let i = linhas.length - 1; i >= 0; i--) {
+    const d = linhas[i][0] instanceof Date ? linhas[i][0] : new Date(linhas[i][0]);
+    if (isNaN(d.getTime()) || d >= limite || manter(linhas[i])) continue;
+    aba.deleteRow(i + 2); apagadas++;
+  }
+  return apagadas;
+}
+
+function limpezaMensal_() {
+  const props = PropertiesService.getScriptProperties();
+  const mes = formatar_(new Date(), 'MM/yyyy');
+  if (props.getProperty('LIMPEZA_MES') === mes) return;
+  props.setProperty('LIMPEZA_MES', mes);
+  const limite = new Date(); limite.setMonth(limite.getMonth() - GUARDA_MESES);
+  // Mapeamento: apaga quem passou de 12 meses sem pagar. Quem pagou fica (registro de atendimento).
+  const m = apagarAntigas_(aba_('Mapeamentos', CAB_MAP), limite, function (l) { return /^sim/i.test(String(l[8] || '')); });
+  // Reservas não pagas: mesmo prazo.
+  const r = apagarAntigas_(aba_('Reservas', CAB_RES), limite, function () { return false; });
+  if (m + r) console.log('Limpeza mensal: ' + m + ' Mapeamentos e ' + r + ' reservas apagados.');
+}
+
 // ---------- Mapeamento ----------
 
 function salvarMapeamento_(d) {
@@ -401,6 +430,7 @@ function enviarLembretes() {
   try { enviarSeguimentos_(); } catch (e) { console.error(e); }
   try { verificarReservas_(); } catch (e) { console.error(e); }
   try { relatorioDiario_(); } catch (e) { console.error(e); }
+  try { limpezaMensal_(); } catch (e) { console.error(e); }
   const aba = aba_('Pagamentos', CAB_PAG);
   const n = aba.getLastRow();
   if (n < 2) return;
