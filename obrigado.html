@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Sessão confirmada · DVÄRA</title>
+<style>
+  @font-face{font-family:'Intel One Mono';src:url(assets/fonts/intel-one-mono-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+  @font-face{font-family:'Intel One Mono';src:url(assets/fonts/intel-one-mono-latin-ext-400-normal.woff2) format('woff2');font-weight:400;font-display:swap;unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+  @font-face{font-family:'Intel One Mono';src:url(assets/fonts/intel-one-mono-latin-700-normal.woff2) format('woff2');font-weight:700;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+  @font-face{font-family:'Intel One Mono';src:url(assets/fonts/intel-one-mono-latin-ext-700-normal.woff2) format('woff2');font-weight:700;font-display:swap;unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+  @font-face{font-family:'Inter';src:url(assets/fonts/inter-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+  @font-face{font-family:'Inter';src:url(assets/fonts/inter-latin-400-italic.woff2) format('woff2');font-weight:400;font-style:italic;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+  @font-face{font-family:'Inter';src:url(assets/fonts/inter-latin-500-normal.woff2) format('woff2');font-weight:500;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+  @font-face{font-family:'Inter';src:url(assets/fonts/inter-latin-700-normal.woff2) format('woff2');font-weight:700;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+  /* ===== Identidade visual: troque aqui quando o Zé mandar os valores exatos ===== */
+  :root{
+    --bg:#0a0a0a; --surface:#121212; --text:#ededed; --text-2:#c8c8c8; --muted:#a3a3a3;
+    --line:rgba(255,255,255,.18); --line-strong:rgba(255,255,255,.45);
+    --red:#8b1e1e; --red-ui:#c0392b; --red-text:#e06a63;
+    --sans:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+    --mono:'Intel One Mono',ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace;
+    --corpo:18px;
+  }
+  @media (min-width:768px){ :root{ --corpo:19px; } }
+
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:var(--corpo);line-height:1.6;min-height:100vh}
+  .wrap{max-width:680px;margin:0 auto;padding:28px 20px 80px}
+  @media (min-width:768px){ .wrap{padding:44px 28px 96px} }
+  b,strong{color:#fff;font-weight:700}
+
+  .progress{position:fixed;top:0;left:0;right:0;height:4px;background:rgba(255,255,255,.08);z-index:50}
+  .progress>div{height:100%;background:var(--red-ui);width:0;transition:width .5s ease}
+
+  .topo{text-align:center;margin:6px 0 26px}
+  .topo .logo{display:inline-block;height:28px;width:auto}
+  @media (min-width:768px){ .topo .logo{height:32px} }
+  .topo .logo-txt{font-family:var(--mono);font-weight:700;letter-spacing:.32em;font-size:15px;color:var(--text)}
+
+  h1,h2,h3{font-family:var(--mono);font-weight:700;text-transform:uppercase;letter-spacing:.04em;line-height:1.25}
+  h1{font-size:clamp(1.5rem,6vw,2rem);text-align:center;margin-bottom:24px;color:#fff}
+  .card{background:transparent;border:none}
+  .abertura p{font-size:var(--corpo);line-height:1.65;margin-bottom:1.1em;color:var(--text-2)}
+  .abertura .aviso{color:#fff;font-weight:500}
+  .abertura .gancho{font-family:var(--mono);font-weight:700;color:#fff;text-align:center;font-size:clamp(1.05rem,4.6vw,1.25rem);line-height:1.45;margin:-8px 0 26px}
+
+  .simbolo{display:block;margin:4px auto 22px;width:132px;height:132px;color:#fff;opacity:.9}
+  .simbolo svg{width:100%;height:100%;stroke-width:.8px}
+  .respira{animation:respira 6s ease-in-out infinite;transform-origin:50% 50%}
+  @keyframes respira{0%,100%{transform:scale(.9);opacity:.55}50%{transform:scale(1.06);opacity:1}}
+
+  .btn{display:inline-block;margin-top:24px;padding:16px 28px;border:1px solid var(--line-strong);background:transparent;color:#fff;
+    font-family:var(--mono);font-weight:700;font-size:15px;letter-spacing:.12em;cursor:pointer;transition:background .25s,border-color .25s;text-transform:uppercase;line-height:1.35}
+  .btn:hover,.btn:focus-visible{background:var(--red);border-color:var(--red);outline:none}
+  .btn:disabled{opacity:.35;cursor:not-allowed}
+  .voltar{background:none;border:none;color:var(--muted);font-family:var(--mono);font-size:14px;letter-spacing:.12em;cursor:pointer;padding:10px 0;margin-bottom:8px}
+  .voltar:hover{color:#fff}
+
+  .q-num{font-family:var(--mono);font-size:14px;letter-spacing:.14em;color:var(--red-text);margin-bottom:14px}
+  .q-text{font-family:var(--mono);font-weight:700;font-size:clamp(1.2rem,5vw,1.45rem);line-height:1.4;margin-bottom:26px;color:#fff}
+  .opcao{display:block;width:100%;text-align:left;padding:16px 18px;margin-bottom:10px;background:transparent;border:1px solid var(--line);color:var(--text);
+    font-family:var(--sans);font-size:17px;line-height:1.5;cursor:pointer;transition:background .25s,border-color .25s,color .25s}
+  @media (min-width:768px){ .opcao{font-size:18px} }
+  .opcao:hover{border-color:var(--line-strong);background:rgba(255,255,255,.04)}
+  .opcao.sel,.opcao.acende{border-color:var(--red-ui);background:var(--red);color:#fff}
+  textarea{width:100%;background:transparent;border:1px solid var(--line-strong);color:#fff;font-family:var(--sans);font-size:18px;padding:14px;min-height:96px;resize:vertical}
+  textarea:focus{outline:none;border-color:var(--red-ui)}
+
+  .leitura{background:var(--surface);border:1px solid var(--line);padding:26px 18px}
+  @media (min-width:768px){ .leitura{padding:40px 36px} }
+  .leitura h2{color:#fff;font-size:16px;letter-spacing:.1em;margin:34px 0 14px;padding-top:18px;border-top:1px solid var(--line)}
+  .leitura h2:first-of-type{border-top:none;padding-top:0}
+  .leitura p{font-size:var(--corpo);line-height:1.7;margin-bottom:1em;color:var(--text-2)}
+  .leitura .citacao{border-left:3px solid var(--red-ui);padding-left:16px;margin:18px 0}
+  .leitura .citacao p{color:#fff}
+  .datilo{font-family:var(--mono);color:#fff}
+  .cursor{display:inline-block;width:.55em;height:1.05em;margin-left:2px;vertical-align:-.15em;background:var(--red-ui);animation:pisca 1s steps(1) infinite}
+  @keyframes pisca{50%{opacity:0}}
+
+  .panorama{margin-top:36px;border:1px solid var(--line-strong);padding:28px 18px;text-align:center;background:var(--surface)}
+  @media (min-width:768px){ .panorama{padding:36px 32px} }
+  .panorama h3{color:#fff;font-size:20px;letter-spacing:.08em;margin-bottom:8px}
+  .panorama .info{font-family:var(--mono);font-size:14px;letter-spacing:.06em;color:var(--text-2);margin-bottom:20px;line-height:1.5}
+  .panorama p{font-size:var(--corpo);line-height:1.65;color:var(--text-2);text-align:left;margin-bottom:14px}
+  .panorama .confianca{font-style:italic;color:var(--text-2);text-align:center;margin-top:18px}
+  .panorama .instr{font-size:17px;color:var(--text-2);text-align:center;margin:8px 0 0}
+  .panorama .cancel{font-size:15px;color:var(--muted);text-align:center;margin-top:12px}
+  .panorama .reservado{font-size:17px;color:var(--text-2);text-align:center;margin:10px 0 0}
+  .formato-btns{display:flex;gap:12px;justify-content:center;margin:24px 0}
+  .formato-btns .btn{margin-top:0;padding:12px 24px}
+  .formato-btns .btn.sel{background:var(--red);border-color:var(--red)}
+  .passo{margin-top:20px}
+  .passo .btn{margin-top:10px;width:100%;max-width:360px;padding:17px 18px}
+  .hidden,.hidden2{display:none}
+
+  .campo{display:block;width:100%;background:transparent;border:1px solid var(--line-strong);color:#fff;font-family:var(--sans);font-size:18px;padding:14px 16px;margin-bottom:12px}
+  .campo::placeholder,textarea::placeholder{color:#8f8f8f}
+  .campo:focus{outline:none;border-color:var(--red-ui)}
+  .lgpd{display:flex;gap:10px;align-items:flex-start;font-size:16px;line-height:1.5;color:var(--text-2);margin:8px 0 4px;text-align:left}
+  .lgpd input{margin-top:5px;width:18px;height:18px;accent-color:var(--red-ui);flex:none}
+  .selo{font-family:var(--mono);font-weight:700;letter-spacing:.1em;font-size:16px;color:#fff;border:1px solid var(--red-ui);padding:14px 16px;text-align:center;margin-bottom:28px}
+  .footer-note{margin-top:36px;font-size:15px;color:var(--muted);text-align:center}
+
+  /* Entrada de cada tela e dos blocos da leitura: só esmaece, sem deslizar */
+  .fade{animation:fade .5s ease}
+  @keyframes fade{from{opacity:0}to{opacity:1}}
+  .revela{opacity:0;transition:opacity .9s ease}
+  .revela.visto{opacity:1}
+
+  /* Pausa de leitura antes do resultado */
+  #lendo{position:fixed;inset:0;z-index:60;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:32px;text-align:center}
+  #lendo .simbolo{width:150px;height:150px;margin-bottom:26px}
+  #lendo .gira-lento{animation:giraLento 9s linear infinite}
+  @keyframes giraLento{to{transform:rotate(360deg)}}
+  #lendo p{font-family:var(--mono);font-size:16px;letter-spacing:.06em;color:var(--text-2);min-height:1.6em;transition:opacity .4s}
+
+  /* Tela depois de reservar o horário */
+  #redir{position:fixed;inset:0;z-index:2147483647;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:32px;text-align:center}
+  #redir .caixa{max-width:420px}
+  #redir .ok{font-size:2.6rem;color:var(--red-text);line-height:1}
+  #redir h3{color:#fff;font-size:18px;letter-spacing:.08em;margin:18px 0 14px}
+  #redir p{color:var(--text-2);font-size:18px;margin:0 0 8px}
+  #redir .gira{width:34px;height:34px;border:2px solid rgba(255,255,255,.2);border-top-color:var(--red-ui);border-radius:50%;margin:26px auto 0;animation:gira 1s linear infinite}
+  @keyframes gira{to{transform:rotate(360deg)}}
+
+  /* Cuidado obrigatório: quem pediu "reduzir movimento" vê tudo parado */
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    .revela{opacity:1}
+  }
+</style>
+<style>
+  .sub{font-size:var(--corpo);line-height:1.6;text-align:center;color:var(--text-2);margin:0 0 8px}
+  .ok-grande{font-size:2.6rem;color:var(--red-text);text-align:center;line-height:1;margin:4px 0 14px}
+  form .rot{display:block;font-family:var(--mono);font-weight:700;font-size:14px;letter-spacing:.06em;color:#fff;margin:22px 0 8px;text-transform:uppercase}
+  form .ajuda{font-size:15px;color:var(--muted);margin:-4px 0 8px}
+  .escolhas{display:flex;flex-wrap:wrap;gap:8px}
+  .escolhas label{display:flex;align-items:center;gap:8px;border:1px solid var(--line);padding:10px 14px;font-size:16px;color:var(--text);cursor:pointer}
+  .escolhas input{accent-color:var(--red-ui);width:17px;height:17px}
+  .escolhas label:has(input:checked){border-color:var(--red-ui);background:var(--red);color:#fff}
+  select.campo{appearance:auto}
+  .dicas li{margin:0 0 .5em 1.1em;color:var(--text-2)}
+  .leitura h2:first-child{margin-top:0}
+</style>
+</head><body><div class="wrap">
+<div class="topo"><img class="logo" src="assets/logo-dvara-branco.png" alt="DVÄRA" width="640" height="165"></div>
+
+<div class="ok-grande">&#10003;</div>
+<h1>SESSÃO CONFIRMADA</h1>
+<p class="sub">O seu pagamento foi aprovado e o seu horário está garantido. A confirmação com o dia, o horário e o link da sala, se for online, chega no seu e-mail.</p>
+
+<div class="leitura" id="ficha" style="margin-top:28px">
+<h2>Falta um passo: a sua ficha</h2>
+<p>Leva uns 5 minutos e me ajuda a te receber com segurança. Eu leio antes da nossa sessão. O que você escrever aqui fica só entre nós.</p>
+<form id="form-ana" onsubmit="return enviarFicha(event)">
+  <label class="rot" for="a-nome">Nome completo</label><input id="a-nome" class="campo" required autocomplete="name">
+  <label class="rot" for="a-email">E-mail usado na compra</label><input id="a-email" class="campo" type="email" required autocomplete="email">
+  <label class="rot" for="a-whats">WhatsApp com DDD</label><input id="a-whats" class="campo" type="tel" inputmode="tel" maxlength="15" placeholder="(19) 99999-9999" required oninput="mascaraFone(this)">
+  <label class="rot" for="a-nasc">Data de nascimento</label><input id="a-nasc" class="campo" type="date" required>
+  <label class="rot" for="a-cidade">Cidade onde mora</label><input id="a-cidade" class="campo" required>
+
+  <span class="rot">Você já passou por hipnose antes?</span>
+  <div class="escolhas">
+    <label><input type="radio" name="hip" value="Sim" required> Sim</label><label><input type="radio" name="hip" value="Não"> Não</label><label><input type="radio" name="hip" value="Não sei"> Não sei</label>
+  </div>
+
+  <span class="rot">O que te trouxe até aqui?</span><p class="ajuda">Pode marcar mais de um.</p>
+  <div class="escolhas" id="motivos">
+    <label><input type="checkbox" value="Ansiedade"> Ansiedade</label>
+    <label><input type="checkbox" value="Tristeza que não passa"> Tristeza que não passa</label>
+    <label><input type="checkbox" value="Pânico"> Pânico</label>
+    <label><input type="checkbox" value="Trauma"> Trauma</label>
+    <label><input type="checkbox" value="Medo ou fobia"> Medo ou fobia</label>
+    <label><input type="checkbox" value="Vício ou compulsão"> Vício ou compulsão</label>
+    <label><input type="checkbox" value="Alimentação e peso"> Alimentação e peso</label>
+    <label><input type="checkbox" value="Insônia"> Insônia</label>
+    <label><input type="checkbox" value="Dor crônica ou enxaqueca"> Dor crônica ou enxaqueca</label>
+    <label><input type="checkbox" value="Autoestima e confiança"> Autoestima e confiança</label>
+    <label><input type="checkbox" value="Relações que se repetem"> Relações que se repetem</label>
+    <label><input type="checkbox" value="Uma transição de vida"> Uma transição de vida</label>
+    <label><input type="checkbox" value="Outro"> Outro</label>
+  </div>
+
+  <label class="rot" for="a-int">De 0 a 10, quanto isso pesa hoje?</label>
+  <select id="a-int" class="campo" required><option value="">Escolha</option><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select>
+  <label class="rot" for="a-afeta">Como isso aparece na sua vida hoje?</label><textarea id="a-afeta" required placeholder="do seu jeito, com as suas palavras"></textarea>
+  <label class="rot" for="a-tempo">Há quanto tempo?</label>
+  <select id="a-tempo" class="campo" required><option value="">Escolha</option><option>Menos de 1 ano</option><option>1 a 2 anos</option><option>2 a 4 anos</option><option>4 a 6 anos</option><option>Mais de 6 anos</option><option>Mais de 10 anos</option><option>Desde que me entendo por gente</option></select>
+  <label class="rot" for="a-med">Usa algum medicamento contínuo? Qual?</label><input id="a-med" class="campo" required placeholder="se não usa, escreve não">
+  <label class="rot" for="a-acomp">Está em acompanhamento médico ou psicológico? Por qual motivo?</label><input id="a-acomp" class="campo" required placeholder="se não está, escreve não">
+  <label class="rot" for="a-prat">Já fez terapia, outras práticas ou medicinas? Quais?</label><textarea id="a-prat" placeholder="opcional"></textarea>
+  <label class="rot" for="a-chegou">Como você chegou até o DVÄRA?</label>
+  <select id="a-chegou" class="campo"><option value="">Escolha</option><option>Indicação</option><option>Instagram</option><option>Google</option><option>WhatsApp</option><option>Outro</option></select>
+
+  <label class="lgpd" style="margin-top:22px"><input type="checkbox" id="a-ok" required> Entendo que a hipnoterapia não substitui avaliação nem tratamento médico, e que nenhuma medicação deve ser mudada sem orientação do meu médico. Entendo que o resultado depende também do meu envolvimento. As minhas respostas são confidenciais.</label>
+  <button class="btn" type="submit" id="a-btn" style="width:100%;max-width:360px">ENVIAR MINHA FICHA</button>
+</form>
+<div id="ficha-ok" class="hidden"><p style="color:#fff;font-weight:500">Recebi a sua ficha. Eu leio antes da nossa sessão.</p></div>
+</div>
+
+<div class="leitura" style="margin-top:24px">
+<h2>Pra aproveitar a sessão</h2>
+<ul class="dicas">
+<li>Se for online: um lugar silencioso onde ninguém te interrompa, fone de ouvido e uma conexão estável.</li>
+<li>Celular no silencioso durante toda a sessão.</li>
+<li>Roupa confortável e chegue alimentada ou alimentado.</li>
+<li>Evite bebida alcoólica no dia anterior.</li>
+<li>Se usa lente de contato rígida, tire antes de começar.</li>
+</ul>
+<p>Qualquer dúvida antes do dia, é só me chamar no <a href="https://wa.me/5519989278989" target="_blank" rel="noopener" style="color:#fff;text-decoration-color:var(--red-ui)">WhatsApp</a>.</p>
+</div>
+
+<div class="footer-note">Hipnoterapia não substitui avaliação nem acompanhamento médico em curso.</div>
+</div>
+<script>
+const AUTOMACAO_URL='https://script.google.com/macros/s/AKfycbzCNlmo9rC4Qy0Neo0WJUIsSS93OVcimLUQHcigZYUzyXv0sIy-DbvMH3JFd31x2_KB/exec';
+function mascaraFone(el){ let d=el.value.replace(/\D/g,''); if(d.length>11&&d.startsWith('55')) d=d.slice(2); d=d.slice(0,11); let v=''; if(d.length>0) v='('+d.slice(0,2); if(d.length>2){ v+=') '; const corte=d.length>10?7:6; v+=d.slice(2,corte); if(d.length>corte) v+='-'+d.slice(corte); } el.value=v; }
+const val=id=>document.getElementById(id).value.trim();
+function enviarFicha(e){
+  e.preventDefault();
+  const motivos=[...document.querySelectorAll('#motivos input:checked')].map(i=>i.value);
+  if(!motivos.length){ alert('Marca pelo menos uma opção em \"O que te trouxe até aqui\".'); return false; }
+  const dados={origem:'anamnese',nome:val('a-nome'),email:val('a-email').toLowerCase(),whatsapp:val('a-whats'),nascimento:val('a-nasc'),cidade:val('a-cidade'),
+    hipnose:(document.querySelector('input[name=hip]:checked')||{}).value||'',motivos,intensidade:val('a-int'),afeta:val('a-afeta'),tempo:val('a-tempo'),
+    medicacao:val('a-med'),acompanhamento:val('a-acomp'),praticas:val('a-prat'),chegou:val('a-chegou'),concordo:document.getElementById('a-ok').checked};
+  const b=document.getElementById('a-btn'); b.disabled=true; b.textContent='ENVIANDO…';
+  const fim=()=>{ document.getElementById('form-ana').classList.add('hidden'); document.getElementById('ficha-ok').classList.remove('hidden'); document.getElementById('ficha').scrollIntoView({behavior:'smooth',block:'start'}); };
+  try{ fetch(AUTOMACAO_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(dados)}).then(fim).catch(()=>{ b.disabled=false; b.textContent='ENVIAR MINHA FICHA'; alert('Não consegui enviar agora. Confere a sua internet e tenta de novo.'); }); }catch(x){ fim(); }
+  return false;
+}
+</script></body></html>
