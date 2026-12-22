@@ -296,8 +296,8 @@ function leitura(){
 function abrirAgenda(abrir){ if(abrir!==true) return; // só abre quando a pessoa toca no botão
   const url=CALENDLY_URL+'?hide_gdpr_banner=1&primary_color=c0392b';
   const pre={name:S.nome.replace(/&amp;/g,'&'),email:S.email,customAnswers:{a1:S.whats,a2:nomeResultado()}};
-  if(window.Calendly&&Calendly.initPopupWidget){ Calendly.initPopupWidget({url:url,prefill:pre}); return; }
-  window.open(url,'_blank','noopener'); liberarPagamento(); // agenda não carregou: abre o Calendly em outra aba
+  if(window.Calendly&&Calendly.initPopupWidget){ Calendly.initPopupWidget({url:url,prefill:pre,utm:{utmSource:'mapeamento',utmContent:S.desconto?'177':'222'}}); return; }
+  window.open(url+'&utm_source=mapeamento&utm_content='+(S.desconto?'177':'222'),'_blank','noopener'); liberarPagamento(); // agenda não carregou: abre o Calendly em outra aba
 }
 function irParaPagamento(){ if(document.getElementById('redir')) return;
   const d=document.createElement('div'); d.id='redir';

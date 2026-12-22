@@ -32,6 +32,11 @@ const SITE_URL = 'https://dvara-theta.vercel.app'; // endereço oficial do Mapea
 const COR_BOTAO = '#8b1e1e';
 const WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbzCNlmo9rC4Qy0Neo0WJUIsSS93OVcimLUQHcigZYUzyXv0sIy-DbvMH3JFd31x2_KB/exec'; // o endereço deste próprio script
 const SEGUIMENTO_DESDE = new Date('2026-12-22T03:00:00Z'); // só Mapeamentos a partir de 22/12/2026
+// Reserva sem pagamento: quem escolheu horário no Calendly e não pagou.
+const RESERVA_DESDE = new Date('2026-12-22T06:00:00Z');   // só reservas feitas a partir de 22/12/2026, 3h
+const LEMBRAR_RESERVA_HORAS = 2;    // lembrete pra pessoa, X horas depois de reservar
+const LIBERAR_RESERVA_HORAS = 24;   // libera o horário, X horas depois de reservar
+const TICTO_PANORAMA = { '222': 'https://payment.ticto.app/O34C09B72', '177': 'https://payment.ticto.app/O2D231177' };
 // Mensagem que já vem escrita no botão de WhatsApp. Os campos entre chaves são preenchidos sozinhos.
 const MSG_WHATS = 'Oi, {nome}. Aqui é a Charlotte, do DVÄRA. Recebi a confirmação da sua {sessao} para {dia}, às {hora}, {local}. Já estou com as suas respostas do Mapeamento. {lembrete} Qualquer coisa, é só me chamar aqui. Até lá.';
 const MSG_WHATS_SEM_DATA = 'Oi, {nome}. Aqui é a Charlotte, do DVÄRA. Recebi a confirmação do seu pagamento. Já estou com as suas respostas do Mapeamento. Qualquer coisa, é só me chamar aqui.';
@@ -40,6 +45,7 @@ const MSG_WHATS_SEM_DATA = 'Oi, {nome}. Aqui é a Charlotte, do DVÄRA. Recebi a
 const CAB_MAP = ['Data', 'Nome', 'WhatsApp', 'E-mail', 'Resultado', 'Frase', 'Emoção', 'Respostas', 'Pago', 'Seguimento 1', 'Seguimento 2'];
 const CAB_ANA = ['Data', 'Nome', 'E-mail', 'WhatsApp', 'Nascimento', 'Cidade', 'Já foi hipnotizada(o)', 'O que trouxe', 'Intensidade (0 a 10)', 'Como afeta a vida', 'Há quanto tempo', 'Medicação contínua', 'Acompanhamento médico ou psicológico', 'Terapias e práticas', 'Como chegou', 'Concordou'];
 const CAB_SAIR = ['Data', 'E-mail'];
+const CAB_RES = ['Reservado em', 'Evento', 'Nome', 'E-mail', 'Início', 'Valor', 'Lembrete em', 'Liberar em', 'Lembrete enviado', 'Situação'];
 const CAB_PAG = ['Data', 'Transação', 'Produto', 'Nome', 'E-mail', 'WhatsApp', 'Status', 'Mapeamento encontrado', 'Agendamento', 'Início', 'Lembrete em', 'Lembrete enviado'];
 
 function doPost(e) {
@@ -62,6 +68,7 @@ function doPost(e) {
 function doGet(e) {
   const p = (e && e.parameter) || {};
   if (p.sair) return sairDaLista_(p.sair, p.k);
+  if (p.manter) return manterReserva_(p.manter, p.k);
   return ContentService.createTextOutput('DVÄRA: automação no ar.');
 }
 
@@ -298,6 +305,7 @@ function instalarLembretes() {
 
 function enviarLembretes() {
   try { enviarSeguimentos_(); } catch (e) { console.error(e); }
+  try { verificarReservas_(); } catch (e) { console.error(e); }
   const aba = aba_('Pagamentos', CAB_PAG);
   const n = aba.getLastRow();
   if (n < 2) return;
@@ -341,6 +349,184 @@ function lembrarCliente_(x) {
     '<p>Charlotte · DVÄRA</p>';
   MailApp.sendEmail({ to: x.email, subject: 'Lembrete: sua ' + x.sessao + ' ' + (hoje ? 'é hoje, às ' + a.hora : 'é amanhã, às ' + a.hora),
     htmlBody: html, name: 'Charlotte · DVÄRA', replyTo: EMAIL_AVISO });
+}
+
+// ---------- Reserva sem pagamento ----------
+// A cada 15 minutos: olha as Panoramas marcadas no Calendly. Quem reservou e não pagou recebe um
+// lembrete (LEMBRAR_RESERVA_HORAS depois) e, se continuar sem pagar, o horário é liberado
+// (LIBERAR_RESERVA_HORAS depois, ou 2 horas antes da sessão, o que vier primeiro).
+// A Charlotte é avisada no lembrete, com um botão pra manter a reserva se ela combinou o pagamento por fora.
+
+function calendly_(url, metodo, corpo) {
+  const token = PropertiesService.getScriptProperties().getProperty('CALENDLY_TOKEN');
+  if (!token) return null;
+  const op = { method: metodo || 'get', headers: { Authorization: 'Bearer ' + token }, muteHttpExceptions: true };
+  if (corpo) { op.contentType = 'application/json'; op.payload = JSON.stringify(corpo); }
+  const r = UrlFetchApp.fetch(url, op);
+  const c = r.getResponseCode();
+  if (c < 200 || c >= 300) { console.warn('Calendly respondeu ' + c + ' em ' + url); return null; }
+  const t = r.getContentText();
+  return t ? JSON.parse(t) : {};
+}
+
+function horariosDaReserva_(reservado, inicio) {
+  const H = 3600 * 1000;
+  let liberar = Math.min(reservado.getTime() + LIBERAR_RESERVA_HORAS * H, inicio.getTime() - 2 * H);
+  liberar = Math.max(liberar, reservado.getTime() + 1 * H);           // nunca antes de 1 hora
+  let lembrar = Math.min(reservado.getTime() + LEMBRAR_RESERVA_HORAS * H, liberar - 1 * H);
+  lembrar = Math.max(lembrar, reservado.getTime() + 0.5 * H);          // nunca antes de 30 minutos
+  return { lembrar: new Date(lembrar), liberar: new Date(liberar) };
+}
+
+function reservaPaga_(pagamentos, email, inicio, reservado) {
+  return pagamentos.some(function (p) {
+    const mesmoEmail = email && String(p[4]).toLowerCase() === email;
+    const mesmoHorario = p[9] && Math.abs(new Date(p[9]).getTime() - inicio.getTime()) < 60000;
+    return mesmoHorario || (mesmoEmail && new Date(p[0]) >= new Date(reservado.getTime() - 3600 * 1000));
+  });
+}
+
+function verificarReservas_() {
+  const agora = new Date();
+  const res = aba_('Reservas', CAB_RES);
+  const pagAba = aba_('Pagamentos', CAB_PAG);
+  const pagamentos = pagAba.getLastRow() < 2 ? [] : pagAba.getRange(2, 1, pagAba.getLastRow() - 1, CAB_PAG.length).getValues();
+
+  // 1) Panoramas ativas e futuras no Calendly
+  const lista = calendly_('https://api.calendly.com/scheduled_events?user=' + encodeURIComponent(CALENDLY_USER) +
+    '&status=active&sort=start_time:asc&count=100&min_start_time=' + encodeURIComponent(agora.toISOString()));
+  if (!lista) return; // Calendly fora do ar: não mexe em nada
+  const ativos = {};
+  (lista.collection || []).forEach(function (ev) {
+    if (/panorama/i.test(ev.name || '') && new Date(ev.created_at) >= RESERVA_DESDE) ativos[ev.uri] = ev;
+  });
+
+  // 2) Registra as reservas novas
+  const n0 = res.getLastRow();
+  const conhecidos = {};
+  if (n0 >= 2) res.getRange(2, 2, n0 - 1, 1).getValues().forEach(function (l) { conhecidos[l[0]] = true; });
+  Object.keys(ativos).forEach(function (uri) {
+    if (conhecidos[uri]) return;
+    const ev = ativos[uri];
+    const conv = calendly_(uri + '/invitees?status=active&count=1');
+    const p = conv && conv.collection && conv.collection[0];
+    if (!p) return;
+    const reservado = new Date(ev.created_at), inicio = new Date(ev.start_time);
+    const h = horariosDaReserva_(reservado, inicio);
+    const valor = (p.tracking && p.tracking.utm_content) === '177' ? '177' : '222';
+    const email = String(p.email || '').toLowerCase();
+    const pago = reservaPaga_(pagamentos, email, inicio, reservado);
+    res.appendRow([reservado, uri, p.name || '', email, inicio, valor, h.lembrar, h.liberar, '', pago ? 'paga' : 'aguardando pagamento']);
+  });
+
+  // 3) Lembra ou libera
+  const n = res.getLastRow();
+  if (n < 2) return;
+  const linhas = res.getRange(2, 1, n - 1, CAB_RES.length).getValues();
+  for (let i = 0; i < linhas.length; i++) {
+    const l = linhas[i];
+    const situacao = String(l[9]);
+    if (situacao !== 'aguardando pagamento' && situacao !== 'lembrete enviado') continue;
+    const linha = i + 2;
+    const x = { reservado: new Date(l[0]), uri: l[1], nome: l[2], email: String(l[3]).toLowerCase(), inicio: new Date(l[4]),
+      valor: String(l[5]), lembrar: new Date(l[6]), liberar: new Date(l[7]) };
+    if (reservaPaga_(pagamentos, x.email, x.inicio, x.reservado)) { res.getRange(linha, 10).setValue('paga'); continue; }
+    if (!ativos[x.uri]) { res.getRange(linha, 10).setValue('cancelada ou remarcada no Calendly'); continue; }
+
+    if (agora >= x.liberar) {
+      // Segurança: se entrou um pagamento depois da reserva que não achou agendamento, não cancela. A Charlotte confere.
+      const solto = pagamentos.some(function (p) { return new Date(p[0]) >= x.reservado && !p[8]; });
+      if (solto) {
+        res.getRange(linha, 10).setValue('conferir: tem pagamento sem agendamento');
+        avisarCharlotteReserva_(x, 'conferir');
+        continue;
+      }
+      const uuid = String(x.uri).split('/').pop();
+      const ok = calendly_('https://api.calendly.com/scheduled_events/' + uuid + '/cancellation', 'post',
+        { reason: 'O pagamento não foi concluído, então o horário foi liberado. Se ainda quiser, é só agendar de novo.' });
+      if (!ok) continue; // tenta de novo na próxima volta
+      res.getRange(linha, 10).setValue('liberada · ' + formatar_(agora, 'dd/MM/yyyy HH:mm'));
+      avisarClienteLiberada_(x);
+      avisarCharlotteReserva_(x, 'liberada');
+    } else if (situacao === 'aguardando pagamento' && agora >= x.lembrar) {
+      lembrarReserva_(x);
+      avisarCharlotteReserva_(x, 'lembrete');
+      res.getRange(linha, 9, 1, 2).setValues([[formatar_(agora, 'dd/MM/yyyy HH:mm'), 'lembrete enviado']]);
+    }
+  }
+}
+
+function botaoVermelho_(texto, url) {
+  return '<p><a href="' + url + '" style="background:' + COR_BOTAO + ';color:#fff;padding:14px 22px;text-decoration:none;display:inline-block;font-weight:bold;letter-spacing:.06em">' + texto + '</a></p>';
+}
+
+function lembrarReserva_(x) {
+  const primeiro = String(x.nome || '').split(' ')[0];
+  const dia = formatar_(x.inicio, 'dd/MM'), hora = formatar_(x.inicio, 'HH:mm');
+  const ate = formatar_(x.liberar, 'dd/MM') + ', às ' + formatar_(x.liberar, 'HH:mm');
+  const html = '<div style="max-width:600px;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.6;color:#1a1a1a">' +
+    '<p>Oi, ' + esc_(primeiro) + '.</p>' +
+    '<p>O seu horário da Sessão Panorama, dia ' + dia + ' às ' + hora + ', está guardado pra você. Só falta o pagamento pra ele ficar confirmado.</p>' +
+    '<p>Eu seguro esse horário até ' + ate + '. Depois disso ele volta pra agenda e fica livre pra outra pessoa.</p>' +
+    botaoVermelho_('CONCLUIR O PAGAMENTO', TICTO_PANORAMA[x.valor] || TICTO_PANORAMA['222']) +
+    '<p>Se travou alguma coisa no pagamento, ou se você quer outro horário, me chama no <a href="https://wa.me/' + WHATS_CHARLOTTE + '?text=' +
+    encodeURIComponent('Oi, Charlotte. Reservei a Sessão Panorama de ' + dia + ', às ' + hora + ', e fiquei com uma dúvida no pagamento.') + '">WhatsApp</a>.</p>' +
+    '<p>Charlotte · DVÄRA</p></div>';
+  MailApp.sendEmail({ to: x.email, subject: 'O seu horário de ' + dia + ' às ' + hora + ' está guardado', htmlBody: html,
+    name: 'Charlotte · DVÄRA', replyTo: EMAIL_AVISO });
+}
+
+function avisarClienteLiberada_(x) {
+  const primeiro = String(x.nome || '').split(' ')[0];
+  const dia = formatar_(x.inicio, 'dd/MM'), hora = formatar_(x.inicio, 'HH:mm');
+  const html = '<div style="max-width:600px;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.6;color:#1a1a1a">' +
+    '<p>Oi, ' + esc_(primeiro) + '.</p>' +
+    '<p>Como o pagamento não foi concluído, o horário de ' + dia + ' às ' + hora + ' voltou pra agenda.</p>' +
+    '<p>Se você ainda quiser fazer a Panorama, é só escolher um novo horário.</p>' +
+    botaoVermelho_('ESCOLHER UM NOVO HORÁRIO', SITE_URL + '/?agendar') +
+    '<p>E se aconteceu alguma coisa no meio do caminho, me chama no <a href="https://wa.me/' + WHATS_CHARLOTTE + '">WhatsApp</a>.</p>' +
+    '<p>Charlotte · DVÄRA</p></div>';
+  MailApp.sendEmail({ to: x.email, subject: 'O seu horário de ' + dia + ' voltou pra agenda', htmlBody: html,
+    name: 'Charlotte · DVÄRA', replyTo: EMAIL_AVISO });
+}
+
+function avisarCharlotteReserva_(x, tipo) {
+  const quando = formatar_(x.inicio, 'dd/MM') + ' às ' + formatar_(x.inicio, 'HH:mm');
+  const quem = '<p><b>' + esc_(x.nome) + '</b> · ' + esc_(x.email) + '<br>Panorama de ' + quando + ' · R$ ' + x.valor + '</p>';
+  let assunto, corpo;
+  if (tipo === 'lembrete') {
+    assunto = 'Reserva sem pagamento: ' + x.nome + ' · ' + quando;
+    corpo = quem + '<p>Reservou e ainda não pagou. Mandei o lembrete. Se não pagar, o horário é liberado em ' +
+      formatar_(x.liberar, 'dd/MM, HH:mm') + '.</p>' +
+      '<p>Se você combinou o pagamento por fora e quer segurar esse horário:</p>' +
+      botaoVermelho_('MANTER ESTA RESERVA', WEBAPP_URL + '?manter=' + encodeURIComponent(String(x.uri).split('/').pop()) + '&k=' + assinatura_(String(x.uri).split('/').pop()));
+  } else if (tipo === 'liberada') {
+    assunto = 'Horário liberado: ' + x.nome + ' · ' + quando;
+    corpo = quem + '<p>Não pagou. Cancelei a reserva no Calendly e avisei a pessoa.</p>';
+  } else {
+    assunto = 'Conferir reserva: ' + x.nome + ' · ' + quando;
+    corpo = quem + '<p>Era a hora de liberar esse horário, mas entrou um pagamento que não encontrou agendamento. Pode ser essa pessoa pagando com outro e-mail. Não cancelei nada: confira na aba Pagamentos.</p>';
+  }
+  MailApp.sendEmail({ to: EMAIL_AVISO, subject: assunto, htmlBody: corpo });
+}
+
+function manterReserva_(uuid, k) {
+  uuid = String(uuid || '');
+  let texto = 'Esse link não é válido.';
+  if (uuid && k === assinatura_(uuid)) {
+    const res = aba_('Reservas', CAB_RES);
+    const n = res.getLastRow();
+    const linhas = n < 2 ? [] : res.getRange(2, 2, n - 1, 1).getValues();
+    texto = 'Não encontrei essa reserva.';
+    for (let i = 0; i < linhas.length; i++) {
+      if (String(linhas[i][0]).split('/').pop() === uuid) {
+        res.getRange(i + 2, 10).setValue('mantida pela Charlotte · ' + formatar_(new Date(), 'dd/MM/yyyy HH:mm'));
+        texto = 'Pronto. Essa reserva fica mantida e não vai ser liberada.';
+        break;
+      }
+    }
+  }
+  return HtmlService.createHtmlOutput('<div style="max-width:520px;margin:60px auto;font-family:Arial,sans-serif;font-size:17px;line-height:1.6;color:#1a1a1a;padding:0 20px"><p>' + texto + '</p><p>DVÄRA</p></div>').setTitle('DVÄRA');
 }
 
 // ---------- E-mail ----------
