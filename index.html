@@ -29,7 +29,10 @@
   @media (min-width:768px){ .wrap{padding:44px 28px 96px} }
   b,strong{color:#fff;font-weight:700}
 
-  .progress{position:fixed;top:0;left:0;right:0;height:4px;background:rgba(255,255,255,.08);z-index:50}
+  .progress{display:none}
+  .segs{display:flex;gap:5px;margin:2px 0 14px}
+  .segs span{flex:1;height:5px;background:rgba(255,255,255,.14);transition:background .4s}
+  .segs span.f{background:var(--red-ui)}
   .progress>div{height:100%;background:var(--red-ui);width:0;transition:width .5s ease}
 
   .topo{text-align:center;margin:6px 0 26px}
@@ -152,6 +155,7 @@ function prog(){ const p=passos(); const r=Math.min(1,S.i/(p.length-1)); documen
 const HIST=[];
 function snap(){ HIST[S.i]={...S, pts:{...S.pts}, ans:{...S.ans}, cond1:new Set(S.cond1), tags:[...S.tags]}; }
 function voltar(){ const k=S.i-1; if(k<0||!HIST[k]) return; Object.assign(S, HIST[k], {pts:{...HIST[k].pts}, ans:{...HIST[k].ans}, cond1:new Set(HIST[k].cond1), tags:[...HIST[k].tags]}); render(); window.scrollTo(0,0); }
+function segs(n){ return '<div class="segs" aria-hidden="true">'+Array.from({length:8},(_,i)=>'<span'+(i<n?' class="f"':'')+'></span>').join('')+'</div>'; }
 function btnVoltar(){ return S.i>0 ? '<button class="voltar" onclick="voltar()">&larr; VOLTAR</button>' : ''; }
 function ir(){ S.i++; render(); window.scrollTo(0,0); }
 function render(){
@@ -162,24 +166,24 @@ function render(){
       <button class="btn" onclick="ir()">COMEÇAR</button></div>`;
   } else if(step.startsWith('q')){
     const k=+step.slice(1), q=D.perg[k];
-    app().innerHTML=`${btnVoltar()}<div class="card fade"><div class="q-num">PERGUNTA ${k+1} DE 8</div><div class="q-text">${q.q}</div>
+    app().innerHTML=`${btnVoltar()}<div class="card fade">${segs(k+1)}<div class="q-num">PERGUNTA ${k+1} DE 8</div><div class="q-text">${q.q}</div>
       ${q.opcoes.map((o,i)=>`<button class="opcao" onclick="acender(this,()=>resp(${k},${i}))">${o.t}</button>`).join('')}</div>`;
   } else if(step==='cond1'){
     const c=D.cond.parte1;
-    app().innerHTML=`${btnVoltar()}<div class="card fade"><div class="q-num">PERGUNTA EXTRA</div><div class="q-text">${c.q}</div>
+    app().innerHTML=`${btnVoltar()}<div class="card fade">${segs(6)}<div class="q-num">PERGUNTA EXTRA</div><div class="q-text">${c.q}</div>
       ${c.opcoes.map((o,i)=>`<button class="opcao" id="c1-${i}" onclick="c1(${i})">${o.t}</button>`).join('')}
       <button class="btn" id="c1ok" onclick="c1ok()" disabled>CONTINUAR</button></div>`;
   } else if(step==='cond2'){
     const c=D.cond.parte2;
-    app().innerHTML=`${btnVoltar()}<div class="card fade"><div class="q-num">PERGUNTA EXTRA</div><div class="q-text">${c.q}</div>
+    app().innerHTML=`${btnVoltar()}<div class="card fade">${segs(6)}<div class="q-num">PERGUNTA EXTRA</div><div class="q-text">${c.q}</div>
       ${c.opcoes.map((o,i)=>`<button class="opcao" onclick="acender(this,()=>{S.cond2='${o.letra}';ir()})">${o.t}</button>`).join('')}</div>`;
   } else if(step==='frase'){
-    app().innerHTML=`${btnVoltar()}<div class="card fade"><div class="q-num">PERGUNTA 7 DE 8</div><div class="q-text">${S.corpo?D.fraseB:D.fraseA}</div>
+    app().innerHTML=`${btnVoltar()}<div class="card fade">${segs(7)}<div class="q-num">PERGUNTA 7 DE 8</div><div class="q-text">${S.corpo?D.fraseB:D.fraseA}</div>
       <textarea id="r9" maxlength="200" placeholder="o que vier primeiro"></textarea>
       <button class="btn" onclick="fr()">CONTINUAR</button></div>`;
   } else if(step==='emocao'){
     const ops=S.corpo?D.emoB:D.emoA;
-    app().innerHTML=`${btnVoltar()}<div class="card fade"><div class="q-num">PERGUNTA 8 DE 8</div><div class="q-text">${S.corpo?D.emoQB:D.emoQA}</div>
+    app().innerHTML=`${btnVoltar()}<div class="card fade">${segs(8)}<div class="q-num">PERGUNTA 8 DE 8</div><div class="q-text">${S.corpo?D.emoQB:D.emoQA}</div>
       ${ops.map(o=>`<button class="opcao" onclick="acender(this,()=>emo('${o}'))">${o}</button>`).join('')}
       <button class="opcao" onclick="document.getElementById('outra').classList.remove('hidden')">Outra coisa</button>
       <div id="outra" class="hidden"><textarea id="r10" maxlength="120" placeholder="em poucas palavras"></textarea>
