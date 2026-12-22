@@ -126,6 +126,77 @@ function registrarEtapa_(etapa) {
   aba.appendRow([dia, etapa, 1]);
 }
 
+// ---------- Relatório diário do funil (chega pra Charlotte às 8h) ----------
+const HORA_RELATORIO = 8;
+const ETAPAS_RELATORIO = [
+  ['abertura', 'Abriram o Mapeamento'],
+  ['q0', 'Responderam a pergunta 1'], ['q1', 'Pergunta 2'], ['q2', 'Pergunta 3'],
+  ['q3', 'Pergunta 4'], ['q4', 'Pergunta 5'], ['q5', 'Pergunta 6'],
+  ['frase', 'Chegaram na pergunta escrita'], ['emocao', 'Chegaram na última pergunta'],
+  ['contato', 'Chegaram no pedido de contato'], ['leitura', 'Viram a leitura'],
+  ['agenda_aberta', 'Abriram a agenda'], ['horario_reservado', 'Reservaram horário']
+];
+
+function contagensFunil_(desde, ate) {
+  const aba = aba_('Funil', CAB_FUN);
+  const n = aba.getLastRow();
+  const total = {};
+  if (n < 2) return total;
+  aba.getRange(2, 1, n - 1, 3).getValues().forEach(function (l) {
+    const d = l[0] instanceof Date ? l[0] : (function (t) { const p = String(t).split('/'); return new Date(+p[2], +p[1] - 1, +p[0]); })(l[0]);
+    if (d >= desde && d < ate) total[l[1]] = (total[l[1]] || 0) + Number(l[2] || 0);
+  });
+  return total;
+}
+
+function pagamentosEntre_(desde, ate) {
+  const aba = aba_('Pagamentos', CAB_PAG);
+  const n = aba.getLastRow();
+  if (n < 2) return 0;
+  return aba.getRange(2, 1, n - 1, 1).getValues().filter(function (l) { const d = new Date(l[0]); return d >= desde && d < ate; }).length;
+}
+
+function tabelaFunil_(c, pagos) {
+  const linhas = ETAPAS_RELATORIO.map(function (e) { return [e[1], c[e[0]] || 0]; });
+  linhas.push(['Pagaram', pagos]);
+  const base = linhas[0][1];
+  let maior = null;
+  let html = '<table style="border-collapse:collapse;font-family:Arial,sans-serif;font-size:14px"><tr><th style="text-align:left;padding:6px 12px 6px 0">Etapa</th><th style="text-align:right;padding:6px 12px">Pessoas</th><th style="text-align:right;padding:6px 12px">Do início</th><th style="text-align:right;padding:6px 0 6px 12px">Perdeu da etapa anterior</th></tr>';
+  linhas.forEach(function (l, i) {
+    const doInicio = base ? Math.round(100 * l[1] / base) + '%' : '-';
+    let perda = '';
+    if (i > 0 && linhas[i - 1][1] > 0) {
+      const p = Math.round(100 * (linhas[i - 1][1] - l[1]) / linhas[i - 1][1]);
+      perda = p + '%';
+      if (p > 0 && (!maior || p > maior.p)) maior = { p: p, de: linhas[i - 1][0], para: l[0] };
+    }
+    html += '<tr><td style="padding:4px 12px 4px 0;border-top:1px solid #ddd">' + l[0] + '</td><td style="text-align:right;padding:4px 12px;border-top:1px solid #ddd">' + l[1] + '</td><td style="text-align:right;padding:4px 12px;border-top:1px solid #ddd">' + doInicio + '</td><td style="text-align:right;padding:4px 0 4px 12px;border-top:1px solid #ddd">' + perda + '</td></tr>';
+  });
+  html += '</table>';
+  return { html: html, maior: maior, base: base };
+}
+
+function relatorioDiario_() {
+  const agora = new Date();
+  if (Number(formatar_(agora, 'H')) < HORA_RELATORIO) return;
+  const props = PropertiesService.getScriptProperties();
+  const hoje = formatar_(agora, 'dd/MM/yyyy');
+  if (props.getProperty('RELATORIO_FUNIL') === hoje) return;
+  props.setProperty('RELATORIO_FUNIL', hoje);
+  const p = hoje.split('/');
+  const inicioHoje = new Date(+p[2], +p[1] - 1, +p[0]);
+  const ontem = new Date(inicioHoje.getTime() - 24 * 3600 * 1000);
+  const semana = new Date(inicioHoje.getTime() - 7 * 24 * 3600 * 1000);
+  const d1 = tabelaFunil_(contagensFunil_(ontem, inicioHoje), pagamentosEntre_(ontem, inicioHoje));
+  const d7 = tabelaFunil_(contagensFunil_(semana, inicioHoje), pagamentosEntre_(semana, inicioHoje));
+  const frase = function (t) { return t.maior ? '<p><b>Onde mais gente parou:</b> entre "' + t.maior.de + '" e "' + t.maior.para + '" (' + t.maior.p + '% não seguiram).</p>' : ''; };
+  const html = '<div style="max-width:640px;font-family:Arial,sans-serif;font-size:15px;line-height:1.5;color:#1a1a1a">' +
+    '<h3 style="margin:0 0 8px">Ontem, ' + formatar_(ontem, 'dd/MM') + '</h3>' + (d1.base ? frase(d1) + d1.html : '<p>Ninguém abriu o Mapeamento ontem.</p>') +
+    '<h3 style="margin:28px 0 8px">Últimos 7 dias</h3>' + (d7.base ? frase(d7) + d7.html : '<p>Ninguém abriu o Mapeamento nos últimos 7 dias.</p>') +
+    '<p style="margin-top:24px;color:#666;font-size:13px">Cada pessoa conta uma vez por etapa em cada visita. "Pagaram" vem da aba Pagamentos. Quem cai no acolhimento não passa pelo pedido de contato.</p></div>';
+  MailApp.sendEmail({ to: EMAIL_AVISO, subject: 'Funil do Mapeamento · ' + formatar_(ontem, 'dd/MM') + ': ' + (d1.base || 0) + ' abriram, ' + pagamentosEntre_(ontem, inicioHoje) + ' pagaram', htmlBody: html });
+}
+
 // ---------- Mapeamento ----------
 
 function salvarMapeamento_(d) {
@@ -328,6 +399,7 @@ function instalarLembretes() {
 function enviarLembretes() {
   try { enviarSeguimentos_(); } catch (e) { console.error(e); }
   try { verificarReservas_(); } catch (e) { console.error(e); }
+  try { relatorioDiario_(); } catch (e) { console.error(e); }
   const aba = aba_('Pagamentos', CAB_PAG);
   const n = aba.getLastRow();
   if (n < 2) return;

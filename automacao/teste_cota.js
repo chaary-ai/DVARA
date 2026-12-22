@@ -42,5 +42,18 @@ for(const e of ['abertura','abertura','q0','contato','<script>','abertura']) ctx
 const F=sheets.Funil.rows; const cont=n=>(F.find(r=>r[1]===n)||[])[2];
 ok(cont('abertura')===3 && cont('q0')===1 && cont('contato')===1,'funil conta por etapa e por dia');
 ok(!F.some(r=>/script/.test(r[1])),'etapa com nome estranho é ignorada');
+// Relatório diário
+{ const F=sheets.Funil; F.rows=[F.rows[0]];
+  const ontem='23/12/2026';
+  [['abertura',100],['q0',80],['q1',75],['q2',70],['q3',68],['q4',66],['q5',65],['frase',50],['emocao',48],['contato',47],['leitura',45],['agenda_aberta',12],['horario_reservado',6]].forEach(r=>F.appendRow([ontem,r[0],r[1]]));
+  sheets.Pagamentos=new Sheet(); sheets.Pagamentos.appendRow(['Data']); sheets.Pagamentos.appendRow([new RealDate('2026-12-23T15:00:00Z')]); sheets.Pagamentos.appendRow([new RealDate('2026-12-23T16:00:00Z')]);
+  cota=100; agora=new RealDate('2026-12-24T10:30:00Z'); // 7h30: ainda não
+  const n0=sent.length; ctx.relatorioDiario_(); ok(sent.length===n0,'antes das 8h não manda relatório');
+  agora=new RealDate('2026-12-24T11:05:00Z'); ctx.relatorioDiario_(); ctx.relatorioDiario_();
+  const rel=sent.slice(n0).filter(m=>/^Funil do Mapeamento/.test(m.subject));
+  ok(rel.length===1,'relatório sai uma vez por dia');
+  ok(rel[0] && /100 abriram, 2 pagaram/.test(rel[0].subject),'assunto com abriram e pagaram: '+(rel[0]&&rel[0].subject));
+  ok(rel[0] && /Abriram a agenda/.test(rel[0].htmlBody) && /73%/.test(rel[0].htmlBody),'aponta a maior perda (leitura → agenda, 73%)');
+}
 if(falhas.length){ console.log('FALHOU:\n - '+falhas.join('\n - ')); process.exit(1); }
 console.log('Cota: tudo certo.');
