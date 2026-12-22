@@ -221,7 +221,7 @@ function enviarFicha(e){
   e.preventDefault();
   const motivos=[...document.querySelectorAll('#motivos input:checked')].map(i=>i.value);
   if(!motivos.length){ alert('Marca pelo menos uma opção em \"O que te trouxe até aqui\".'); return false; }
-  const dados={origem:'anamnese',nome:val('a-nome'),email:val('a-email').toLowerCase(),whatsapp:val('a-whats'),nascimento:val('a-nasc'),cidade:val('a-cidade'),
+  const dados={origem:'anamnese',nome:val('a-nome'),email:val('a-email').toLowerCase(),whatsapp:val('a-whats'),nascimento:val('a-nasc').split('-').reverse().join('/'),cidade:val('a-cidade'),
     hipnose:(document.querySelector('input[name=hip]:checked')||{}).value||'',motivos,intensidade:val('a-int'),afeta:val('a-afeta'),tempo:val('a-tempo'),
     medicacao:val('a-med'),acompanhamento:val('a-acomp'),praticas:val('a-prat'),chegou:val('a-chegou'),concordo:document.getElementById('a-ok').checked};
   const b=document.getElementById('a-btn'); b.disabled=true; b.textContent='ENVIANDO…';
