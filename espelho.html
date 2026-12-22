@@ -107,9 +107,8 @@
 <div class="panorama">
 <h3>SESSÃO ESPELHO</h3>
 <div class="info">R$ 333 · 40 MINUTOS · PDF EM ATÉ 24 HORAS · VELA INCLUSA</div>
-<p class="instr">Escolha o dia e o horário na agenda.</p>
-<div id="calendly-inline"></div>
-<button class="btn" id="btn-agendar" onclick="pagar()" disabled>CONFIRMAR MINHA SESSÃO</button>
+<p class="instr">Me chama no WhatsApp pra gente combinar o dia e o horário. Depois eu te mando o link de pagamento.</p>
+<a class="btn" style="text-decoration:none" href="https://wa.me/5519989278989?text=Oi%2C%20Charlotte.%20Quero%20agendar%20uma%20Sess%C3%A3o%20Espelho." target="_blank" rel="noopener">AGENDAR PELO WHATSAPP</a>
 <p class="cancel">Cancelamento ou remarcação sem custo até 24 horas antes do horário agendado.</p>
 </div>
 
@@ -119,20 +118,5 @@
 </div>
 <div class="footer-note">A leitura de Tarô é um atendimento místico e não substitui avaliação médica ou psicológica.</div>
 </div>
-<script src="https://assets.calendly.com/assets/external/widget.js" async></script>
-<script>
-// ===== CONFIGURAÇÃO =====
-const CALENDLY_URL='https://calendly.com/dvara-medicinaviva/sessao-espelho';
-const TICTO_URL='https://payment.ticto.app/O73E5E31C';
-// ========================
-function abrirAgenda(t){ t=t||0; const box=document.getElementById('calendly-inline');
-  const url=CALENDLY_URL+'?hide_gdpr_banner=1&primary_color=9d86c9';
-  if(window.Calendly&&Calendly.initInlineWidget){ box.innerHTML=''; Calendly.initInlineWidget({url:url,parentElement:box}); return; }
-  if(t<10){ setTimeout(()=>abrirAgenda(t+1),500); return; }
-  box.innerHTML='<p style="text-align:center;padding:24px">Não foi possível carregar a agenda aqui. <a style="color:#c3b3e0" href="'+url+'" target="_blank" rel="noopener">Abrir a agenda em outra aba</a></p>';
-}
-window.addEventListener('message',e=>{ if(e.data&&e.data.event==='calendly.event_scheduled'){ document.getElementById('btn-agendar').disabled=false; } });
-function pagar(){ window.location.href=TICTO_URL; }
-abrirAgenda();
-</script>
+
 </body></html>

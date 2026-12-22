@@ -96,9 +96,8 @@
 <div class="panorama">
 <h3>EXPANSÃO A SECO</h3>
 <div class="info">R$ 222 · 1H30 · ONLINE OU PRESENCIAL EM CAMPINAS</div>
-<p class="instr">Escolha o dia e o horário na agenda.</p>
-<div id="calendly-inline"></div>
-<button class="btn" id="btn-agendar" onclick="pagar()" disabled>CONFIRMAR MINHA SESSÃO</button>
+<p class="instr">Me chama no WhatsApp pra gente combinar o dia e o horário. Depois eu te mando o link de pagamento.</p>
+<a class="btn" style="text-decoration:none" href="https://wa.me/5519989278989?text=Oi%2C%20Charlotte.%20Quero%20agendar%20uma%20sess%C3%A3o%20de%20Expans%C3%A3o%20a%20Seco." target="_blank" rel="noopener">AGENDAR PELO WHATSAPP</a>
 <p class="cancel">Cancelamento ou remarcação sem custo até 24 horas antes do horário agendado.</p>
 </div>
 
@@ -106,22 +105,7 @@
 <a href="index.html">Quer entender o seu momento como um todo? Faça o Mapeamento</a>
 <a href="espelho.html">Precisa de clareza sobre uma pergunta só? Conheça a Sessão Espelho</a>
 </div>
-<div class="footer-note">Aqui tudo é feito a seco: eu não conduzo cerimônias, e o que envolve saúde e medicação continua sendo conversa com o seu médico e com a casa que conduz o ritual.</div>
+<div class="footer-note">O que envolve saúde e medicação continua sendo conversa com o seu médico e com a casa que conduz o ritual.</div>
 </div>
-<script src="https://assets.calendly.com/assets/external/widget.js" async></script>
-<script>
-// ===== CONFIGURAÇÃO =====
-const CALENDLY_URL='https://calendly.com/dvara-medicinaviva/expansao-a-seco';
-const TICTO_URL='https://payment.ticto.app/O9C690890'; // Expansão a Seco R$ 222
-// ========================
-function abrirAgenda(t){ t=t||0; const box=document.getElementById('calendly-inline');
-  const url=CALENDLY_URL+'?hide_gdpr_banner=1&primary_color=9d86c9';
-  if(window.Calendly&&Calendly.initInlineWidget){ box.innerHTML=''; Calendly.initInlineWidget({url:url,parentElement:box}); return; }
-  if(t<10){ setTimeout(()=>abrirAgenda(t+1),500); return; }
-  box.innerHTML='<p style="text-align:center;padding:24px">Não foi possível carregar a agenda aqui. <a style="color:#c3b3e0" href="'+url+'" target="_blank" rel="noopener">Abrir a agenda em outra aba</a></p>';
-}
-window.addEventListener('message',e=>{ if(e.data&&e.data.event==='calendly.event_scheduled'){ document.getElementById('btn-agendar').disabled=false; } });
-function pagar(){ window.location.href=TICTO_URL; }
-abrirAgenda();
-</script>
+
 </body></html>
