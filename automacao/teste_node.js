@@ -94,6 +94,7 @@ ok(conf.some(m=>m.to==='bia@x.com' && /Sessão Espelho/.test(m.subject) && !/obr
   ctx.enviarSeguimentos_(); ok(sent.length===b6+1,'não pode repetir o seguimento 1');
   const tres=new RealDate(+base+2*DIA+5000); ctx.Date=class extends RealDate{constructor(...a){ super(...(a.length?a:[tres])); } static now(){return +tres;}};
   ctx.enviarSeguimentos_(); novos=sent.slice(b6+1); ok(novos.length===1 && /Três dias depois/.test(novos[0].subject),'dia 3: segundo e-mail');
+  ok(novos.length && /c=eumeescolho/.test(novos[0].htmlBody) && /EUMEESCOLHO/.test(novos[0].htmlBody),'dia 3: botão com a condição de R$ 177');
   ctx.enviarSeguimentos_(); ok(sent.length===b6+2,'não pode repetir o seguimento 2');
   const noite=new RealDate('2026-12-24T02:00:00Z'); M.rows[1][9]=''; M.rows[1][10]=''; ctx.Date=class extends RealDate{constructor(...a){ super(...(a.length?a:[noite])); } static now(){return +noite;}};
   ctx.enviarSeguimentos_(); ok(sent.length===b6+2,'de madrugada não manda');

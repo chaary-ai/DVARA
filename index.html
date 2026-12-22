@@ -267,7 +267,7 @@ function filtroTexto(f){
 function blocoExpansao(){ const e=D.expansao; return `<div class="panorama"><h3>EXPANSÃO A SECO</h3><p style="text-align:center;font-style:italic">${e.titulo}</p><div class="info">${e.info}</div>${P2(e.texto)}<a class="btn" style="text-decoration:none" href="expansao.html">${e.botao}</a></div>`; }
 function blocoEspelho(){ const e=D.espelho; return `<div class="panorama"><h3>SESSÃO ESPELHO</h3><p style="text-align:center;font-style:italic">${e.titulo}</p><div class="info">${e.info}</div>${P2(e.texto)}<a class="btn" style="text-decoration:none" href="espelho.html">${e.botao}</a></div>`; }
 function blocoPanorama(){ const pn=D.leit.panorama; return `<div class="panorama"><h3>${pn.titulo}</h3><div class="info">${S.desconto?pn.info_desconto:pn.info}</div>
-    <div id="agenda-area">${S.desconto?`<p class="instr" style="color:#fff;font-weight:500">${pn.aviso_desconto}</p>`:''}<div class="passo" id="passo1"><button class="btn" id="btn-horario" onclick="abrirAgenda(true)">ESCOLHER DIA E HORÁRIO</button></div><div class="passo hidden2" id="passo2"><p class="reservado">Depois de escolher o horário na agenda, confirme aqui com o pagamento.</p><button class="btn" id="btn-agendar" onclick="agendar()">${D.leit.panorama.botao}</button></div>
+    <div id="agenda-area">${S.desconto?`<p class="instr" style="color:#fff;font-weight:500">${S.cupom?'Condição EUMEESCOLHO, liberada pra você: a sua Panorama sai por R$ 177 em vez de R$ 222.':pn.aviso_desconto}</p>`:''}<div class="passo" id="passo1"><button class="btn" id="btn-horario" onclick="abrirAgenda(true)">ESCOLHER DIA E HORÁRIO</button></div><div class="passo hidden2" id="passo2"><p class="reservado">Depois de escolher o horário na agenda, confirme aqui com o pagamento.</p><button class="btn" id="btn-agendar" onclick="agendar()">${D.leit.panorama.botao}</button></div>
     <p class="cancel">${D.leit.panorama.cancelamento}</p></div>
     <p class="confianca">${(S.cansaco||S.acol)?'Sem pressa. Quando quiser, a porta está aberta.':D.leit.panorama.confianca}</p></div>`; }
 const P2 = t => '<p>'+t.replace(/\n\n/g,'</p><p>')+'</p>';
@@ -310,7 +310,8 @@ function nomeResultado(){ const L=S.L||{}; return L.tipo==='filtro'?'Filtro '+L.
 function agendar(){ window.location.href = S.desconto ? TICTO_URL_MAPEAMENTO : TICTO_URL; }
 function textoLeitura(){ const el0=document.querySelector('.leitura'); if(!el0) return ''; const el=el0.cloneNode(true); el.querySelectorAll('.datilo').forEach(d=>d.textContent=d.dataset.t); el.querySelectorAll('.cursor').forEach(c=>c.remove()); document.body.appendChild(el); el.style.cssText='position:absolute;left:-9999px;opacity:1'; setTimeout(()=>el.remove(),0); return [...el.children].map(c=>c.innerText.replace(/\s+\n/g,'\n').trim()).filter(Boolean).join('\n\n').slice(0,20000); }
 function enviar(){ if(!/^https:/.test(AUTOMACAO_URL)) return; try{ fetch(AUTOMACAO_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({origem:'mapeamento',nome:S.nome,whatsapp:S.whats,email:S.email,resultado:nomeResultado(),frase:S.r9,emocao:S.r10,respostas:S.ans,tags:S.tags,leitura:textoLeitura()})}).catch(()=>{}); }catch(e){} }
-if(new URLSearchParams(location.search).has('agendar')){ S.desconto=false; S.lido=true;
+const QS=new URLSearchParams(location.search);
+if(QS.has('agendar')){ S.cupom=(QS.get('c')||'').toLowerCase()==='eumeescolho'; S.desconto=S.cupom; S.lido=true;
   app().innerHTML=`<div class="fade">${blocoPanorama()}</div><div class="footer-note">${D.rodape}</div>`;
   document.getElementById('pbar').style.width='0';
 } else render();

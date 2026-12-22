@@ -449,6 +449,7 @@ function enviarSeguimentos_() {
 function enviarSeguimento_(x, qual) {
   const primeiro = String(x.nome || '').split(' ')[0];
   const botao = '<p><a href="' + SITE_URL + '/?agendar" style="background:' + COR_BOTAO + ';color:#fff;padding:14px 22px;text-decoration:none;display:inline-block;font-weight:bold;letter-spacing:.06em">AGENDAR A SESSÃO PANORAMA</a></p>';
+  const botaoCupom = '<p><a href="' + SITE_URL + '/?agendar&c=eumeescolho" style="background:' + COR_BOTAO + ';color:#fff;padding:14px 22px;text-decoration:none;display:inline-block;font-weight:bold;letter-spacing:.06em">AGENDAR COM A CONDIÇÃO DE R$ 177</a></p>';
   const whats = '<p>Se ficou alguma dúvida, me chama no <a href="https://wa.me/' + WHATS_CHARLOTTE + '?text=' +
     encodeURIComponent('Olá, Charlotte. Fiz o Mapeamento Visceral e fiquei com uma dúvida.') + '">WhatsApp</a>.</p>';
   const sair = '<p style="font-size:13px;color:#777">Se não quiser receber mais e-mails como este, <a href="' + linkSair_(x.email) + '" style="color:#777">toque aqui</a>.</p>';
@@ -463,10 +464,11 @@ function enviarSeguimento_(x, qual) {
     assunto = 'Três dias depois do seu Mapeamento';
     miolo =
       '<p>Faz três dias que você viu o seu ' + esc_(x.resultado && /^Filtro/.test(x.resultado) ? x.resultado : 'Filtro') + '. Depois de ver, fica difícil não ver: talvez você já tenha reparado nele em ação desde então.</p>' +
-      '<p>Entender é o primeiro passo. O que muda o padrão é ir até onde ele foi gravado, e é pra isso que existe a Panorama: 1h50, online ou presencial em Campinas, com um teste de imersão pra você sentir na experiência antes de decidir qualquer processo.</p>';
+      '<p>Entender é o primeiro passo. O que muda o padrão é ir até onde ele foi gravado, e é pra isso que existe a Panorama: 1h50, online ou presencial em Campinas, com um teste de imersão pra você sentir na experiência antes de decidir qualquer processo.</p>' +
+      '<p>Quando você fechou a página, o valor da Panorama voltou pra R$ 222. Mas eu não quero que o valor seja o que te separa desse passo. Por isso eu liberei pra você a condição de R$ 177, uma vez só. Ela se chama EUMEESCOLHO e já vem aplicada no botão abaixo.</p>';
   }
   const html = '<div style="max-width:600px;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.6;color:#1a1a1a">' +
-    '<p>Oi, ' + esc_(primeiro) + '.</p>' + miolo + botao +
+    '<p>Oi, ' + esc_(primeiro) + '.</p>' + miolo + (qual === 2 ? botaoCupom : botao) +
     (qual === 2 ? '<p>Se não for o momento, tudo bem. A porta continua aberta, e a sua leitura está guardada no seu e-mail.</p>' : '') +
     whats + '<p>Charlotte · DVÄRA</p>' + sair + '</div>';
   MailApp.sendEmail({ to: x.email, subject: assunto, htmlBody: html, name: 'Charlotte · DVÄRA', replyTo: EMAIL_AVISO });
