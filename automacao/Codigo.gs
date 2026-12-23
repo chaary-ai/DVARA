@@ -347,6 +347,12 @@ function confirmarCliente_(x) {
     '<li>Celular no silencioso durante toda a sessão.</li>' +
     '<li>Roupa confortável e chegue alimentada ou alimentado.</li>' +
     '<li>Evite bebida alcoólica no dia anterior.</li></ul>' +
+    '<p><b>Se precisar mudar</b></p><ul style="padding-left:20px;margin:0 0 14px">' +
+    '<li>Você pode remarcar até 2 vezes, até 24 horas antes do horário marcado, pelo botão Reagendar do e-mail de lembrete.</li>' +
+    '<li>Se desistir em até 7 dias depois da compra, antes da sessão e sem ter remarcado, o valor volta inteiro.</li>' +
+    '<li>Depois da primeira remarcação, o valor não é mais devolvido.</li>' +
+    '<li>Falta sem aviso com 24 horas de antecedência conta como sessão realizada, sem reembolso.</li></ul>' +
+    '<p>Está tudo na <a href="' + SITE_URL + '/remarcacao.html">política de remarcação</a>.</p>' +
     '<p>Um dia antes, chega um lembrete pra você confirmar. Qualquer dúvida, é só me chamar no <a href="https://wa.me/' + WHATS_CHARLOTTE + '">WhatsApp</a>.</p>' +
     '<p>Charlotte · DVÄRA</p></div>';
   MailApp.sendEmail({ to: x.email, subject: 'A sua ' + sessao + ' está confirmada', htmlBody: html,
@@ -469,8 +475,8 @@ function lembrarCliente_(x) {
     const p = conv && conv.collection && conv.collection[0];
     const feitas = p ? remarcacoes_(p) : 0;
     if (p && p.reschedule_url && feitas < MAX_REMARCACOES) {
-      reagendar = ' <a href="' + p.reschedule_url + '" style="border:2px solid ' + COR_BOTAO + ';color:' + COR_BOTAO + ';padding:10px 18px;text-decoration:none;display:inline-block;margin-top:8px">Reagendar</a>';
-      sobreRemarcar = ' Se precisar de outro horário, o botão Reagendar leva direto pra agenda.';
+      reagendar = ' <a href="' + SITE_URL + '/remarcacao.html?r=' + encodeURIComponent(p.reschedule_url) + '" style="border:2px solid ' + COR_BOTAO + ';color:' + COR_BOTAO + ';padding:10px 18px;text-decoration:none;display:inline-block;margin-top:8px">Reagendar</a>';
+      sobreRemarcar = ' Se precisar de outro horário, o botão Reagendar leva pra agenda.';
     } else if (p) {
       sobreRemarcar = ' Você já remarcou ' + feitas + ' vezes. Se precisar mudar de novo, me chama no WhatsApp.';
     }
