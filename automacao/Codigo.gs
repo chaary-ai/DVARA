@@ -348,7 +348,7 @@ function confirmarCliente_(x) {
     '<li>Roupa confortável e chegue alimentada ou alimentado.</li>' +
     '<li>Evite bebida alcoólica no dia anterior.</li></ul>' +
     '<p><b>Se precisar mudar</b></p><ul style="padding-left:20px;margin:0 0 14px">' +
-    '<li>Você pode remarcar até 2 vezes, até 24 horas antes do horário marcado, pelo botão Reagendar do e-mail de lembrete.</li>' +
+    '<li>Você pode remarcar até 2 vezes, com pelo menos 24 horas de antecedência, pelo botão Reagendar do e-mail de lembrete.</li>' +
     '<li>Se desistir em até 7 dias depois da compra, antes da sessão e sem ter remarcado, o valor volta inteiro.</li>' +
     '<li>Depois da primeira remarcação, o valor não é mais devolvido.</li>' +
     '<li>Falta sem aviso com 24 horas de antecedência conta como sessão realizada, sem reembolso.</li></ul>' +
