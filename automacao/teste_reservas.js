@@ -116,5 +116,13 @@ ok(/^cancelada ou remarcada/.test(sit('Gil')),'se a pessoa cancelou, só registr
   ctx.lembrarCliente_({nome:'Bia Paga',email:'bia@x.com',sessao:'Sessão Panorama',agenda:ctx.descreverEvento_(ev)});
   const lm2=sent[n1+1]; ok(lm2 && !/reschedulings/.test(lm2.htmlBody) && /me chama no WhatsApp/.test(lm2.htmlBody),'depois de 2 remarcações, o lembrete tira o botão e manda falar com a Charlotte');
 }
+// Falta: a Charlotte marca no Calendly que a Bia não veio; a automação anota na reserva e no pagamento
+{ at(T0+5*24*H+3*H); convidados['B2'].no_show={uri:'x',created_at:new RealDate(T0+5*24*H+2*H).toISOString()};
+  ctx.verificarReservas_();
+  ok(/faltou$/.test(sit2('B2')),'falta marcada no Calendly aparece na reserva ('+sit2('B2')+')');
+  const pb=PAG.rows.find(r=>r[4]==='bia@x.com'); ok(/^faltou/.test(pb[12]||''),'e no pagamento, na coluna Presença');
+  ok(!/faltou/.test(sit('Bia Paga')||''),'a outra sessão da Bia, sem falta, fica como estava');
+  ctx.verificarReservas_(); ok((sit2('B2').match(/faltou/g)||[]).length===1,'rodar de novo não repete');
+}
 if(falhas.length){ console.log('FALHOU:\n - '+falhas.join('\n - ')); process.exit(1); }
 console.log('Reservas: tudo certo ('+sent.length+' e-mails simulados, '+cancelados.length+' horários liberados).');
