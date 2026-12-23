@@ -48,7 +48,7 @@ const CAB_ANA = ['Data', 'Nome', 'E-mail', 'WhatsApp', 'Nascimento', 'Cidade', '
 const CAB_SAIR = ['Data', 'E-mail'];
 const CAB_FUN = ['Dia', 'Etapa', 'Pessoas'];
 const CAB_RES = ['Reservado em', 'Evento', 'Nome', 'E-mail', 'Início', 'Valor', 'Lembrete em', 'Liberar em', 'Lembrete enviado', 'Situação'];
-const CAB_PAG = ['Data', 'Transação', 'Produto', 'Nome', 'E-mail', 'WhatsApp', 'Status', 'Mapeamento encontrado', 'Agendamento', 'Início', 'Lembrete em', 'Lembrete enviado'];
+const CAB_PAG = ['Data', 'Transação', 'Produto', 'Nome', 'E-mail', 'WhatsApp', 'Status', 'Mapeamento encontrado', 'Agendamento', 'Início', 'Lembrete em', 'Lembrete enviado', 'Presença'];
 
 function doPost(e) {
   const trava = LockService.getScriptLock();
@@ -603,6 +603,31 @@ function verificarReservas_() {
       lembrarReserva_(x);
       avisarCharlotteReserva_(x, 'lembrete');
       res.getRange(linha, 9, 1, 2).setValues([[formatar_(agora, 'dd/MM/yyyy HH:mm'), 'lembrete enviado']]);
+    }
+  }
+
+  // 4) Falta marcada pela Charlotte no Calendly: anota na reserva e no pagamento
+  marcarFaltas_(res, linhas, pagAba, pagamentos, agora);
+}
+
+// Olha só as sessões pagas que aconteceram nos últimos 3 dias e ainda não têm falta anotada
+function marcarFaltas_(res, linhas, pagAba, pagamentos, agora) {
+  const prazo = 3 * 24 * 3600 * 1000;
+  for (let i = 0; i < linhas.length; i++) {
+    const l = linhas[i], situacao = String(l[9]), inicio = new Date(l[4]);
+    if (!/^paga/.test(situacao) || /faltou/.test(situacao)) continue;
+    if (inicio > agora || agora - inicio > prazo) continue;
+    const conv = calendly_(l[1] + '/invitees?count=1');
+    const p = conv && conv.collection && conv.collection[0];
+    if (!p || !p.no_show) continue;
+    const dia = formatar_(new Date(p.no_show.created_at || agora), 'dd/MM/yyyy');
+    res.getRange(i + 2, 10).setValue(situacao + ' · faltou');
+    const email = String(l[3]).toLowerCase();
+    for (let j = pagamentos.length - 1; j >= 0; j--) {
+      if (String(pagamentos[j][4]).toLowerCase() !== email) continue;
+      if (Math.abs(new Date(pagamentos[j][9]).getTime() - inicio.getTime()) > 60000) continue;
+      pagAba.getRange(j + 2, 13).setValue('faltou · marcado em ' + dia);
+      break;
     }
   }
 }
