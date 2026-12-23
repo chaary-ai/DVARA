@@ -111,7 +111,7 @@ ok(/^cancelada ou remarcada/.test(sit('Gil')),'se a pessoa cancelou, só registr
   ok(!cancelados.includes('B2')&&!cancelados.includes('G3'),'nada remarcado é cancelado');
   const n1=sent.length; const ev=eventos.find(e=>e.uri.endsWith('/B2'));
   ctx.lembrarCliente_({nome:'Bia Paga',email:'bia@x.com',sessao:'Sessão Panorama',agenda:ctx.descreverEvento_(ev)});
-  const lm=sent[n1]; ok(lm && /calendly.com\/reschedulings\/b2/.test(lm.htmlBody) && /Reagendar/.test(lm.htmlBody),'lembrete traz o botão Reagendar com o link da pessoa');
+  const lm=sent[n1]; ok(lm && /remarcacao\.html\?r=https%3A%2F%2Fcalendly\.com%2Freschedulings%2Fb2/.test(lm.htmlBody) && /Reagendar/.test(lm.htmlBody),'lembrete traz o botão Reagendar com o link da pessoa');
   convidados['B2'].old_invitee=base+'G2/invitees/g2';
   ctx.lembrarCliente_({nome:'Bia Paga',email:'bia@x.com',sessao:'Sessão Panorama',agenda:ctx.descreverEvento_(ev)});
   const lm2=sent[n1+1]; ok(lm2 && !/reschedulings/.test(lm2.htmlBody) && /me chama no WhatsApp/.test(lm2.htmlBody),'depois de 2 remarcações, o lembrete tira o botão e manda falar com a Charlotte');
