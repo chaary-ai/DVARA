@@ -2,7 +2,7 @@
 
 Questionário de autoconhecimento que devolve, na hora, uma leitura personalizada e leva a pessoa a agendar e pagar a primeira sessão, sem nenhuma etapa manual no meio.
 
-**No ar:** [dvara-theta.vercel.app](https://dvara-theta.vercel.app)
+**No ar:** [dvara.com.br](https://dvara.com.br)
 
 ## O contexto, com honestidade
 

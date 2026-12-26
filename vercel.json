@@ -1,1 +1,18 @@
-{"framework": null, "buildCommand": "mkdir -p dist && cp *.html dist/ && cp -r assets dist/", "outputDirectory": "dist"}
+{
+  "framework": null,
+  "buildCommand": "mkdir -p dist && cp *.html dist/ && cp -r assets dist/",
+  "outputDirectory": "dist",
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "dvara-theta.vercel.app"
+        }
+      ],
+      "destination": "https://dvara.com.br/:path*",
+      "permanent": true
+    }
+  ]
+}
