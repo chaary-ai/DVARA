@@ -3,44 +3,106 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Termos de Uso · Charkali</title>
 <meta name="description" content="Termos de uso dos sistemas e automações da Charkali.">
+<meta name="theme-color" content="#24272C">
 <link rel="canonical" href="https://charkali.pages.dev/termos">
 <link rel="icon" href="/favicon.png" type="image/png"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <meta property="og:title" content="Termos de Uso · Charkali"><meta property="og:description" content="Termos de uso dos sistemas e automações da Charkali."><meta property="og:type" content="website"><meta property="og:url" content="https://charkali.pages.dev/termos"><meta property="og:image" content="https://charkali.pages.dev/assets/icone.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--g:#24272C;--iv:#F3EFE7;--mut:#6B6862;--line:#DCD5C8}
+:root{
+  --grafite:#24272C; --fundo:#1D1F23; --marfim:#ECE6DA; --papel:#F3EFE7;
+  --nevoa:#A7A195; --linha-escura:rgba(236,230,218,.13); --tinta:#2A2C30; --apoio:#625E57; --linha-clara:#D9D2C4;
+  --serif:'Cormorant Garamond',Georgia,serif; --sans:'Instrument Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--iv);color:var(--g);font:400 17px/1.65 'Jost',system-ui,-apple-system,'Segoe UI',sans-serif}
-a{color:var(--g);text-underline-offset:3px}
-header.top{border-bottom:1px solid var(--line)}
-header.top .in{max-width:760px;margin:0 auto;padding:18px 24px;display:flex;align-items:center;gap:12px}
-header.top a.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
-.wordmark{font:600 22px/1 'Cormorant Garamond',Georgia,serif;letter-spacing:.16em}
-main{max-width:760px;margin:0 auto;padding:40px 24px 56px}
-h1{font:600 40px/1.15 'Cormorant Garamond',Georgia,serif;margin:0 0 6px;letter-spacing:.01em}
-h1+p{color:var(--mut);font-size:15px;margin-top:0}
-h2{font:600 26px/1.25 'Cormorant Garamond',Georgia,serif;margin:38px 0 8px}
-ul,ol{padding-left:1.3em}li{margin:4px 0}
-table{width:100%;border-collapse:collapse;margin:14px 0;font-size:15.5px}
-th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
-th{font-weight:500;border-bottom:1.5px solid var(--g)}
-footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
-footer .in{max-width:760px;margin:0 auto;padding:22px 24px 36px;display:flex;flex-wrap:wrap;gap:6px 18px}
-footer a{color:var(--mut)}
-.home{min-height:calc(100vh - 140px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:48px 24px}
-.home img{width:220px;height:auto}
-.home .sub{font:400 14px/1.4 'Jost',sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--mut);margin:18px 0 26px}
-.home .mail{font-size:16px}
-@media (max-width:560px){body{font-size:16px}h1{font-size:32px}h2{font-size:23px}table{font-size:14.5px}th,td{padding:8px 6px}}
-</style></head>
-<body><header class="top"><div class="in"><a class="brand" href="/" aria-label="Charkali, página inicial"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="34" height="34" aria-hidden="true"><path d="M100 28 L174 156 L26 156 Z" fill="none" stroke="#24272C" stroke-width="7" stroke-linejoin="miter" stroke-miterlimit="10"/><path d="M100 28.5 L100 71.646 A33 33 0 0 1 126.500 104 A26.5 26.5 0 0 1 73.500 104 A20.0 20.0 0 0 1 113.500 104 A13.5 13.5 0 0 1 86.500 104 A7.0 7.0 0 0 1 100.500 104" fill="none" stroke="#24272C" stroke-width="7" stroke-linecap="butt" stroke-linejoin="miter"/></svg><span class="wordmark">CHARKALI</span></a></div></header><main><h1>Termos de Uso</h1>
+body{margin:0;font:400 17px/1.62 var(--sans);color:var(--tinta);background:var(--papel)}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.22em}
+a:focus-visible{outline:2px solid currentColor;outline-offset:4px;border-radius:2px}
+.wordmark{font-family:var(--serif);font-weight:600;letter-spacing:.16em}
+
+/* Página inicial */
+body.home{background:var(--grafite);color:var(--marfim)}
+.hero{min-height:100svh;display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);overflow:hidden;column-gap:clamp(24px,4vw,64px);align-items:center;
+  max-width:1360px;margin:0 auto;padding:clamp(28px,5vw,72px)}
+.hero .id{align-self:end;padding-bottom:clamp(24px,8vh,96px)}
+.hero h1{margin:0;font-size:clamp(48px,6.6vw,108px);line-height:.9;font-weight:600;font-family:var(--serif);letter-spacing:.12em;margin-left:-.04em}
+.hero .ramo{margin:clamp(18px,2.4vw,30px) 0 0;max-width:20ch;font-size:clamp(19px,1.7vw,25px);line-height:1.32;font-weight:400;color:var(--marfim)}
+.hero .contato{display:inline-block;margin-top:clamp(28px,4vw,48px);font-size:16px;color:var(--nevoa);text-decoration:none;
+  border-bottom:1px solid var(--linha-escura);padding-bottom:6px;transition:color .2s,border-color .2s}
+.hero .contato:hover{color:var(--marfim);border-color:var(--marfim)}
+.hero .figura{justify-self:end;width:min(118%,820px);margin-right:clamp(-180px,-9vw,-40px);color:var(--marfim)}
+.draw{display:block;width:100%;height:auto;overflow:visible}
+.draw .guides line,.draw .guides circle{stroke:var(--marfim);stroke-opacity:.24;stroke-width:.35;stroke-dasharray:1.6 2.2}
+.draw .guides .pt{fill:var(--marfim);fill-opacity:.55;stroke:none}
+.draw .stroke{stroke:var(--marfim);stroke-dasharray:1;stroke-dashoffset:0}
+@media (prefers-reduced-motion:no-preference){
+  .draw .guides{opacity:0;animation:aparece 1.4s ease .1s forwards}
+  .draw .s1{stroke-dashoffset:1;animation:traca 1.5s cubic-bezier(.65,0,.35,1) .5s forwards}
+  .draw .s2{stroke-dashoffset:1;animation:traca 1.9s cubic-bezier(.45,0,.25,1) 1.95s forwards}
+}
+@keyframes traca{to{stroke-dashoffset:0}}
+@keyframes aparece{to{opacity:1}}
+
+/* Rodapé (comum) */
+.rodape{background:var(--fundo);color:var(--nevoa);font-size:14.5px;line-height:1.6}
+.rodape .in{max-width:1360px;margin:0 auto;padding:clamp(36px,5vw,64px) clamp(28px,5vw,72px) 40px;
+  display:grid;grid-template-columns:minmax(0,5fr) minmax(0,3fr) minmax(0,4fr);gap:32px 48px}
+.rodape .marca{display:flex;gap:14px;align-items:flex-start;color:var(--marfim)}
+.rodape .marca svg{width:30px;height:30px;flex:none;margin-top:2px}
+.rodape .marca .wordmark{font-size:19px;display:block;line-height:1.2}
+.rodape p{margin:0}
+.rodape h2{font:500 13.5px/1.4 var(--sans);color:var(--marfim);margin:0 0 10px;letter-spacing:.01em}
+.rodape ul{list-style:none;margin:0;padding:0}
+.rodape li{margin:0 0 6px}
+.rodape a{text-decoration:none;color:var(--nevoa)}
+.rodape a:hover{color:var(--marfim);text-decoration:underline}
+.rodape .fim{grid-column:1/-1;border-top:1px solid var(--linha-escura);padding-top:20px;font-size:13px}
+
+/* Páginas de documento */
+.topo{background:var(--grafite);color:var(--marfim)}
+.topo .in{max-width:1180px;margin:0 auto;padding:18px clamp(20px,4vw,48px);display:flex;align-items:center;justify-content:space-between;gap:20px}
+.topo a.marca{display:flex;align-items:center;gap:12px;text-decoration:none}
+.topo svg{width:28px;height:28px}
+.topo .wordmark{font-size:20px}
+.topo nav{display:flex;gap:22px;font-size:14.5px}
+.topo nav a{text-decoration:none;color:var(--nevoa)}
+.topo nav a:hover,.topo nav a[aria-current]{color:var(--marfim)}
+.doc{max-width:1180px;margin:0 auto;padding:clamp(40px,6vw,80px) clamp(20px,4vw,48px) clamp(56px,7vw,96px);
+  display:grid;grid-template-columns:minmax(0,3fr) minmax(0,8fr);gap:clamp(32px,5vw,80px)}
+.doc aside{position:sticky;top:28px;align-self:start;font-size:14.5px}
+.doc aside .rot{color:var(--apoio);margin:0 0 12px}
+.doc aside ol{list-style:none;margin:0;padding:0 0 0 14px;border-left:1px solid var(--linha-clara)}
+.doc aside li{margin:0 0 8px;line-height:1.35}
+.doc aside a{text-decoration:none;color:var(--apoio)}
+.doc aside a:hover{color:var(--tinta)}
+.doc article{max-width:68ch}
+.doc h1{font:600 clamp(40px,5vw,64px)/1.02 var(--serif);margin:0 0 14px;letter-spacing:-.005em}
+.doc h1+p{color:var(--apoio);font-size:15px;margin:0 0 34px}
+.doc h2{font:600 28px/1.2 var(--serif);margin:46px 0 10px;scroll-margin-top:24px}
+.doc ul,.doc ol{padding-left:1.25em}
+.doc li{margin:5px 0}
+.doc table{width:100%;border-collapse:collapse;margin:18px 0;font-size:15.5px}
+.doc th,.doc td{text-align:left;vertical-align:top;padding:11px 14px 11px 0;border-bottom:1px solid var(--linha-clara)}
+.doc th{font-weight:600;border-bottom:1.5px solid var(--tinta)}
+
+@media (max-width:860px){
+  .hero{grid-template-columns:1fr;align-content:center;gap:8px;min-height:auto;padding-top:40px;padding-bottom:56px}
+  .hero .figura{order:-1;justify-self:center;width:min(92vw,520px);margin:0 -4vw 0 0}
+  .hero .id{padding-bottom:0}
+  .rodape .in{grid-template-columns:1fr 1fr}
+  .rodape .marca-col{grid-column:1/-1}
+  .doc{grid-template-columns:1fr}
+  .doc aside{position:static;border-bottom:1px solid var(--linha-clara);padding-bottom:20px}
+  .topo nav{display:none}
+}
+@media (max-width:520px){body{font-size:16px}.rodape .in{grid-template-columns:1fr}.doc table{font-size:14.5px}}
+</style></head><body><header class="topo"><div class="in"><a class="marca" href="/" aria-label="Charkali, página inicial"><svg class="" viewBox="0 0 200 200" aria-hidden="true"><path d="M100 28 L174 156 L26 156 Z" fill="none" stroke="currentColor" stroke-width="9" stroke-linejoin="miter" stroke-miterlimit="10"/><path d="M100 28.5 L100 71.646 A33 33 0 0 1 126.5 104 A26.5 26.5 0 0 1 73.5 104 A20 20 0 0 1 113.5 104 A13.5 13.5 0 0 1 86.5 104 A7 7 0 0 1 100.5 104" fill="none" stroke="currentColor" stroke-width="9" stroke-linejoin="miter"/></svg><span class="wordmark">CHARKALI</span></a><nav aria-label="Documentos"><a href="/privacidade">Política de Privacidade</a><a href="/termos" aria-current="page">Termos de Uso</a><a href="/exclusao-de-dados">Exclusão de dados</a></nav></div></header><main class="doc"><aside aria-label="Nesta página"><p class="rot">Nesta página</p><ol><li><a href="#o-servico">O serviço</a></li><li><a href="#responsabilidades-da-empresa-cliente">Responsabilidades da empresa cliente</a></li><li><a href="#responsabilidades-da-charkali">Responsabilidades da Charkali</a></li><li><a href="#uso-proibido">Uso proibido</a></li><li><a href="#disponibilidade">Disponibilidade</a></li><li><a href="#propriedade-intelectual">Propriedade intelectual</a></li><li><a href="#limite-de-responsabilidade">Limite de responsabilidade</a></li><li><a href="#encerramento">Encerramento</a></li><li><a href="#mudancas-nos-termos">Mudanças nos termos</a></li><li><a href="#lei-aplicavel-e-foro">Lei aplicável e foro</a></li><li><a href="#contato">Contato</a></li></ol></aside><article><h1>Termos de Uso</h1>
 <p>Última atualização: 26 de dezembro de 2026.</p>
 <p>Estes termos regulam a relação entre a Charkali, marca de 65.542.364 Charlotte Venditti Hebling, CNPJ 65.542.364/0001-49, com sede em Campinas, SP, e as empresas que contratam seus sistemas e automações, além do uso deste site. Isso inclui as mensagens automáticas enviadas pelo WhatsApp em nome de empresas clientes.</p>
-<h2>O serviço</h2>
+<h2 id="o-servico">O serviço</h2>
 <p>A Charkali desenvolve e mantém sistemas que enviam confirmações e lembretes de agendamento, registram as respostas dos clientes da empresa contratante e enviam links de remarcação. Escopo, prazo e preço de cada projeto são definidos em proposta ou contrato com cada empresa cliente.</p>
-<h2>Responsabilidades da empresa cliente</h2>
+<h2 id="responsabilidades-da-empresa-cliente">Responsabilidades da empresa cliente</h2>
 <ul>
 <li>Enviar mensagens apenas para pessoas que forneceram o número de telefone e aceitaram ser contatadas.</li>
 <li>Atender pedidos de quem não quiser mais receber mensagens.</li>
@@ -48,25 +110,25 @@ footer a{color:var(--mut)}
 <li>Manter corretos os dados de agendamento que alimentam o sistema.</li>
 <li>Informar seus próprios clientes sobre o tratamento de dados, como controladora.</li>
 </ul>
-<h2>Responsabilidades da Charkali</h2>
+<h2 id="responsabilidades-da-charkali">Responsabilidades da Charkali</h2>
 <ul>
 <li>Tratar os dados apenas conforme a <a href="/privacidade">Política de Privacidade</a> e as instruções da empresa cliente.</li>
 <li>Corrigir falhas do sistema assim que forem identificadas.</li>
 <li>Avisar a empresa cliente sobre qualquer incidente de segurança que envolva seus dados.</li>
 </ul>
-<h2>Uso proibido</h2>
+<h2 id="uso-proibido">Uso proibido</h2>
 <p>O sistema não pode ser usado para enviar mensagens em massa sem consentimento, conteúdo ilegal, enganoso ou ofensivo, nem para descumprir as políticas da Meta. Nesses casos, a Charkali pode suspender o serviço até a situação ser resolvida.</p>
-<h2>Disponibilidade</h2>
+<h2 id="disponibilidade">Disponibilidade</h2>
 <p>O serviço depende de plataformas de terceiros, como WhatsApp, Google, Calendly e Cloudflare. Interrupções nessas plataformas podem atrasar ou impedir envios. Nesses casos, a Charkali trabalha para restabelecer o funcionamento o quanto antes e não responde por falhas causadas exclusivamente por esses terceiros, na medida permitida pela lei.</p>
-<h2>Propriedade intelectual</h2>
+<h2 id="propriedade-intelectual">Propriedade intelectual</h2>
 <p>O código e os sistemas desenvolvidos pela Charkali pertencem à Charkali, salvo acordo diferente por escrito. Os dados da empresa cliente e de seus clientes continuam sendo dela.</p>
-<h2>Limite de responsabilidade</h2>
+<h2 id="limite-de-responsabilidade">Limite de responsabilidade</h2>
 <p>A Charkali não responde pelo conteúdo que a empresa cliente decide enviar, nem pelo uso do sistema fora destes termos, na medida permitida pela lei. Nada nestes termos afasta direitos garantidos pelo Código de Defesa do Consumidor, quando ele se aplicar.</p>
-<h2>Encerramento</h2>
+<h2 id="encerramento">Encerramento</h2>
 <p>Qualquer das partes pode encerrar o serviço conforme a proposta ou o contrato. Depois do encerramento, os dados tratados em nome da empresa cliente são apagados, como descrito na <a href="/privacidade">Política de Privacidade</a>.</p>
-<h2>Mudanças nos termos</h2>
+<h2 id="mudancas-nos-termos">Mudanças nos termos</h2>
 <p>A data no topo será atualizada a cada mudança. Mudanças importantes serão comunicadas às empresas clientes antes de valerem.</p>
-<h2>Lei aplicável e foro</h2>
+<h2 id="lei-aplicavel-e-foro">Lei aplicável e foro</h2>
 <p>Estes termos seguem a lei brasileira. Fica eleito o foro da comarca de Campinas, SP, ressalvado o direito do consumidor de propor ação no foro do seu domicílio.</p>
-<h2>Contato</h2>
-<p><a href="mailto:chaarkali@gmail.com">chaarkali@gmail.com</a></p></main><footer><div class="in"><span>Charkali · 65.542.364 Charlotte Venditti Hebling · CNPJ 65.542.364/0001-49 · Campinas, SP</span><a href="/privacidade">Política de Privacidade</a><a href="/termos">Termos de Uso</a><a href="/exclusao-de-dados">Exclusão de dados</a><a href="mailto:chaarkali@gmail.com">chaarkali@gmail.com</a></div></footer></body></html>
+<h2 id="contato">Contato</h2>
+<p><a href="mailto:chaarkali@gmail.com">chaarkali@gmail.com</a></p></article></main><footer class="rodape"><div class="in"><div class="marca-col"><div class="marca"><svg class="" viewBox="0 0 200 200" aria-hidden="true"><path d="M100 28 L174 156 L26 156 Z" fill="none" stroke="currentColor" stroke-width="9" stroke-linejoin="miter" stroke-miterlimit="10"/><path d="M100 28.5 L100 71.646 A33 33 0 0 1 126.5 104 A26.5 26.5 0 0 1 73.5 104 A20 20 0 0 1 113.5 104 A13.5 13.5 0 0 1 86.5 104 A7 7 0 0 1 100.5 104" fill="none" stroke="currentColor" stroke-width="9" stroke-linejoin="miter"/></svg><div><span class="wordmark">CHARKALI</span><p>Desenvolvimento de sistemas e automação</p></div></div></div><div><h2>Documentos</h2><ul><li><a href="/privacidade">Política de Privacidade</a></li><li><a href="/termos">Termos de Uso</a></li><li><a href="/exclusao-de-dados">Exclusão de dados</a></li></ul></div><div><h2>Empresa</h2><p>65.542.364 Charlotte Venditti Hebling<br>CNPJ 65.542.364/0001-49<br>Campinas, SP, Brasil</p><p style="margin-top:10px"><a href="mailto:chaarkali@gmail.com">chaarkali@gmail.com</a></p></div><p class="fim">© 2026 Charkali</p></div></footer></body></html>

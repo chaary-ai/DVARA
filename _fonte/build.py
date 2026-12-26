@@ -4,85 +4,205 @@ root = pathlib.Path(__file__).parent.parent  # build.py fica em _fonte/
 out = root / 'site'
 src = root / '_fonte'
 
-# Contato público aprovado: lido do próprio texto aprovado da política
+# Contato público aprovado, lido do texto aprovado da política
 CONTACT = re.search(r'mailto:([^)?\s]+)', (src / 'privacidade.md').read_text()).group(1)
 
-symbol = (out / 'assets/simbolo.svg').read_text()
-symbol = re.sub(r'width="\d+" height="\d+"', 'width="34" height="34" aria-hidden="true"', symbol, count=1)
+# Geometria do símbolo (viewBox 0 0 200 200): triângulo + espiral num traço só
+TRI = 'M100 28 L174 156 L26 156 Z'
+SPI = ('M100 28.5 L100 71.646 A33 33 0 0 1 126.5 104 A26.5 26.5 0 0 1 73.5 104 '
+       'A20 20 0 0 1 113.5 104 A13.5 13.5 0 0 1 86.5 104 A7 7 0 0 1 100.5 104')
+
+
+def mark(sw=7, cls='', label=True):
+    aria = 'role="img" aria-label="Símbolo da Charkali"' if label else 'aria-hidden="true"'
+    return (f'<svg class="{cls}" viewBox="0 0 200 200" {aria}>'
+            f'<path d="{TRI}" fill="none" stroke="currentColor" stroke-width="{sw}" stroke-linejoin="miter" stroke-miterlimit="10"/>'
+            f'<path d="{SPI}" fill="none" stroke="currentColor" stroke-width="{sw}" stroke-linejoin="miter"/></svg>')
+
+
+# Desenho grande da página inicial: o símbolo com as linhas de construção (régua e compasso)
+HERO_MARK = f'''<svg class="draw" viewBox="-40 -10 280 210" role="img" aria-label="Símbolo da Charkali: um triângulo que desce e se enrola numa espiral, num traço só">
+<g class="guides" fill="none">
+  <line x1="100" y1="-10" x2="100" y2="200"/>
+  <line x1="-40" y1="104" x2="240" y2="104"/>
+  <line x1="-40" y1="156" x2="240" y2="156"/>
+  <line x1="111.5" y1="8" x2="185.5" y2="176"/>
+  <line x1="88.5" y1="8" x2="14.5" y2="176"/>
+  <circle cx="100" cy="113.33" r="85.33"/>
+  <circle cx="93.5" cy="104" r="33"/><circle cx="100" cy="104" r="26.5"/>
+  <circle cx="93.5" cy="104" r="20"/><circle cx="100" cy="104" r="13.5"/>
+  <circle cx="93.5" cy="104" r="7"/>
+  <circle class="pt" cx="93.5" cy="104" r="1.3"/><circle class="pt" cx="100" cy="104" r="1.3"/>
+  <circle class="pt" cx="100" cy="28" r="1.3"/><circle class="pt" cx="174" cy="156" r="1.3"/><circle class="pt" cx="26" cy="156" r="1.3"/>
+</g>
+<path class="stroke s1" pathLength="1" d="{TRI}" fill="none" stroke-width="4.2" stroke-linejoin="miter" stroke-miterlimit="10"/>
+<path class="stroke s2" pathLength="1" d="{SPI}" fill="none" stroke-width="4.2" stroke-linejoin="miter"/>
+</svg>'''
+
+FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
+         '<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">')
 
 CSS = """
-:root{--g:#24272C;--iv:#F3EFE7;--mut:#6B6862;--line:#DCD5C8}
+:root{
+  --grafite:#24272C; --fundo:#1D1F23; --marfim:#ECE6DA; --papel:#F3EFE7;
+  --nevoa:#A7A195; --linha-escura:rgba(236,230,218,.13); --tinta:#2A2C30; --apoio:#625E57; --linha-clara:#D9D2C4;
+  --serif:'Cormorant Garamond',Georgia,serif; --sans:'Instrument Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--iv);color:var(--g);font:400 17px/1.65 'Jost',system-ui,-apple-system,'Segoe UI',sans-serif}
-a{color:var(--g);text-underline-offset:3px}
-header.top{border-bottom:1px solid var(--line)}
-header.top .in{max-width:760px;margin:0 auto;padding:18px 24px;display:flex;align-items:center;gap:12px}
-header.top a.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
-.wordmark{font:600 22px/1 'Cormorant Garamond',Georgia,serif;letter-spacing:.16em}
-main{max-width:760px;margin:0 auto;padding:40px 24px 56px}
-h1{font:600 40px/1.15 'Cormorant Garamond',Georgia,serif;margin:0 0 6px;letter-spacing:.01em}
-h1+p{color:var(--mut);font-size:15px;margin-top:0}
-h2{font:600 26px/1.25 'Cormorant Garamond',Georgia,serif;margin:38px 0 8px}
-ul,ol{padding-left:1.3em}li{margin:4px 0}
-table{width:100%;border-collapse:collapse;margin:14px 0;font-size:15.5px}
-th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
-th{font-weight:500;border-bottom:1.5px solid var(--g)}
-footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
-footer .in{max-width:760px;margin:0 auto;padding:22px 24px 36px;display:flex;flex-wrap:wrap;gap:6px 18px}
-footer a{color:var(--mut)}
-.home{min-height:calc(100vh - 140px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:48px 24px}
-.home img.mark{width:120px;height:auto}
-.home h1.wm{font:600 46px/1 'Cormorant Garamond',Georgia,serif;letter-spacing:.16em;margin:22px 0 0;padding-left:.16em}
-.home .sub{font:400 14px/1.4 'Jost',sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--mut);margin:18px 0 26px}
-.home .mail{font-size:16px}
-@media (max-width:560px){body{font-size:16px}h1{font-size:32px}h2{font-size:23px}table{font-size:14.5px}th,td{padding:8px 6px}}
+body{margin:0;font:400 17px/1.62 var(--sans);color:var(--tinta);background:var(--papel)}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.22em}
+a:focus-visible{outline:2px solid currentColor;outline-offset:4px;border-radius:2px}
+.wordmark{font-family:var(--serif);font-weight:600;letter-spacing:.16em}
+
+/* Página inicial */
+body.home{background:var(--grafite);color:var(--marfim)}
+.hero{min-height:100svh;display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);overflow:hidden;column-gap:clamp(24px,4vw,64px);align-items:center;
+  max-width:1360px;margin:0 auto;padding:clamp(28px,5vw,72px)}
+.hero .id{align-self:end;padding-bottom:clamp(24px,8vh,96px)}
+.hero h1{margin:0;font-size:clamp(48px,6.6vw,108px);line-height:.9;font-weight:600;font-family:var(--serif);letter-spacing:.12em;margin-left:-.04em}
+.hero .ramo{margin:clamp(18px,2.4vw,30px) 0 0;max-width:20ch;font-size:clamp(19px,1.7vw,25px);line-height:1.32;font-weight:400;color:var(--marfim)}
+.hero .contato{display:inline-block;margin-top:clamp(28px,4vw,48px);font-size:16px;color:var(--nevoa);text-decoration:none;
+  border-bottom:1px solid var(--linha-escura);padding-bottom:6px;transition:color .2s,border-color .2s}
+.hero .contato:hover{color:var(--marfim);border-color:var(--marfim)}
+.hero .figura{justify-self:end;width:min(118%,820px);margin-right:clamp(-180px,-9vw,-40px);color:var(--marfim)}
+.draw{display:block;width:100%;height:auto;overflow:visible}
+.draw .guides line,.draw .guides circle{stroke:var(--marfim);stroke-opacity:.24;stroke-width:.35;stroke-dasharray:1.6 2.2}
+.draw .guides .pt{fill:var(--marfim);fill-opacity:.55;stroke:none}
+.draw .stroke{stroke:var(--marfim);stroke-dasharray:1;stroke-dashoffset:0}
+@media (prefers-reduced-motion:no-preference){
+  .draw .guides{opacity:0;animation:aparece 1.4s ease .1s forwards}
+  .draw .s1{stroke-dashoffset:1;animation:traca 1.5s cubic-bezier(.65,0,.35,1) .5s forwards}
+  .draw .s2{stroke-dashoffset:1;animation:traca 1.9s cubic-bezier(.45,0,.25,1) 1.95s forwards}
+}
+@keyframes traca{to{stroke-dashoffset:0}}
+@keyframes aparece{to{opacity:1}}
+
+/* Rodapé (comum) */
+.rodape{background:var(--fundo);color:var(--nevoa);font-size:14.5px;line-height:1.6}
+.rodape .in{max-width:1360px;margin:0 auto;padding:clamp(36px,5vw,64px) clamp(28px,5vw,72px) 40px;
+  display:grid;grid-template-columns:minmax(0,5fr) minmax(0,3fr) minmax(0,4fr);gap:32px 48px}
+.rodape .marca{display:flex;gap:14px;align-items:flex-start;color:var(--marfim)}
+.rodape .marca svg{width:30px;height:30px;flex:none;margin-top:2px}
+.rodape .marca .wordmark{font-size:19px;display:block;line-height:1.2}
+.rodape p{margin:0}
+.rodape h2{font:500 13.5px/1.4 var(--sans);color:var(--marfim);margin:0 0 10px;letter-spacing:.01em}
+.rodape ul{list-style:none;margin:0;padding:0}
+.rodape li{margin:0 0 6px}
+.rodape a{text-decoration:none;color:var(--nevoa)}
+.rodape a:hover{color:var(--marfim);text-decoration:underline}
+.rodape .fim{grid-column:1/-1;border-top:1px solid var(--linha-escura);padding-top:20px;font-size:13px}
+
+/* Páginas de documento */
+.topo{background:var(--grafite);color:var(--marfim)}
+.topo .in{max-width:1180px;margin:0 auto;padding:18px clamp(20px,4vw,48px);display:flex;align-items:center;justify-content:space-between;gap:20px}
+.topo a.marca{display:flex;align-items:center;gap:12px;text-decoration:none}
+.topo svg{width:28px;height:28px}
+.topo .wordmark{font-size:20px}
+.topo nav{display:flex;gap:22px;font-size:14.5px}
+.topo nav a{text-decoration:none;color:var(--nevoa)}
+.topo nav a:hover,.topo nav a[aria-current]{color:var(--marfim)}
+.doc{max-width:1180px;margin:0 auto;padding:clamp(40px,6vw,80px) clamp(20px,4vw,48px) clamp(56px,7vw,96px);
+  display:grid;grid-template-columns:minmax(0,3fr) minmax(0,8fr);gap:clamp(32px,5vw,80px)}
+.doc aside{position:sticky;top:28px;align-self:start;font-size:14.5px}
+.doc aside .rot{color:var(--apoio);margin:0 0 12px}
+.doc aside ol{list-style:none;margin:0;padding:0 0 0 14px;border-left:1px solid var(--linha-clara)}
+.doc aside li{margin:0 0 8px;line-height:1.35}
+.doc aside a{text-decoration:none;color:var(--apoio)}
+.doc aside a:hover{color:var(--tinta)}
+.doc article{max-width:68ch}
+.doc h1{font:600 clamp(40px,5vw,64px)/1.02 var(--serif);margin:0 0 14px;letter-spacing:-.005em}
+.doc h1+p{color:var(--apoio);font-size:15px;margin:0 0 34px}
+.doc h2{font:600 28px/1.2 var(--serif);margin:46px 0 10px;scroll-margin-top:24px}
+.doc ul,.doc ol{padding-left:1.25em}
+.doc li{margin:5px 0}
+.doc table{width:100%;border-collapse:collapse;margin:18px 0;font-size:15.5px}
+.doc th,.doc td{text-align:left;vertical-align:top;padding:11px 14px 11px 0;border-bottom:1px solid var(--linha-clara)}
+.doc th{font-weight:600;border-bottom:1.5px solid var(--tinta)}
+
+@media (max-width:860px){
+  .hero{grid-template-columns:1fr;align-content:center;gap:8px;min-height:auto;padding-top:40px;padding-bottom:56px}
+  .hero .figura{order:-1;justify-self:center;width:min(92vw,520px);margin:0 -4vw 0 0}
+  .hero .id{padding-bottom:0}
+  .rodape .in{grid-template-columns:1fr 1fr}
+  .rodape .marca-col{grid-column:1/-1}
+  .doc{grid-template-columns:1fr}
+  .doc aside{position:static;border-bottom:1px solid var(--linha-clara);padding-bottom:20px}
+  .topo nav{display:none}
+}
+@media (max-width:520px){body{font-size:16px}.rodape .in{grid-template-columns:1fr}.doc table{font-size:14.5px}}
 """
 
-LEGAL = 'Charkali · 65.542.364 Charlotte Venditti Hebling · CNPJ 65.542.364/0001-49 · Campinas, SP'
-FOOT = ('<footer><div class="in"><span>' + LEGAL + '</span>'
-        '<a href="/privacidade">Política de Privacidade</a><a href="/termos">Termos de Uso</a>'
-        '<a href="/exclusao-de-dados">Exclusão de dados</a>'
-        '<a href="mailto:' + CONTACT + '">' + CONTACT + '</a></div></footer>')
+DOCS = [('privacidade', 'Política de Privacidade'), ('termos', 'Termos de Uso'), ('exclusao-de-dados', 'Exclusão de dados')]
 
 
-def page(title, desc, body, path, header=True):
-    hdr = ('<header class="top"><div class="in"><a class="brand" href="/" aria-label="Charkali, página inicial">'
-           + symbol + '<span class="wordmark">CHARKALI</span></a></div></header>') if header else ''
+def rodape():
+    links = ''.join(f'<li><a href="/{s}">{n}</a></li>' for s, n in DOCS)
+    return (f'<footer class="rodape"><div class="in">'
+            f'<div class="marca-col"><div class="marca">{mark(9, label=False)}<div><span class="wordmark">CHARKALI</span>'
+            f'<p>Desenvolvimento de sistemas e automação</p></div></div></div>'
+            f'<div><h2>Documentos</h2><ul>{links}</ul></div>'
+            f'<div><h2>Empresa</h2><p>65.542.364 Charlotte Venditti Hebling<br>CNPJ 65.542.364/0001-49<br>Campinas, SP, Brasil</p>'
+            f'<p style="margin-top:10px"><a href="mailto:{CONTACT}">{CONTACT}</a></p></div>'
+            f'<p class="fim">© 2026 Charkali</p></div></footer>')
+
+
+def head(title, desc, path):
     return f"""<!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
 <meta name="description" content="{desc}">
+<meta name="theme-color" content="#24272C">
 <link rel="canonical" href="https://charkali.pages.dev{path}">
 <link rel="icon" href="/favicon.png" type="image/png"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:type" content="website"><meta property="og:url" content="https://charkali.pages.dev{path}"><meta property="og:image" content="https://charkali.pages.dev/assets/icone.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Jost:wght@400;500&display=swap" rel="stylesheet">
-<style>{CSS}</style></head>
-<body>{hdr}{body}{FOOT}</body></html>
-"""
+{FONTS}
+<style>{CSS}</style></head>"""
 
 
-pages = {
-    'privacidade': ('Política de Privacidade · Charkali',
-                    'Como a Charkali trata dados pessoais no serviço de mensagens pelo WhatsApp e neste site, conforme a LGPD.'),
-    'termos': ('Termos de Uso · Charkali', 'Termos de uso dos sistemas e automações da Charkali.'),
-    'exclusao-de-dados': ('Exclusão de dados · Charkali',
-                          'Como pedir a exclusão dos seus dados guardados pelos sistemas da Charkali.'),
-}
-for slug, (t, d) in pages.items():
+def slugify(t):
+    import unicodedata
+    t = unicodedata.normalize('NFKD', t).encode('ascii', 'ignore').decode().lower()
+    return re.sub(r'[^a-z0-9]+', '-', t).strip('-')
+
+
+def doc_page(slug, name, desc):
     html = markdown.markdown((src / f'{slug}.md').read_text(), extensions=['tables'])
-    (out / f'{slug}.html').write_text(page(t, d, f'<main>{html}</main>', f'/{slug}'))
+    heads = []
 
-home = ('<main class="home"><img class="mark" src="/assets/simbolo.svg" alt="" aria-hidden="true">'
-        '<h1 class="wm">CHARKALI</h1>'
-        '<p class="sub">Desenvolvimento de sistemas e automação</p>'
-        '<p class="mail"><a href="mailto:' + CONTACT + '">' + CONTACT + '</a></p></main>')
-(out / 'index.html').write_text(page('Charkali · Desenvolvimento de sistemas e automação',
-                                     'Charkali: desenvolvimento de sistemas e automação.', home, '/', header=False))
+    def add_id(m):
+        txt = re.sub('<[^>]+>', '', m.group(1))
+        sid = slugify(txt)
+        heads.append((sid, txt))
+        return f'<h2 id="{sid}">{m.group(1)}</h2>'
+    html = re.sub(r'<h2>(.*?)</h2>', add_id, html)
+    toc = ''.join(f'<li><a href="#{i}">{t}</a></li>' for i, t in heads)
+    nav = ''.join(f'<a href="/{s}"' + (' aria-current="page"' if s == slug else '') + f'>{n}</a>' for s, n in DOCS)
+    body = (f'<body><header class="topo"><div class="in"><a class="marca" href="/" aria-label="Charkali, página inicial">'
+            f'{mark(9, label=False)}<span class="wordmark">CHARKALI</span></a><nav aria-label="Documentos">{nav}</nav></div></header>'
+            f'<main class="doc"><aside aria-label="Nesta página"><p class="rot">Nesta página</p><ol>{toc}</ol></aside>'
+            f'<article>{html}</article></main>{rodape()}</body></html>\n')
+    return head(f'{name} · Charkali', desc, f'/{slug}') + body
+
+
+descs = {
+    'privacidade': 'Como a Charkali trata dados pessoais no serviço de mensagens pelo WhatsApp e neste site, conforme a LGPD.',
+    'termos': 'Termos de uso dos sistemas e automações da Charkali.',
+    'exclusao-de-dados': 'Como pedir a exclusão dos seus dados guardados pelos sistemas da Charkali.',
+}
+for s, n in DOCS:
+    (out / f'{s}.html').write_text(doc_page(s, n, descs[s]))
+
+home = (head('Charkali · Desenvolvimento de sistemas e automação', 'Charkali: desenvolvimento de sistemas e automação.', '/')
+        + '<body class="home"><main class="hero"><div class="id"><h1>CHARKALI</h1>'
+        + '<p class="ramo">Desenvolvimento de sistemas e automação</p>'
+        + f'<a class="contato" href="mailto:{CONTACT}">{CONTACT}</a></div>'
+        + f'<div class="figura">{HERO_MARK}</div></main>{rodape()}</body></html>\n')
+(out / 'index.html').write_text(home)
+
 (out / 'robots.txt').write_text('User-agent: *\nAllow: /\n')
-(out / '404.html').write_text(page('Página não encontrada · Charkali', 'Página não encontrada.',
-                                   '<main><h1>Página não encontrada</h1><p>Volte para a <a href="/">página inicial</a>.</p></main>',
-                                   '/404'))
+(out / '404.html').write_text(head('Página não encontrada · Charkali', 'Página não encontrada.', '/404')
+                              + '<body class="home"><main class="hero"><div class="id"><h1 style="font-size:clamp(40px,6vw,80px)">Página não encontrada</h1>'
+                              + '<a class="contato" href="/">Voltar para a página inicial</a></div></main></body></html>\n')
 print(sorted(p.name for p in out.iterdir()))
