@@ -1,8 +1,8 @@
 import markdown, pathlib, re
 
-root = pathlib.Path(__file__).parent
+root = pathlib.Path(__file__).parent.parent  # build.py fica em _fonte/
 out = root / 'site'
-src = root / 'src'
+src = root / '_fonte'
 
 # Contato público aprovado: lido do próprio texto aprovado da política
 CONTACT = re.search(r'mailto:([^)?\s]+)', (src / 'privacidade.md').read_text()).group(1)
@@ -32,7 +32,8 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
 footer .in{max-width:760px;margin:0 auto;padding:22px 24px 36px;display:flex;flex-wrap:wrap;gap:6px 18px}
 footer a{color:var(--mut)}
 .home{min-height:calc(100vh - 140px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:48px 24px}
-.home img{width:220px;height:auto}
+.home img.mark{width:120px;height:auto}
+.home h1.wm{font:600 46px/1 'Cormorant Garamond',Georgia,serif;letter-spacing:.16em;margin:22px 0 0;padding-left:.16em}
 .home .sub{font:400 14px/1.4 'Jost',sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--mut);margin:18px 0 26px}
 .home .mail{font-size:16px}
 @media (max-width:560px){body{font-size:16px}h1{font-size:32px}h2{font-size:23px}table{font-size:14.5px}th,td{padding:8px 6px}}
@@ -74,7 +75,8 @@ for slug, (t, d) in pages.items():
     html = markdown.markdown((src / f'{slug}.md').read_text(), extensions=['tables'])
     (out / f'{slug}.html').write_text(page(t, d, f'<main>{html}</main>', f'/{slug}'))
 
-home = ('<main class="home"><img src="/assets/logo-vertical.svg" alt="Charkali">'
+home = ('<main class="home"><img class="mark" src="/assets/simbolo.svg" alt="" aria-hidden="true">'
+        '<h1 class="wm">CHARKALI</h1>'
         '<p class="sub">Desenvolvimento de sistemas e automação</p>'
         '<p class="mail"><a href="mailto:' + CONTACT + '">' + CONTACT + '</a></p></main>')
 (out / 'index.html').write_text(page('Charkali · Desenvolvimento de sistemas e automação',
