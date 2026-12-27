@@ -21,7 +21,7 @@ def mark(sw=7, cls='', label=True):
 
 
 # Desenho grande da página inicial: o símbolo com as linhas de construção (régua e compasso)
-HERO_MARK = f'''<svg class="draw" viewBox="12 14 176 156" role="img" aria-label="Símbolo da Charkali: um triângulo que desce e se enrola numa espiral, num traço só">
+HERO_MARK = f'''<svg class="draw" viewBox="23.6 23.4 152.8 135" role="img" aria-label="Símbolo da Charkali: um triângulo que desce e se enrola numa espiral, num traço só">
 <path class="stroke s1" pathLength="1" d="{TRI}" fill="none" stroke-width="4.2" stroke-linejoin="miter" stroke-miterlimit="10"/>
 <path class="stroke s2" pathLength="1" d="{SPI}" fill="none" stroke-width="4.2" stroke-linejoin="miter"/>
 </svg>'''
@@ -106,8 +106,10 @@ body.home{background:var(--grafite);color:var(--marfim)}
 
 @media (max-width:860px){
   .hero{grid-template-columns:1fr;align-content:center;gap:8px;min-height:auto;padding-top:40px;padding-bottom:56px}
-  .hero .figura{order:-1;justify-self:start;width:min(68vw,340px);margin:0 0 12px}
-  .hero .id{padding-bottom:0}
+  .hero .figura{order:-1;justify-self:center;width:min(58vw,300px);margin:8px 0 28px}
+  .hero .id{padding-bottom:0;text-align:center}
+  .hero h1{margin-left:0;padding-left:.12em}
+  .hero .ramo{margin-left:auto;margin-right:auto}
   .rodape .in{grid-template-columns:1fr 1fr}
   .rodape .marca-col{grid-column:1/-1}
   .doc{grid-template-columns:1fr}
