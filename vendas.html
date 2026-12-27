@@ -193,7 +193,9 @@ a.discreto{text-decoration:underline;text-decoration-color:rgba(167,169,172,.55)
 @media (min-width:900px){#conduz{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);align-items:start}.foto{position:sticky;top:90px;width:100%}}
 
 /* Oferta */
-.portas{list-style:none;padding:0;margin:1.6em 0 0;display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+/* três cards: ou três lado a lado, ou um embaixo do outro. Nunca dois em cima e um sozinho embaixo */
+.portas{list-style:none;padding:0;margin:1.6em 0 0;display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(clamp(calc((100% - 28px)/3),(900px - 100%)*999,100%),1fr))}
+.porta{width:100%;max-width:760px;margin-inline:auto;box-sizing:border-box}
 .porta{display:flex;flex-direction:column;gap:12px;padding:24px;position:relative;isolation:isolate}
 .porta p{margin:0;flex:1;font-size:.98rem}
 .porta-t{text-decoration:none;display:grid;gap:4px}
@@ -207,7 +209,10 @@ a.discreto{text-decoration:underline;text-decoration-color:rgba(167,169,172,.55)
 .servico h3{font:700 clamp(1.3rem,4.4vw,1.55rem)/1.2 var(--mono);color:var(--titulo);margin:0 0 .3em}
 .meta{color:var(--prata);font-size:.95rem;margin:0 0 1.2em}
 .meta a{color:var(--prata)}
-.procs{display:grid;gap:14px;margin:1.6em 0 0;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));align-items:start}
+.procs{display:grid;gap:14px;margin:1.6em 0 0;grid-template-columns:1fr}
+.proc{width:100%;max-width:760px;margin-inline:auto;box-sizing:border-box}
+/* card com foto: lado a lado quando cabe (foto à esquerda, texto à direita), um embaixo do outro no celular */
+.proc.com-foto{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));align-items:center}
 .proc{padding:26px;position:relative;isolation:isolate;scroll-margin-top:70px}
 /* cards sem moldura: uma linha fina em cima que some nas pontas e um brilho leve atrás do texto */
 .porta::before,.proc::before{content:"";position:absolute;inset:0 -8px;z-index:-1;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(167,169,172,.35),transparent) top/100% 1px no-repeat,radial-gradient(ellipse 75% 70% at 50% 40%,rgba(255,255,255,.055),transparent 75%)}
