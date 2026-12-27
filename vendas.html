@@ -151,7 +151,7 @@ function poeira(cv, dados, modo, aoInteirar){
  const grupo=[]; for(let i=0;i<TONS.length*5;i++) grupo.push([]);
  for(let i=0;i<n;i++){
   hx[i]=dados[i*3]/G; hy[i]=dados[i*3+1]/G; const b=dados[i*3+2]/255;
-  dx[i]=(Math.random()-.5)*1.1; dy[i]=.25+Math.random()*1.5; fs[i]=Math.random()*6.283;
+  dx[i]=(Math.random()-.5)*1.1; dy[i]=(modo==='junta'?-1:1)*(.25+Math.random()*1.5); fs[i]=Math.random()*6.283;
   const tom = b>.2 && b<.75 && Math.random()<.16 ? 1+Math.floor(Math.random()*3) : 0;
   grupo[tom*5+Math.min(4,Math.floor(b*5))].push(i);
  }
@@ -239,7 +239,7 @@ const topoP = (()=>{
    vx[i]=(vx[i]+(tx-x[i])*.055)*.84; vy[i]=(vy[i]+(ty-y[i])*.055)*.84;
    x[i]+=vx[i]; y[i]+=vy[i];
   }
-  cx.globalAlpha = poeiraVisivel ? Math.max(0,1-Math.pow(p,1.6)) : 0;
+  cx.globalAlpha = poeiraVisivel ? Math.max(0,1-Math.pow(p,2.2)) : 0;
   if(cx.globalAlpha>0) for(let k=0;k<grupo.length;k++){ const g=grupo[k]; if(!g.length) continue; cx.fillStyle=cores[k]; for(const i of g){ const yy=y[i]; if(yy>-4&&yy<H+4) cx.fillRect(x[i],yy,esp,esp); } }
   cx.globalAlpha=1;
   if(toque && t-toque.t>220) toque=null;
@@ -262,7 +262,7 @@ function rolar(){
  const max=document.documentElement.scrollHeight-innerHeight, p=max>0?scrollY/max:0;
  fundo.style.setProperty('--y',(10+p*70)+'%');
  marca.style.setProperty('--p',(p*100)+'%');
- topoP.definir(Math.max(0,Math.min(1,scrollY/(innerHeight*1.1))));
+ topoP.definir(Math.max(0,Math.min(1,scrollY/(innerHeight*1.7))));
  const r=foto.getBoundingClientRect();
  b.definir(Math.max(0,Math.min(1,(r.top-innerHeight*.2)/(innerHeight*.6))));
 }
