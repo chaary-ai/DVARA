@@ -545,7 +545,7 @@ const topoP = (()=>{
  const grupo=[]; for(let i=0;i<TONS.length*5;i++) grupo.push([]);
  for(let i=0;i<n;i++){
   hx[i]=d[i*3]/GT; hy[i]=d[i*3+1]/GT; const br=d[i*3+2]/255;
-  dx[i]=(Math.random()-.5); pl[i]= i%18===0 ? 1 : 0; px[i]=Math.random(); py[i]=Math.random(); cai[i]=.35+Math.random()*.75; fs[i]=Math.random()*6.283;
+  dx[i]=(Math.random()-.5); pl[i]= i%15===0 ? 1 : 0; px[i]=Math.random(); py[i]=Math.random(); cai[i]=.35+Math.random()*.75; fs[i]=Math.random()*6.283;
   const tom = br>.2 && br<.75 && Math.random()<.16 ? 1+Math.floor(Math.random()*3) : 0;
   grupo[tom*5+Math.min(4,Math.floor(br*5))].push(i);
   x[i]=innerWidth*Math.random(); y[i]=innerHeight*(Math.random()*.6);
@@ -582,9 +582,9 @@ const topoP = (()=>{
   // o plâncton some enquanto o retrato de baixo se forma, e volta depois dele
   const rf=fotoB.getBoundingClientRect();
   let vis = rf.top>H*.9 || rf.bottom<H*.1 ? 1 : Math.max(0,Math.min(1,(rf.top-H*.25)/(H*.65)));
-  const aPl = (p>0 ? Math.min(1,p*2) : 0) * .2 * vis;
+  const aPl = (p>0 ? Math.min(1,p*2) : 0) * .36 * vis;
   for(let k=0;k<grupo.length;k++){ const g=grupo[k]; if(!g.length) continue; cx.fillStyle=cores[k];
-   for(const i of g){ const a=pl[i] ? Math.max(aRosto,aPl) : aRosto; if(a<=0) continue; const yy=y[i]; if(yy<-4||yy>H+4) continue; cx.globalAlpha=a; const sz = pl[i] && aPl>aRosto ? esp*.6 : esp; cx.fillRect(x[i],yy,sz,sz); } }
+   for(const i of g){ const a=pl[i] ? Math.max(aRosto,aPl) : aRosto; if(a<=0) continue; const yy=y[i]; if(yy<-4||yy>H+4) continue; cx.globalAlpha=a; const sz = pl[i] && aPl>aRosto ? esp*.8 : esp; cx.fillRect(x[i],yy,sz,sz); } }
   cx.globalAlpha=1;
   if(toque && t-toque.t>220) toque=null;
   return poeiraVisivel || p>0;
