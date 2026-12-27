@@ -12,7 +12,7 @@
 @font-face{font-family:'Inter';src:url(assets/fonts/inter-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}
 @font-face{font-family:'Inter';src:url(assets/fonts/inter-latin-500-normal.woff2) format('woff2');font-weight:500;font-display:swap}
 /* Paleta oficial DVÄRA: preto, consciência, mineral, kali, prata, branco. A luz do aquário usa versões acesas das três cores. */
-:root{color-scheme:dark;--preto:#000;--consc:#0b1d3a;--mineral:#043927;--kali:#280b0b;--prata:#a7a9ac;--branco:#fff;--texto:#e6e6e8;--mono:'Intel One Mono',ui-monospace,Menlo,monospace;--sans:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif}
+:root{color-scheme:dark;--preto:#000;--consc:#0b1d3a;--mineral:#043927;--kali:#280b0b;--prata:#a7a9ac;--branco:#fff;--titulo:#efece7;--texto:#e6e6e8;--mono:'Intel One Mono',ui-monospace,Menlo,monospace;--sans:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--preto);color:var(--texto);font:18px/1.65 var(--sans);overflow-x:clip}
@@ -57,7 +57,7 @@ main{position:relative}
 .heroi{display:grid;align-content:center;gap:clamp(14px,2.4vh,24px);max-width:1240px;width:100%;margin:0 auto}
 .retrato{position:relative;width:min(92vw,calc(50svh * .8127),540px);aspect-ratio:820/1009;margin:0 auto -34px;touch-action:pan-y}
 .retrato img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:1;mix-blend-mode:lighten}
-h1{font:700 clamp(1.5rem,6.2vw,3.1rem)/1.12 var(--mono);letter-spacing:-.02em;color:var(--branco);margin:0;text-wrap:balance}
+h1{font:700 clamp(1.5rem,6.2vw,2.6rem)/1.12 var(--mono);letter-spacing:-.02em;color:var(--titulo);margin:0;text-wrap:balance}
 h1 span{display:block;margin-top:.35em}
 .sub{margin:0;color:#c9cbce;font-size:clamp(1rem,2.4vw,1.15rem);max-width:36em}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:14px 26px;background:var(--branco);color:var(--preto);text-decoration:none;font:700 .92rem/1.2 var(--mono);letter-spacing:.04em;text-transform:uppercase;border-radius:2px;transition:box-shadow .4s,transform .2s;justify-self:start}
@@ -90,7 +90,7 @@ h1{text-shadow:0 2px 24px rgba(0,0,0,.55)}
 <style>
 .leitura{max-width:38em;margin:0 auto;padding:clamp(40px,9vh,96px) max(6vw,22px) 0}
 .leitura p{margin:0 0 1.2em}
-.leitura .abre{font:700 clamp(1.25rem,4.4vw,1.7rem)/1.3 var(--mono);color:var(--branco);letter-spacing:-.01em}
+.leitura .abre{font:700 clamp(1.25rem,4.4vw,1.45rem)/1.3 var(--mono);color:var(--titulo);letter-spacing:-.01em}
 .leitura .fecho{color:var(--branco);font-weight:500}
 .convite{margin:2.6em 0 0;padding-top:2em;border-top:1px solid rgba(167,169,172,.3)}
 .convite p{margin:0;color:#f1f1f3}
@@ -133,9 +133,9 @@ h1{text-shadow:0 2px 24px rgba(0,0,0,.55)}
 .bloco.largo{max-width:1180px}
 .estreito{max-width:684px;margin-left:auto;margin-right:auto}
 .bloco p,.bio p{margin:0 0 1.15em}
-.bloco h2,#conduz h2,#final h2{font:700 clamp(1.45rem,5.2vw,2.35rem)/1.15 var(--mono);color:var(--branco);margin:0 0 1em;letter-spacing:-.02em;text-wrap:balance;max-width:24em}
+.bloco h2,#conduz h2,#final h2{font:700 clamp(1.45rem,5.2vw,2rem)/1.15 var(--mono);color:var(--titulo);margin:0 0 1em;letter-spacing:-.02em;text-wrap:balance;max-width:24em}
 .largo>h2{max-width:22em;margin-left:auto;margin-right:auto}
-.subt{font:700 clamp(1.1rem,3.6vw,1.35rem)/1.25 var(--mono);color:var(--branco);margin:2.6em auto 1em;max-width:684px}
+.subt{font:700 clamp(1.1rem,3.6vw,1.35rem)/1.25 var(--mono);color:var(--titulo);margin:2.6em auto 1em;max-width:684px}
 strong{color:var(--branco);font-weight:500}
 a.discreto{text-decoration:underline;text-decoration-color:rgba(167,169,172,.55);text-underline-offset:4px;color:var(--branco)}
 .acao{margin:2em 0 .5em}
@@ -153,7 +153,7 @@ a.discreto{text-decoration:underline;text-decoration-color:rgba(167,169,172,.55)
 
 .ganhos{list-style:none;margin:0;padding:0;display:grid;gap:1px;background:rgba(167,169,172,.18);border:1px solid rgba(167,169,172,.18)}
 .ganhos li{background:#030303;padding:20px 22px}
-.ganhos h3{font:700 1rem/1.3 var(--mono);color:var(--branco);margin:0 0 .45em}
+.ganhos h3{font:700 1rem/1.3 var(--mono);color:var(--titulo);margin:0 0 .45em}
 .ganhos p{margin:0;font-size:.98rem}
 
 /* Quem conduz */
@@ -166,7 +166,7 @@ a.discreto{text-decoration:underline;text-decoration-color:rgba(167,169,172,.55)
 .assina{color:var(--prata);margin:-.4em 0 1.6em;font-size:.95rem}
 .bio{max-width:38em}
 .omni{margin:2.4em 0;padding:clamp(22px,4.5vw,36px) 0;border-top:1px solid rgba(167,169,172,.25);border-bottom:1px solid rgba(167,169,172,.25)}
-.omni h3{font:700 1.1rem/1.3 var(--mono);color:var(--branco);margin:0 0 1em}
+.omni h3{font:700 1.1rem/1.3 var(--mono);color:var(--titulo);margin:0 0 1em}
 @media (min-width:900px){#conduz{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);align-items:start}.foto{position:sticky;top:90px;width:100%}}
 
 /* Oferta */
@@ -174,19 +174,19 @@ a.discreto{text-decoration:underline;text-decoration-color:rgba(167,169,172,.55)
 .porta{display:flex;flex-direction:column;gap:12px;padding:24px;border:1px solid rgba(167,169,172,.25);background:rgba(255,255,255,.025)}
 .porta p{margin:0;flex:1;font-size:.98rem}
 .porta-t{text-decoration:none;display:grid;gap:4px}
-.porta-t span{font:700 1.08rem/1.25 var(--mono);color:var(--branco)}
+.porta-t span{font:700 1.08rem/1.25 var(--mono);color:var(--titulo)}
 .porta-t small{color:var(--prata);font-size:.88rem;line-height:1.4}
 .porta .btn{justify-self:stretch;width:100%;font-size:.78rem}
 .porta .preco{flex:0;color:var(--branco);font:700 .95rem/1 var(--mono)}
 .tambem{max-width:684px;margin:1.2em auto 0;font-size:.95rem}
 .tambem a{color:#c9cbce;text-decoration:underline;text-decoration-color:rgba(167,169,172,.5);text-underline-offset:4px}
 .servico{max-width:38em;margin:3.4em auto 0;padding-top:2.4em;border-top:1px solid rgba(167,169,172,.25);scroll-margin-top:70px}
-.servico h3{font:700 clamp(1.3rem,4.4vw,1.8rem)/1.2 var(--mono);color:var(--branco);margin:0 0 .3em}
+.servico h3{font:700 clamp(1.3rem,4.4vw,1.55rem)/1.2 var(--mono);color:var(--titulo);margin:0 0 .3em}
 .meta{color:var(--prata);font-size:.95rem;margin:0 0 1.2em}
 .meta a{color:var(--prata)}
 .procs{display:grid;gap:14px;margin:1.6em 0 0;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));align-items:start}
 .proc{padding:26px;border:1px solid rgba(167,169,172,.25);background:rgba(255,255,255,.025);scroll-margin-top:70px}
-.proc h4{font:700 1.15rem/1.25 var(--mono);color:var(--branco);margin:0 0 .25em}
+.proc h4{font:700 1.15rem/1.25 var(--mono);color:var(--titulo);margin:0 0 .25em}
 .proc p{font-size:.98rem}
 .proc .btn{margin-top:1em;width:100%;font-size:.78rem}
 .proc.com-foto{padding:0;overflow:hidden}
