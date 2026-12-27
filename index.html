@@ -65,7 +65,7 @@ main{position:relative}
 <main>
 
 <style>
-#topo{position:relative;overflow:hidden;min-height:100svh;display:grid;grid-template-rows:auto 1fr;padding:max(18px,env(safe-area-inset-top)) max(6vw,22px) 28px}
+#topo{position:relative;overflow:hidden;overflow:clip visible;min-height:100svh;display:grid;grid-template-rows:auto 1fr;padding:max(18px,env(safe-area-inset-top)) max(6vw,22px) 28px}
 /* Nebulosa quente e escura atrás de tudo, derivando bem devagar */
 .nebulosa{position:fixed;inset:-6%;z-index:0;pointer-events:none;background:#0a0306 url(assets/fotos/nebulosa.webp) 62% 40%/cover no-repeat;animation:nebula 60s ease-in-out infinite alternate;will-change:transform}
 @keyframes nebula{to{transform:translate(-2.5%,1.5%) scale(1.06)}}
