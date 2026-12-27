@@ -34,7 +34,7 @@ const WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbzCNlmo9rC4Qy0Neo0WJ
 const SEGUIMENTO_DESDE = new Date('2026-12-22T03:00:00Z'); // só Mapeamentos a partir de 22/12/2026
 // Reserva sem pagamento: quem escolheu horário no Calendly e não pagou.
 const RESERVA_DESDE = new Date('2026-12-22T06:00:00Z');   // só reservas feitas a partir de 22/12/2026, 3h
-const DEPOIMENTO_ATIVO = false;   // liga o pedido de depoimento depois da sessão (só pra quem topou na ficha)
+const DEPOIMENTO_ATIVO = true;    // liga o pedido de depoimento depois da sessão (só pra quem topou na ficha)
 const DEPOIMENTO_DIAS = 3;        // quantos dias depois da sessão o pedido sai
 const LEMBRAR_RESERVA_HORAS = 2;    // lembrete pra pessoa, X horas depois de reservar
 const LIBERAR_RESERVA_HORAS = 24;
