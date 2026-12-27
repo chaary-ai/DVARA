@@ -8,7 +8,7 @@ src = root / '_fonte'
 CONTACT = re.search(r'mailto:([^)?\s]+)', (src / 'privacidade.md').read_text()).group(1)
 
 # Geometria do símbolo (viewBox 0 0 200 200): triângulo + espiral num traço só
-TRI = 'M100 156 L26 156 L100 28 L174 156 Z'
+TRI = 'M100 156 L26 156 L100 28 L174 156 L100 156'
 SPI = ('M100 29.5 L100 71.646 A33 33 0 0 1 126.5 104 A26.5 26.5 0 0 1 73.5 104 '
        'A20 20 0 0 1 113.5 104 A13.5 13.5 0 0 1 86.5 104 A7 7 0 0 1 100.5 104')
 
@@ -56,11 +56,11 @@ body.home{background:var(--grafite);color:var(--marfim)}
 .draw{display:block;width:100%;height:auto;overflow:visible}
 .draw .stroke{stroke:var(--marfim);stroke-dasharray:1;stroke-dashoffset:0}
 @media (prefers-reduced-motion:no-preference){
-  .draw .s1{stroke-dashoffset:1;animation:traca 1.5s cubic-bezier(.65,0,.35,1) .5s forwards}
-  .draw .s2{stroke-dashoffset:1;animation:traca 1.9s cubic-bezier(.45,0,.25,1) 1.95s forwards}
+  .draw .s1{stroke-dashoffset:1;opacity:0;animation:traca 1.5s cubic-bezier(.65,0,.35,1) .5s forwards,mostra 0s linear .55s forwards}
+  .draw .s2{stroke-dashoffset:1;opacity:0;animation:traca 1.9s cubic-bezier(.45,0,.25,1) 1.95s forwards,mostra 0s linear 2s forwards}
 }
 @keyframes traca{to{stroke-dashoffset:0}}
-@keyframes aparece{to{opacity:1}}
+@keyframes mostra{to{opacity:1}}
 
 /* Rodapé (comum) */
 .rodape{background:var(--fundo);color:var(--nevoa);font-size:14.5px;line-height:1.6}
