@@ -143,15 +143,19 @@ a.discreto{text-decoration:underline;text-decoration-color:rgba(167,169,172,.55)
 .btn.sec:hover{box-shadow:inset 0 0 0 1px var(--branco),0 0 30px 2px rgba(120,150,230,.25)}
 
 /* Exercício, Teste e Pergunta: um tom da paleta pra cada */
-.quadro{margin:2.2em 0;padding:clamp(22px,4.5vw,36px);border:1px solid rgba(167,169,172,.25);border-radius:2px;scroll-margin-top:80px}
-.quadro.kali{background:linear-gradient(150deg,rgba(90,22,26,.55),rgba(40,11,11,.35))}
-.quadro.consc{background:linear-gradient(150deg,rgba(20,48,98,.6),rgba(11,29,58,.35))}
-.quadro.mineral{background:linear-gradient(150deg,rgba(8,92,62,.5),rgba(4,57,39,.3))}
+.quadro{margin:2.6em 0;padding:clamp(22px,4.5vw,36px);position:relative;isolation:isolate;scroll-margin-top:80px}
+/* a cor do quadro é uma névoa atrás do texto: se desfaz nas bordas, sem moldura */
+.quadro::before{content:"";position:absolute;inset:-22px -14px;z-index:-1;pointer-events:none;
+ -webkit-mask:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent),linear-gradient(transparent,#000 14%,#000 86%,transparent);-webkit-mask-composite:source-in;
+ mask:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent),linear-gradient(transparent,#000 14%,#000 86%,transparent);mask-composite:intersect}
+.quadro.kali::before{background:linear-gradient(150deg,rgba(90,22,26,.6),rgba(40,11,11,.45))}
+.quadro.consc::before{background:linear-gradient(150deg,rgba(20,48,98,.65),rgba(11,29,58,.45))}
+.quadro.mineral::before{background:linear-gradient(150deg,rgba(8,92,62,.55),rgba(4,57,39,.4))}
 .quadro .qt{display:flex;align-items:center;gap:10px;font:700 .9rem/1 var(--mono);color:var(--branco);letter-spacing:.06em;margin:0 0 1.1em}
 .quadro .qt::before{content:"";width:8px;height:8px;transform:rotate(45deg);background:var(--prata)}
 .quadro p:last-child{margin:0;color:#f3f3f5}
 /* Teste interativo: uma pergunta, duas respostas, e o caminho opcional pro Mapeamento */
-.tq{margin-top:1.5em;padding-top:1.3em;border-top:1px solid rgba(167,169,172,.25)}
+.tq{margin-top:1.5em;padding-top:1.3em;background:linear-gradient(90deg,transparent,rgba(167,169,172,.3),transparent) top/100% 1px no-repeat}
 .quadro .tq-p{font:700 1.05rem/1.35 var(--mono);color:var(--titulo);margin:0 0 .9em}
 .tq-b{display:flex;flex-wrap:wrap;gap:10px}
 .tq-b button{font:500 .95rem/1.2 var(--sans);color:var(--branco);background:transparent;border:1px solid rgba(255,255,255,.45);border-radius:2px;min-height:46px;padding:10px 18px;cursor:pointer;transition:background .3s,border-color .3s,color .3s}
