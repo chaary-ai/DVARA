@@ -597,9 +597,17 @@ const topoP = (()=>{
  }
  function laco(t){ if(quadro(t)) requestAnimationFrame(laco); else { cx.clearRect(0,0,W,H); img.style.opacity='1'; rodando=false; } }
  function acordar(){ if(reduz) return; if(!rodando){ rodando=true; snap=true; requestAnimationFrame(laco); } }
- function mexer(ev){ if(reduz) return; toque={x:ev.clientX,y:ev.clientY,t:performance.now()}; ultimoToque=toque.t; acordar(); }
+ // só conta movimento de verdade: quando a janela muda de tamanho, o navegador manda um "movimento" falso com o mouse parado
+ let ux=-1, uy=-1, redim=-9e9;
+ function mexer(ev){
+  if(reduz) return;
+  const agora=performance.now();
+  if(ev.type==='pointermove' && (agora-redim<700 || (ev.clientX===ux && ev.clientY===uy))){ ux=ev.clientX; uy=ev.clientY; return; }
+  ux=ev.clientX; uy=ev.clientY;
+  toque={x:ev.clientX,y:ev.clientY,t:agora}; ultimoToque=agora; acordar();
+ }
  box.addEventListener('pointermove',mexer); box.addEventListener('pointerdown',mexer);
- addEventListener('resize',medir);
+ addEventListener('resize',()=>{ redim=performance.now(); medir(); });
  medir();
  return { definir(v){ p=v; if(v>0) acordar(); } };
 })();
