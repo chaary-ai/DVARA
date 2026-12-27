@@ -14,11 +14,11 @@
 /* Paleta oficial DVÄRA: preto, consciência, mineral, kali, prata, branco. A luz do aquário usa versões acesas das três cores. */
 :root{color-scheme:dark;--preto:#000;--consc:#0b1d3a;--mineral:#043927;--kali:#280b0b;--prata:#a7a9ac;--branco:#fff;--texto:#e6e6e8;--mono:'Intel One Mono',ui-monospace,Menlo,monospace;--sans:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+html{scroll-padding-top:72px;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--preto);color:var(--texto);font:18px/1.65 var(--sans);overflow-x:clip}
 a{color:inherit}
 :focus-visible{outline:2px solid var(--branco);outline-offset:4px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
@@ -33,6 +33,11 @@ a{color:inherit}
 #prof i{position:absolute;left:-2px;top:var(--p,0%);width:5px;height:5px;border-radius:50%;background:var(--branco);box-shadow:0 0 10px 2px rgba(190,200,230,.6)}
 main{position:relative;z-index:1}
 </style>
+<header id="atalhos">
+ <a href="#topo" aria-label="Voltar ao topo"><img src="assets/marca/logo-dvara-branco-720.png" alt="DVÄRA" width="720" height="185"></a>
+ <nav aria-label="Atalhos da página"><a href="#padrao">O padrão</a><a href="#filtro">O Filtro</a><a href="#conduz">Quem conduz</a><a href="#comecar">Por onde começar</a><a href="#avulsos">Avulsos</a><a href="#duvidas">Dúvidas</a></nav>
+</header>
+<div id="fixo"><a class="btn" href="/mapeamento">FAZER O MAPEAMENTO VISCERAL GRATUITO</a></div>
 <div id="fundo" aria-hidden="true"></div>
 <div id="prof" aria-hidden="true"><i></i></div>
 <canvas id="poeira" aria-hidden="true"></canvas>
@@ -53,7 +58,7 @@ main{position:relative;z-index:1}
 h1{font:700 clamp(1.5rem,6.2vw,3.1rem)/1.12 var(--mono);letter-spacing:-.02em;color:var(--branco);margin:0;text-wrap:balance}
 h1 span{display:block;margin-top:.35em}
 .sub{margin:0;color:#c9cbce;font-size:clamp(1rem,2.4vw,1.15rem);max-width:36em}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:14px 26px;background:var(--branco);color:var(--preto);text-decoration:none;font:700 .92rem/1.2 var(--mono);letter-spacing:.04em;border-radius:2px;transition:box-shadow .4s,transform .2s;justify-self:start}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:14px 26px;background:var(--branco);color:var(--preto);text-decoration:none;font:700 .92rem/1.2 var(--mono);letter-spacing:.04em;text-transform:uppercase;border-radius:2px;transition:box-shadow .4s,transform .2s;justify-self:start}
 .btn:hover{box-shadow:0 0 0 1px var(--branco),0 0 38px 4px rgba(120,150,230,.35)}
 .btn:active{transform:translateY(1px)}
 @media (max-width:600px){.btn{width:100%;font-size:.78rem;padding:14px 12px;letter-spacing:.02em;text-align:center}}
@@ -72,13 +77,13 @@ h1 span{display:block;margin-top:.35em}
   <div class="retrato" id="retrato"><img src="assets/fotos/charlotte-topo-800.webp" alt="Charlotte Venditti Hebling" width="800" height="800" fetchpriority="high"></div>
   <h1>Você faz o trabalho, sente abrir, sai mais forte. <span>Dias depois, o automático volta.</span></h1>
   <p class="sub">Terapia, cerimônia, retiro, oração, curso: práticas em que você faz o trabalho certo, sente o campo abrir, sai mais forte. Ainda assim, dias depois, o automático reassume. A mesma reação, o mesmo padrão, resultados semelhantes.</p>
-  <a class="btn" href="https://dvara.com.br">FAZER O MAPEAMENTO VISCERAL GRATUITO</a>
+  <a class="btn" href="/mapeamento">FAZER O MAPEAMENTO VISCERAL GRATUITO</a>
   <span class="desce" aria-hidden="true"></span>
  </div>
 </section>
 
 <style>
-.leitura{max-width:38em;margin:0 auto;padding:clamp(40px,9vh,96px) max(6vw,22px)}
+.leitura{max-width:38em;margin:0 auto;padding:clamp(40px,9vh,96px) max(6vw,22px) 0}
 .leitura p{margin:0 0 1.2em}
 .leitura .abre{font:700 clamp(1.25rem,4.4vw,1.7rem)/1.3 var(--mono);color:var(--branco);letter-spacing:-.01em}
 .leitura .fecho{color:var(--branco);font-weight:500}
@@ -89,7 +94,6 @@ h1 span{display:block;margin-top:.35em}
 .marca{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:8px 16px;border:1px solid rgba(167,169,172,.35);border-radius:22px;text-decoration:none;font:500 .95rem/1 var(--sans);color:var(--branco);transition:border-color .3s,background .3s}
 .marca::before{content:"";width:7px;height:7px;transform:rotate(45deg);background:var(--prata)}
 .marca:hover{border-color:var(--branco);background:rgba(255,255,255,.05)}
-.previa{margin:56px auto 0;max-width:38em;padding:0 max(6vw,22px) 120px;color:#8d8f93;font-size:14px}
 </style>
 <section class="leitura" id="metodo">
  <p class="abre">Reconhece isso? A cena ou as pessoas mudam, e os acontecimentos se repetem.</p>
@@ -105,28 +109,342 @@ h1 span{display:block;margin-top:.35em}
  </div>
 </section>
 <style>
-#conduz{max-width:1240px;margin:0 auto;padding:clamp(48px,12vh,140px) max(6vw,22px);display:grid;gap:clamp(22px,4vw,56px)}
-.foto{position:relative;width:min(86vw,520px);aspect-ratio:1;margin:0 auto}
+/* Barra de atalhos e botão fixo, que aparecem depois do topo */
+#atalhos{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;gap:18px;padding:0 max(5vw,16px);padding-top:env(safe-area-inset-top);height:calc(50px + env(safe-area-inset-top));background:rgba(0,0,0,.82);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid rgba(167,169,172,.15);transform:translateY(-110%);transition:transform .45s ease}
+#atalhos.on{transform:none}
+#atalhos>a:first-child{flex:none;display:flex}
+#atalhos img{height:15px;width:auto}
+#atalhos nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
+#atalhos nav::-webkit-scrollbar{display:none}
+#atalhos nav a{flex:none;padding:12px 10px;font-size:.84rem;color:#a9abae;text-decoration:none;white-space:nowrap;transition:color .3s}
+#atalhos nav a.at{color:var(--branco)}
+#fixo{position:fixed;z-index:20;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translate(-50%,140%);transition:transform .45s ease;width:min(92vw,440px)}
+#fixo.on{transform:translate(-50%,0)}
+#fixo .btn{width:100%;box-shadow:0 10px 40px rgba(0,0,0,.65)}
+@media (min-width:900px){#fixo{left:auto;right:28px;transform:translateY(140%);width:auto}#fixo.on{transform:none}}
+
+/* Leitura dos blocos */
+.bloco{max-width:38em;margin:0 auto;padding:clamp(56px,12vh,128px) max(6vw,22px) 0}
+.bloco.largo{max-width:1180px}
+.estreito{max-width:684px;margin-left:auto;margin-right:auto}
+.bloco p,.bio p{margin:0 0 1.15em}
+.bloco h2,#conduz h2,#final h2{font:700 clamp(1.45rem,5.2vw,2.35rem)/1.15 var(--mono);color:var(--branco);margin:0 0 1em;letter-spacing:-.02em;text-wrap:balance;max-width:24em}
+.largo>h2{max-width:22em;margin-left:auto;margin-right:auto}
+.subt{font:700 clamp(1.1rem,3.6vw,1.35rem)/1.25 var(--mono);color:var(--branco);margin:2.6em auto 1em;max-width:684px}
+strong{color:var(--branco);font-weight:500}
+a.discreto{text-decoration:underline;text-decoration-color:rgba(167,169,172,.55);text-underline-offset:4px;color:var(--branco)}
+.acao{margin:2em 0 .5em}
+.btn.sec{background:transparent;color:var(--branco);box-shadow:inset 0 0 0 1px rgba(255,255,255,.55)}
+.btn.sec:hover{box-shadow:inset 0 0 0 1px var(--branco),0 0 30px 2px rgba(120,150,230,.25)}
+
+/* Exercício, Teste e Pergunta: um tom da paleta pra cada */
+.quadro{margin:2.2em 0;padding:clamp(22px,4.5vw,36px);border:1px solid rgba(167,169,172,.25);border-radius:2px;scroll-margin-top:80px}
+.quadro.kali{background:linear-gradient(150deg,rgba(90,22,26,.55),rgba(40,11,11,.35))}
+.quadro.consc{background:linear-gradient(150deg,rgba(20,48,98,.6),rgba(11,29,58,.35))}
+.quadro.mineral{background:linear-gradient(150deg,rgba(8,92,62,.5),rgba(4,57,39,.3))}
+.quadro .qt{display:flex;align-items:center;gap:10px;font:700 .9rem/1 var(--mono);color:var(--branco);letter-spacing:.06em;margin:0 0 1.1em}
+.quadro .qt::before{content:"";width:8px;height:8px;transform:rotate(45deg);background:var(--prata)}
+.quadro p:last-child{margin:0;color:#f3f3f5}
+
+.ganhos{list-style:none;margin:0;padding:0;display:grid;gap:1px;background:rgba(167,169,172,.18);border:1px solid rgba(167,169,172,.18)}
+.ganhos li{background:#030303;padding:20px 22px}
+.ganhos h3{font:700 1rem/1.3 var(--mono);color:var(--branco);margin:0 0 .45em}
+.ganhos p{margin:0;font-size:.98rem}
+
+/* Quem conduz */
+#conduz{max-width:1180px;margin:0 auto;padding:clamp(72px,14vh,160px) max(6vw,22px) 0;display:grid;gap:clamp(22px,4vw,64px)}
+.foto{position:relative;width:min(86vw,520px);aspect-ratio:1;margin:0 auto;-webkit-mask-image:radial-gradient(closest-side,#000 62%,transparent);mask-image:radial-gradient(closest-side,#000 62%,transparent)}
 .foto img,.foto canvas{position:absolute;inset:0;width:100%;height:100%}
-.foto{-webkit-mask-image:radial-gradient(closest-side,#000 62%,transparent);mask-image:radial-gradient(closest-side,#000 62%,transparent)}
 .foto img{object-fit:cover;opacity:0;transition:opacity 1.4s}
 .foto canvas{transition:opacity 1.4s}
-.foto.inteira canvas{opacity:0}
-.foto.inteira img{opacity:1}
-#conduz h2{font:700 clamp(1.45rem,5vw,2.4rem)/1.15 var(--mono);color:var(--branco);margin:0 0 .3em;letter-spacing:-.02em}
-#conduz .assina{color:var(--prata);margin:0 0 1.4em;font-size:.95rem}
-#conduz p{max-width:36em}
-@media (min-width:900px){#conduz{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:center}}
+.foto.inteira img{opacity:1}.foto.inteira canvas{opacity:0}
+.assina{color:var(--prata);margin:-.4em 0 1.6em;font-size:.95rem}
+.bio{max-width:38em}
+.omni{margin:2.4em 0;padding:clamp(22px,4.5vw,36px) 0;border-top:1px solid rgba(167,169,172,.25);border-bottom:1px solid rgba(167,169,172,.25)}
+.omni h3{font:700 1.1rem/1.3 var(--mono);color:var(--branco);margin:0 0 1em}
+@media (min-width:900px){#conduz{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);align-items:start}.foto{position:sticky;top:90px;width:100%}}
+
+/* Oferta */
+.portas{list-style:none;padding:0;margin:1.6em 0 0;display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.porta{display:flex;flex-direction:column;gap:12px;padding:24px;border:1px solid rgba(167,169,172,.25);background:rgba(255,255,255,.025)}
+.porta p{margin:0;flex:1;font-size:.98rem}
+.porta-t{text-decoration:none;display:grid;gap:4px}
+.porta-t span{font:700 1.08rem/1.25 var(--mono);color:var(--branco)}
+.porta-t small{color:var(--prata);font-size:.88rem;line-height:1.4}
+.porta .btn{justify-self:stretch;width:100%;font-size:.78rem}
+.servico{max-width:38em;margin:3.4em auto 0;padding-top:2.4em;border-top:1px solid rgba(167,169,172,.25);scroll-margin-top:70px}
+.servico h3{font:700 clamp(1.3rem,4.4vw,1.8rem)/1.2 var(--mono);color:var(--branco);margin:0 0 .3em}
+.meta{color:var(--prata);font-size:.95rem;margin:0 0 1.2em}
+.meta a{color:var(--prata)}
+.procs{display:grid;gap:14px;margin:1.6em 0 0;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));align-items:start}
+.proc{padding:26px;border:1px solid rgba(167,169,172,.25);background:rgba(255,255,255,.025);scroll-margin-top:70px}
+.proc h4{font:700 1.15rem/1.25 var(--mono);color:var(--branco);margin:0 0 .25em}
+.proc p{font-size:.98rem}
+.proc .btn{margin-top:1em;width:100%;font-size:.78rem}
+.proc.com-foto{padding:0;overflow:hidden}
+.proc.com-foto img{display:block;width:100%;height:240px;object-fit:cover;object-position:50% 40%}
+.proc.com-foto>div{padding:22px 26px 26px}
+.mais summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--branco);font-size:.92rem;text-decoration:underline;text-decoration-color:rgba(167,169,172,.5);text-underline-offset:4px}
+.mais summary::-webkit-details-marker{display:none}
+.mais .vn,.mais[open] .vm{display:none}.mais[open] .vn{display:inline}
+.mais[open] summary{margin-bottom:.8em}
+.compromisso{margin-top:1em}
+.aviso{font-size:.85rem;color:#8d8f93}
+.imersoes{margin-top:1em}
+.imersoes .btn{margin-top:.6em}
+
+/* Dúvidas */
+.faqs{border-top:1px solid rgba(167,169,172,.22)}
+.faq{border-bottom:1px solid rgba(167,169,172,.22)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;padding:18px 0;font-weight:500;color:var(--branco);line-height:1.45}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";flex:none;width:9px;height:9px;margin-top:.45em;border-right:1px solid var(--prata);border-bottom:1px solid var(--prata);transform:rotate(45deg);transition:transform .3s}
+.faq[open] summary::after{transform:rotate(-135deg)}
+.faq p{margin:0 0 20px;font-size:.98rem}
+
+/* Convite final e rodapé */
+#final{max-width:38em;margin:clamp(88px,16vh,180px) auto 0;padding:0 max(6vw,22px)}
+.final-txt{max-width:36em;padding-bottom:12px}
+.final-txt .btn{margin-top:.8em}
+footer{max-width:1180px;margin:0 auto;padding:clamp(64px,12vh,120px) max(6vw,22px) calc(110px + env(safe-area-inset-bottom));text-align:center;color:#8d8f93}
+footer img{height:22px;width:auto;opacity:.8}
+footer p{margin:.8em 0 0}
+footer .peq{font-size:.85rem}
 </style>
+<section class="bloco" id="padrao">
+<h2>Nem toda demanda vem de fora. Às vezes é você quem sustenta a sua.</h2>
+<p>Você acende a vela. Faz o pedido. Toma o passe. Vai se benzer. Recebe conselhos. Passa por processos espirituais e, quando a vida trava, a explicação chega pronta: é inveja, é demanda, é olho gordo, é karma, é destino, é a energia de fulano.</p>
+<p>Às vezes é, e muitas vezes não é. E aí é você se atacando por dentro, se colocando como vítima das circunstâncias num nível que você não enxerga. Seus guias, guardiões, mentores, anjos, Deus, deuses, o seu eu superior, as pessoas da sua confiança, todos podem te sustentar e proteger, e você também pode. Seja qual for a sua crença, o amparo nunca faltou. O que ninguém faz, e nenhuma espiritualidade honesta promete fazer, é o seu trabalho por você. Nem o DVÄRA.</p>
+<p>E aqui não existe fórmula pronta. Duas pessoas podem chegar com a mesma queixa e carregar registros completamente diferentes, então eu só traço a sua rota depois de acessar o seu campo interno. E nenhuma força externa dissolve um padrão que você se recusa a olhar. A oração e a vela elevam. O que sustenta o que elas elevaram é o que você faz nas 24 horas seguintes: a conversa evitada que você finalmente tem, o hábito que você cumpre, a palavra que você troca. Uma pequena mudança por dia vale mais que dez pedidos.</p>
+<p>A própria busca e o estado de consciência em que você está agora podem estar te prendendo mais fundo do que a demanda que você tanto teme. Isso acontece quando cada novo curso, ritual ou terapia vira mais um jeito de adiar o que precisa ser transmutado.</p>
+<p>Existe um sinal que mostra exatamente onde um registro antigo está operando: o incômodo desproporcional. Às vezes ele aparece no outro, na arrogância da colega, na frieza do parceiro, no vitimismo da amiga. Às vezes aparece em você, na cobrança que não te deixa descansar, na culpa depois de dizer não, na raiva de si por repetir o mesmo erro. Quando a reação é maior do que o fato, o que está sendo tocado é um registro, e a sua mente prefere culpar o que está do lado de fora porque dói menos.</p>
+<aside class="quadro kali" id="exercicio">
+ <p class="qt">Exercício</p>
+ <p>Então aqui vai, antes de qualquer sessão, o primeiro passo do método. Na próxima vez que algo te irritar além da medida, em alguém ou em você, anota. Não o que aconteceu: o que acendeu em você. Esse incômodo é um mapa apontando pra um registro do seu subconsciente. Guardar o mapa e não ir até o ponto é o que separa quem filosofa de quem transmuta. E é até essa passagem que o DVÄRA te leva.</p>
+</aside>
+<p>O looping cobra: nos relacionamentos que repetem enredo com atores diferentes, no dinheiro que entra e escorre, na carreira que você adia há anos, na confiança que some na hora de se posicionar, na dor que aparece sempre nos mesmos momentos de tensão, na busca que virou o vício mais aceito socialmente. Cada ano nesse ciclo é um ano gravando o padrão mais fundo. E quem carrega esse peso, todos os dias, é você.</p>
+</section>
+
+<section class="bloco" id="filtro">
+<h2>Você não precisa virar alguém no futuro. Precisa acessar quem já existe agora.</h2>
+<p>A pessoa realizada que você persegue não está adiante no tempo. Ela já existe em você e precisa ser acessada. As práticas espirituais e mentais despertam essa essência de verdade. Só que o que elas despertam precisa disputar espaço, no seu dia a dia, com padrões que estão ali há muito mais tempo. E quase sempre o antigo vence, porque responde primeiro: a reação sai do jeito de sempre antes que a nova consciência tenha tempo de chegar. É por isso que tanta gente pratica muito e muda pouco. A prática funciona. O que ela desperta ainda não criou raiz.</p>
+<p>Quem decide essa disputa tem nome: o Filtro. Funciona assim. Você assiste à própria realidade como quem assiste a um filme numa língua que não domina. As cenas passam, você acha que entende o enredo, mas quem escreve as legendas é o seu subconsciente, com registros que muitas vezes nem são seus, que atravessam gerações e vêm de antes de você. Você não reage ao que acontece; reage à legenda. Duas pessoas ouvem exatamente o mesmo comentário numa mesa de família. Pra uma, é brincadeira sem importância; pra outra, é uma facada, porque ativou um registro de rejeição que a primeira nunca teve. Mesmo fato, legendas diferentes, histórias opostas. É o Filtro que decide, sem te perguntar, o que cada momento da sua vida vai significar. <a class="discreto" href="/mapeamento?utm_source=pagina">É exatamente isso que o Mapeamento revela.</a></p>
+<p>Com todo o respeito que elas merecem, as medicinas fazem limpeza real, realinham, potencializam a essência, trazem percepção, acesso a uma consciência maior. A medicina entrega o que promete. Sustentar isso depois é outra tarefa. É nela que a maioria tropeça, e é onde a Medicina Viva entra.</p>
+<aside class="quadro consc" id="teste">
+ <p class="qt">Teste</p>
+ <p>Existe um teste simples pra reconhecer se a sua vontade tem raiz própria: se o motivo desaparecesse, ela continuaria? Imagina alguém que quer mudar “pela família”, ou por outra pessoa. No dia em que quem motivava a mudança decepciona, o motivo esfria, e a vontade esfria junto. Vontade com endereço negocia assim, na primeira crise. A vontade genuína não tem com quem negociar, porque não tem endereço.</p>
+</aside>
+<p>Mas cuidado: nem toda vontade travada tem endereço visível. Às vezes a pessoa quer de verdade, só por ela mesma, sem ser pela família nem por ninguém, e mesmo assim não consegue. Isso vale pra tudo que trava desse jeito: vício, compulsão, ansiedade, um relacionamento que adoece, uma transição de vida que não anda. Todo mundo quer mudar, curar, resolver. Poucos querem encarar a transmutação. Quando o que trava é um trauma, a pergunta que decide tudo é outra: você quer encarar o que está operando por trás, camuflado, sem você nem saber que está ali? Às vezes o inconsciente prefere a dor que já conhece ao desconhecido que viria depois dela. Mas nem sempre é preciso voltar aos registros do passado. Dependendo do caso, o trabalho é com quem você é agora. E é na Sessão Panorama que eu identifico qual é o seu.</p>
+<p>Tem gente que não tem abertura pras medicinas ou não pode fazer uso delas. Foi pensando nessas pessoas também que o DVÄRA nasceu sem substância nenhuma. O método inteiro é uma ferramenta que aprendi a usar pra que o acesso à sua própria raiz seja mais rápido, sem precisar de nada além de você. Eu ensino o como e seguro a sua mão no caminho. O que falta em todo tipo de desenvolvimento, espiritual, mental ou pessoal, é isto: a gente acessa informações e aprendizados novos e não sabe o que fazer com eles no dia a dia. Às vezes até sabe, mas precisa de treino assistido de perto até os novos hábitos e padrões se integrarem. É esse o acompanhamento que eu faço, lado a lado, até o novo virar hábito e aparecer na sua vida.</p>
+<p>O DVÄRA é a Engenharia de Transmutação que faz a ponte entre aquilo em que você acredita e aquilo que ainda decide por você sem você saber. Quem faz essa travessia com você é a Medicina Viva, que é como eu me chamo. Vício químico, compulsão, relacionamento tóxico, 120 quilos: eu passei por tudo isso sozinha, e conto como mais abaixo.</p>
+<p>Tem muita gente com o coração bom, com a consciência desperta, que faz práticas espirituais, que tem fé, e continua presa. A essência dessas pessoas está viva. O que falta é o mesmo acesso que eu tive que abrir por conta própria, no escuro. O DVÄRA é o mapa que eu não tive e precisei criar. Não substitui crença, não passa a mão na cabeça. É pra quem quer e tem desejo real de mudança.</p>
+<p>O DVÄRA não substitui tratamento médico. O que ele oferece é o que nenhuma substância faz sozinha: preparar o terreno antes e sustentar o que abre depois.</p>
+</section>
+
+<section class="bloco" id="por-dentro">
+<h2>A sua mente tem um segurança na porta. E ele acha que trabalha por você.</h2>
+<p>O Filtro tem um porteiro. Na hipnoterapia, ele se chama fator crítico, e o modelo com que eu trabalho diz que ele termina de se formar por volta dos sete anos. Antes disso, não existe filtro nenhum. Cada palavra ouvida, cada cena vista, cada medo sentido no ambiente à sua volta entra direto, sem ser questionado, e vira registro absoluto, como se fosse a verdade sobre o mundo e sobre quem você é.</p>
+<p>Depois dos sete anos, o filtro está formado. Funciona como o segurança de uma festa em que só entra quem está de branco: a festa é o seu subconsciente, e o que você viveu antes dos sete anos decidiu a cor da roupa. Qualquer ideia nova que chega vestida de outra cor fica na porta, por mais verdadeira que seja. Só que esse segurança não nasce neutro. Ele foi calibrado pelos acontecimentos que ficaram gravados antes de você ter consciência deles. Se você aprendeu, quando criança, que discordar era perigoso, que pedir era vergonha ou que amor vinha com condição, é isso que o seu fator crítico protege hoje. Não você: o registro. E ele protege bem. Quando algo ameaça derrubar esse registro antigo, você sente como ameaça pessoal, porque o fator crítico não separa mais o registro de quem você é. Ele virou, aos seus próprios olhos, “a sua personalidade”. A ofensa instantânea que você sentiu, se sentiu, lendo esta página, foi exatamente isso: o fator crítico expulsando uma informação que ameaça um registro velho. É muito mais fácil ficar no que já se conhece do que transformar, transmutar e se movimentar. Por isso tanta gente cansa antes mesmo de tentar. Nem toda discordância é isso, claro. Às vezes você só discorda mesmo, com a cabeça fria. Mas vale reparar: a ofensa quente, instantânea, quase sempre é.</p>
+<aside class="quadro mineral" id="pergunta">
+ <p class="qt">Pergunta</p>
+ <p>Quando algo te atingir, pergunte: isso está protegendo a mim, ou protegendo o padrão? Se a reação vem antes da pergunta, com ofensa, defesa ou justificativa pronta, muitas vezes é o padrão.</p>
+</aside>
+<p>Aprender a distinguir o que é padrão e o que é a sua consciência é uma das coisas que o DVÄRA treina com você.</p>
+<p>O DVÄRA não quer destruir o seu ego. Sem ele não se vive esta existência. O que o DVÄRA desintegra são os registros que operam por trás do ego, pra que ele deixe de comandar no automático e passe a servir a sua essência.</p>
+<p>Isso vale pra quem tem fé, segue uma religião, faz cerimônia, medita, estuda a própria mente pela psicologia ou pela neurociência, e pra quem nunca fez nada disso na vida. Vale pra dor física, fobia, trauma específico ou aquele padrão que só você percebe. O mecanismo é o mesmo pra todo mundo. O que muda é a história que cada pessoa traz, e é a sua que define por onde a gente começa.</p>
+<h3 class="subt">O que muda, na prática</h3>
+<ul class="ganhos"><li><h3>Fim da Busca</h3><p>Você para de tentar virar alguém no futuro e passa a agir como quem já é agora.</p></li><li><h3>Decisões sem sabotagem</h3><p>Você observa antes de decidir. Corpo, mente e ação obedecem a você, não ao automático.</p></li><li><h3>Relacionamentos sem enredo repetido</h3><p>O outro continua o mesmo. O que muda é que você aprendeu a se respeitar, e o que não se alinha a esse respeito se desfaz sozinho.</p></li><li><h3>A expansão que finalmente desce</h3><p>O que abriu na oração, na cerimônia, na meditação, na terapia ou no curso continua aberto na semana seguinte, no mês seguinte, no ano seguinte. E o desconforto que volta a cada cerimônia, a cada curso, a cada nova clareza, para de voltar, porque você finalmente mudou o que ele vinha apontando.</p></li><li><h3>Soberania, não dependência</h3><p>O critério de sucesso é você não precisar mais de mim. Você segue porque está colhendo e quer ir mais fundo, nunca por dependência de mim. O DVÄRA existe pra te ensinar que a chave sempre foi sua, pra você se tornar a sua própria medicina.</p></li><li><h3>Velocidade sem atropelo</h3><p>Questões pontuais mais simples podem se dissolver numa sessão.</p></li><li><h3>Alívio pra quem nunca fez prática nenhuma</h3><p>Você não precisa ter passado por religião, cerimônia, meditação, terapia ou qualquer outro caminho antes pra fazer esse trabalho. O ponto de partida é você, e não uma prática anterior.</p></li></ul>
+<div class="acao"><a class="btn" href="/mapeamento">Fazer o Mapeamento Visceral gratuito</a></div>
+</section>
+
 <section id="conduz">
  <div class="foto" id="foto"><img src="assets/fotos/charlotte-conduz-720.webp" alt="Charlotte Venditti Hebling" width="720" height="720" loading="lazy"><canvas id="poeira2" aria-hidden="true"></canvas></div>
- <div>
+ <div class="bio">
   <h2>Antes de ser método, foi a minha vida.</h2>
   <p class="assina">Charlotte Venditti Hebling, Medicina Viva</p>
   <p>Aos dez anos, minha avó me levou pra uma escola de integração cósmica, e eu concluí cursos presenciais de meditação profunda, tela mental, viagem astral, clarividência e telepatia. Prática guiada, séria, real. Um adulto chega a esse tipo de treinamento como um vaso de cristal já cheio, moldado por crenças e padrões. Eu era um vaso ainda vazio, e absorvi tudo com facilidade. Foi o divisor de águas que transmutou a minha visão da realidade. Aprender sobre energia e poder mental tão cedo me tirou da esfera das crianças da minha idade. Essa abertura não me protegeu do que vinha a seguir. Só me preparou pra atravessar.</p>
+<p>Aos quinze, começou uma década de vícios químicos crônicos, de 2009 a 2019. Ciúme que adoecia, relacionamento tóxico desde os dezesseis anos, autoestima no chão, obesidade aos 120 kg, ego inflado sustentando a fachada de que estava tudo bem. Eu vivia em silêncio, sem convívio social, vendo o mundo através de uma vitrine, e não conseguia me olhar no espelho. Fui mãe aos 17, aos 20 e aos 25. Dentro daquela bolha, sem sair de casa, era o lado maternal que me mantinha inteira. Cuidei dos meus filhos com amor e proteção pra que o meu caos nunca tirasse a paz deles.</p>
+<p>O meu fundo do poço era decorado. Eu chamava aquele lugar de Disney do Submundo. Nunca me faltou dinheiro nem saúde, mesmo sem trabalhar fora. Nada externo me obrigava a mudar. Vivi todas as esferas do luxo e da ganância. Tinha tudo o que é material, e foi justamente isso que me fez perceber que eu não tinha nada. Quinze anos ao lado do pai deles. Parecia que éramos um só, uma parceria tão extrema que não sobrava espaço pra amizades nem pra desenvolvimento individual. A gente não brigava. A gente chegou a evoluir junto, até o meu senso de missão vir à flor da pele.</p>
+<p>A força teve que nascer de dentro. Nenhuma pessoa me tirou dali, e quase ninguém sabia o que eu vivia. A ajuda que eu tive foi astral, energética, e floresceu através das medicinas. Quando olhei pros meus próprios padrões na raiz, sem terceirizar culpa, nasceu uma vontade sem motivo e sem destino. Foi ela que me levou, em 2019, à Ibogaína, em contexto clínico, a medicina que abriu a possibilidade de uma nova escolha. Escolhi a mim e a minha missão, mesmo sem saber ainda qual era. Confiei no desconhecido da espiritualidade. E não foi pelos meus filhos. Se fosse, eu teria conseguido no dia em que me tornei mãe. Foi pela minha alma. A partir dali, aquela parceria foi perdendo o sentido naturalmente. Eu entendi que não ia morrer grudada em outra pessoa e que a única coisa que eu levaria daqui seria a realização de ter valorizado esta existência, ou o arrependimento de não ter valorizado. E eu escolhi honrar este plano terreno e a minha alma.</p>
+<p>Dali em diante vieram sete anos de processos sucessivos: onze medicinas diferentes e mais de trinta rituais sagrados, nunca uma experiência isolada, nunca turismo espiritual. Sempre com seriedade e respeito ao sagrado. Trabalhos intensos, em que a espiritualidade esfregou a minha cara na terra várias vezes pra limpar ilusão e excesso de ego. Eu nunca sei quando será o próximo ritual. Espero abertura e chamado. E o ponto de virada, pra mim, sempre foi o pós: o que eu faço com o que se abriu. É esse o intervalo que ninguém mostra quando conta uma história de superação: o trabalho comum, sem cerimônia nenhuma, entre uma expansão e a próxima. Depois da Ibogaína, que me libertou do vício mais pesado, eu já sabia que nada era impossível. Cada processo virou transmutação visível nas ações: mudança extrema de estilo de vida, alimentação, hábitos conscientes, quarenta quilos perdidos ao longo de quatro anos de treino intenso, o cigarro largado começando com adesivo de nicotina e sustentando a abstinência real até o fim. Sem recaída em nada. Não parei por medo de morrer. Parei por gratidão por estar viva. Foi aí que eu entendi o que é vontade genuína: ela não nasce de motivo nenhum de fora. Nasce de honrar a própria existência. Não o que você tem. O que você é. A oportunidade rara de estar aqui, experienciando isso. É esse entusiasmo simples pela vida que dá força visceral pra transmutar qualquer coisa.</p>
+<p>Eu tenho a prova mais dolorosa da minha tese: o meu ex-companheiro recebeu a mesma medicina que eu, mas não por escolha própria. Foi porque eu quis ajudá-lo. Ele não mudou muita coisa, porque a vontade não era dele. Isso me ensinou que cada um tem a sua missão. O DVÄRA não convence ninguém. Só reconhece e abre passagem pra quem quer atravessar o portal, e foi daí que veio o nome: DVÄRA significa portal, em sânscrito. Depois veio o desapego de quinze anos de relação confortável (se fosse pelo ego, eu teria ficado). O desconforto dessa decisão foi terrível. A separação foi dura, e eu abri mão de bens materiais pra sustentar a minha paz. Saí confiante nas forças que me guiam, com meus três filhos e sem levar nada da vida antiga, e reconstruí tudo sem ninguém me controlando.</p>
+<p>Eu vivi também a dissolução total do ego em expansões profundas, o estado que o mercado espiritual romantiza como objetivo final. Estive lá, e volto pra dizer: sem raiz funda embaixo, quem sobe demais despenca. Vi gente acessar esse estado sem preparo e voltar sem chão, sem encontrar motivo pra vida comum. O ego é o instrumento desta existência. É ele que te dá persona, movimento, ambição, a capacidade de estar aqui. A meta é a sua essência no comando e o ego a serviço dela, honrando com entusiasmo esta existência.</p>
+<p>Eu não estudei religiões, dogmas ou crenças, e não fui moldada por nenhuma organização que segue livros. O que eu sei de energia aprendi na prática, ainda criança, como contei lá no começo. Não precisei de fé pra acreditar no invisível, porque pratiquei e vi realidades novas se criarem pela transmutação de frequência. Depois disso, as medicinas da floresta viraram as minhas professoras. Nos trabalhos de expansão de consciência, pelos processos de cura e evolução, são elas que me guiam e me trazem as informações de que eu preciso pra cumprir a minha missão aqui. Cada experiência veio direto, sem palavra emprestada de ninguém, e só depois eu fui buscar entender e decifrar o que tinha acessado.</p>
+  <div class="omni">
+   <h3>O que é a Omni: o peso de onde vem a técnica</h3>
+   <p>Sou hipnoterapeuta certificada pela Omni Hypnosis Training Center International, e o título só sai com aprovação em exame. A Omni nasceu em 1979, na Flórida, fundada por Gerald Kein, aluno direto de Dave Elman, o homem que ensinou hipnose a médicos e dentistas nos Estados Unidos. Desde 2015 ela é conduzida a partir da Suíça por Hansruedi Wipf, preparado pelo próprio Kein, e foi lá que conquistou a certificação ISO 9001, que vale pra empresa, pra formação e pro próprio processo de hipnoterapia.</p>
+<p>A ISO 9001 é a norma internacional de gestão da qualidade, a mesma exigida de indústrias, laboratórios e hospitais. Pra carregar esse selo, cada etapa do processo precisa ser documentada, medida e auditada por um organismo externo, com reavaliação periódica. Na prática, a sequência que eu conduzo com você não depende do meu humor nem da minha inspiração do dia. Ela segue um procedimento verificado, o mesmo em qualquer lugar do mundo. A norma certifica o processo, não o resultado, e não é aval médico.</p>
+<p>Em 2023, cientistas da Universidade de Zurique publicaram, na revista Frontiers in Human Neuroscience, um estudo feito com as induções Omni, num projeto iniciado pela própria Omni em parceria com a universidade. Ele mostrou que a hipnose produz mudanças que dá pra medir no cérebro e que existem pelo menos dois estados diferentes de hipnose profunda: o sonambulismo, em que a mente acolhe com facilidade as sugestões que você escolhe aceitar, e o estado Esdaile, ainda mais fundo, que a Omni descreve como um relaxamento tão grande que o corpo deixa de sentir dor mesmo sem sugestão pra isso.</p>
+<p>Hipnoterapia não é profissão regulamentada no Brasil, e qualquer pessoa pode fazer um curso de fim de semana e se apresentar como hipnoterapeuta. Por isso eu escolhi a Omni, a primeira formação de hipnose do mundo a certificar na ISO 9001 o próprio processo de hipnoterapia, e até hoje a única que eu conheço.</p>
+<p>O que eu trago pra você são duas coisas que quase nunca andam juntas. De um lado, protocolo sério, documentado e auditado. Do outro, uma bagagem extensa de acessos em expansão de consciência, mística vivida todos os dias, na maior parte do tempo sozinha.</p>
+  </div>
+  <p>O DVÄRA começou a se canalizar quando eu já morava no apartamento com os meus filhos, recomeçando do zero, com chão embaixo dos pés e silêncio pra escutar. Dar forma de método ao que veio foi um dos trabalhos mais difíceis da minha vida. Medicina Viva é isso: medicina aprendida na pele. Eu não curo ninguém. Espelho o que você já é, embaixo das camadas que o condicionamento colocou. Aqui é olho no olho, de igual pra igual, sem pedestal.</p>
  </div>
 </section>
-<!--PREVIA-->
+
+<section class="bloco largo" id="oferta">
+<h2>Nada aqui saiu de prateleira. O DVÄRA foi canalizado e é conduzido uma pessoa de cada vez.</h2>
+<div class="estreito"><p>O DVÄRA é um projeto de transmutação de consciência. Nasceu do que eu atravessei sozinha. O que me move é ver você chegar aonde esperava no dia em que me procurou.</p></div>
+
+<h3 class="subt" id="comecar">Por onde começar</h3>
+<div class="estreito"><p>Existem três portas abertas pra você agendar hoje. Cada uma responde a um momento diferente.</p></div>
+<ul class="portas"><li class="porta">
+ <a class="porta-t" href="#panorama"><span>Sessão Panorama</span><small>a entrada dos processos</small></a>
+ <p>Pra quando a mesma reação continua disparando mesmo depois de você entender de onde vem. Em 1h50 eu mapeio o padrão e defino com você o processo do seu caso: Medicina a Seco, DVÄRA Reset ou Descida para Si, que só começam depois dela.</p>
+ <a class="btn" href="/mapeamento">Fazer o Mapeamento e agendar a Panorama</a>
+</li><li class="porta">
+ <a class="porta-t" href="#expansao-a-seco"><span>Expansão a Seco</span><small>pra quem está na jornada das medicinas ou de imersões espirituais</small></a>
+ <p>Preparo antes da cerimônia ou da imersão, escuta e direção depois. 1h30, sem hipnose e sem meditação.</p>
+ <a class="btn sec" href="/expansao">Agendar Expansão a Seco</a>
+</li><li class="porta">
+ <a class="porta-t" href="#espelho"><span>Sessão Espelho</span><small>o conselho do seu momento</small></a>
+ <p>Pra quando você precisa de um conselho que ninguém à sua volta consegue dar: uma decisão parada, uma relação que você não consegue ler. Tarô Zen de Osho ao vivo, o PDF da leitura e uma vela feita pra você.</p>
+ <a class="btn sec" href="/espelho">Agendar Sessão Espelho</a>
+</li></ul>
+
+<article class="servico" id="panorama">
+ <h3>Sessão Panorama</h3>
+ <p class="meta">1h50, individual, online ou presencial em Campinas.</p>
+ <p>Você já entendeu de onde vem, já falou sobre isso, e a mesma reação continua disparando: a raiva fora de proporção, o medo sem explicação, o mesmo tipo de relação se repetindo, uma dor que o médico já investigou e continua ali.</p>
+<p>A Panorama é a porta de entrada de todo processo terapêutico do DVÄRA. A Medicina a Seco, o DVÄRA Reset e a Descida para Si só começam depois dela, porque é nela que eu vejo qual é o seu.</p>
+<p><strong>O caminho até ela começa pelo Mapeamento.</strong> São 8 perguntas, gratuitas, que levam poucos minutos. No fim você recebe na hora a leitura do seu Filtro, o padrão automático que decide como você reage antes de você pensar e te faz repetir escolhas que você já sabe que te machucam. Logo abaixo da leitura está o agendamento da Panorama. Eu leio as suas respostas antes de te encontrar, então você não começa do zero. O valor da Panorama aparece no fim do Mapeamento, com uma condição pra quem agenda na hora.</p>
+<p><strong>Antes da sessão.</strong> Logo depois do pagamento você preenche a anamnese, uma ficha com o seu histórico, a medicação em uso e o que mais for necessário pra eu conduzir com segurança.</p>
+<p><strong>Como é.</strong> Primeiro a gente conversa. Você me conta o que está vivendo, eu pergunto, escuto e vou mapeando onde o padrão se repete, o que ele protege e há quanto tempo está ali. Depois vem o pré-talk, a conversa de preparo, em que eu te explico o que vai acontecer, desmonto o que você imagina sobre hipnose e percebo como a sua mente reage. Por fim, o teste de imersão, com duas opções. Uma é a experiência curta da Descida para Si, com meditação guiada. A outra é a degustação da hipnose da Medicina a Seco, uma hipnose curta pra você sentir na prática o que é o estado hipnótico e como a sua mente acolhe as sugestões. Pelo que apareceu na primeira parte da sessão, eu te oriento sobre qual das duas faz mais sentido pro seu caso. A escolha final é sua. É aqui que você descobre, na experiência, se isso é pra você antes de investir em qualquer processo.</p>
+<p><strong>Os benefícios da Panorama.</strong> A experiência vivida de como é entrar nesse estado. Um direcionamento claro do que está comandando as suas reações sem você perceber, inclusive da parte sua que trava aquilo que você quer. Um desafio de 7 dias montado pra você. E um retorno de 20 minutos, sem custo, pra gente ver o que começou a se mover depois da Panorama.</p>
+<p><strong>Cancelamento e remarcação.</strong> Você pode remarcar até 2 vezes, com pelo menos 24 horas de antecedência. Se desistir em até 7 dias depois da compra, antes da sessão e sem ter remarcado, o valor volta inteiro. Falta sem aviso com 24 horas de antecedência conta como sessão realizada.</p>
+ <div class="acao"><a class="btn" href="/mapeamento">Fazer o Mapeamento Visceral gratuito</a></div>
+</article>
+
+<div class="estreito">
+<h3 class="subt">O que pode sair da Panorama</h3>
+<p>Ao fim da Panorama você não sai com uma lista de opções pra escolher no escuro. A gente olha junto pro que apareceu e define o caminho: eu trago a leitura técnica, você traz o que sente que chegou a hora de atravessar. Se aparecer algo que pede cuidado médico ou psicológico, eu te digo, e o DVÄRA passa a caminhar em paralelo com esse cuidado.</p>
+<p>Numa terapia comum, você fala, sente alívio, e a rotina te engole de volta já no dia seguinte. Aqui eu acompanho. Em todos os caminhos, depois dos encontros, a gente constrói junto os seus próximos passos: mudanças simples e concretas na rotina, na forma de pensar, na forma de conduzir alguma situação da sua vida, num movimento diário do tamanho que a sua realidade comporta, pra desintegrar o que precisa sair e integrar o novo. E eu quero saber se o movimento aconteceu, o que travou, como você está se posicionando fora da sessão.</p>
+</div>
+<div class="procs">
+<article class="proc" id="medicina-a-seco">
+<h4>Medicina a Seco</h4><p class="meta">Protocolo Omni Hypnosis: regressão à causa</p>
+<p><strong>Pra quem:</strong> traumas e padrões que se repetem há anos.</p>
+<details class="mais"><summary><span class="vm">Ver mais</span><span class="vn">Ver menos</span></summary>
+<p><strong>Como funciona:</strong> hipnose no protocolo Omni, com regressão até a cena em que a reação foi gravada.</p>
+<p><strong>O que se busca:</strong> que a lembrança perca a carga emocional e a reação que se repetia perca a força.</p>
+<p>É o acesso profundo que muita gente só conhece pelas medicinas da floresta. Aqui ele é feito a seco, sem substância nenhuma. Trauma não mora na parte da mente que entende. Mora no registro gravado lá atrás, que reage por você toda vez que a vida toca naquela ferida, e é esse registro que a gente acessa. É pra quem repete o mesmo tipo de relação com o mundo, com as pessoas e consigo, pra raiva que explode fora de proporção, pro medo que ninguém consegue explicar, pra insegurança que sabota cada passo, pra sensação de escassez que acompanha tudo, mesmo quando falta pouco.</p>
+<p>O número de sessões a gente define depois da Panorama, de acordo com o que o seu caso pede.</p>
+<p><strong>O que é a hipnose, na prática.</strong> A hipnose carrega um tabu construído pelos shows de palco, e não pelo trabalho terapêutico. Toda hipnose é auto-hipnose: quem entra no estado é você, e eu só conduzo. Se você não quiser seguir as instruções, simplesmente não acontece. Por isso ninguém é hipnotizado contra a própria vontade, ninguém faz o que não quer e ninguém conta o que não quer contar. O estado é de relaxamento profundo com a atenção concentrada, e você fica mais consciente do que no dia a dia, não menos. Os olhos costumam ficar fechados só pra evitar distração, mas o trabalho também pode ser feito de olhos abertos. A qualquer momento você pode abrir os olhos e se mexer. E, em geral, você se lembra de tudo depois.</p>
+<p><strong>Como a lembrança perde a força.</strong> Em hipnose, você volta à cena em que aquilo foi gravado e a revive, em vez de só lembrar. Só que agora quem está ali também é a sua versão adulta, com tudo o que viveu e aprendeu desde então. É ela que acolhe a criança que passou por aquilo sem entender o que estava acontecendo, e explica o que aquela criança não tinha como saber. E é aí que acontece a descarga. As emoções que ficaram presas naquele dia finalmente saem: o choro engolido, a raiva que não teve vez, o medo que ninguém viu. Enquanto estavam guardadas, elas operavam sem você saber, decidindo a forma como você reage, como enxerga as pessoas, como conduz a própria vida. Quando saem, a lembrança continua lá, mas deixa de doer e vira só parte da sua história. Isso é ressignificar: a cena perde a carga emocional e ganha um significado novo.</p>
+<p>Sem a carga que a sustentava de forma inconsciente, a reação tende a perder a força que tinha. A raiva deixa de disparar sozinha, o medo deixa de decidir por você, e o enredo que se repetia perde o roteiro.</p>
+</details>
+</article>
+<article class="proc" id="reset">
+<h4>DVÄRA Reset</h4><p class="meta">Uma sessão pra resolver, com retorno incluído: Método HypnoFlash, da Omni Hypnosis</p>
+<p>Às vezes a vida inteira está em ordem, e uma pedra só atrapalha o caminho todo.</p>
+<details class="mais"><summary><span class="vm">Ver mais</span><span class="vn">Ver menos</span></summary>
+<p><strong>Pra quem:</strong> uma questão só, clara e delimitada: uma dor já investigada pelo médico, um medo específico (de avião, de dirigir, de agulha, de falar em público), a gagueira, um tique, uma mania, uma compulsão.</p>
+<p><strong>Como funciona:</strong> uma sessão de hipnose no protocolo Omni, com o HypnoFlash quando o alvo é dor, e um retorno três dias depois.</p>
+<p><strong>O que se busca:</strong> alívio já na primeira sessão. O retorno confirma e reforça, se for preciso.</p>
+<p><strong>O que é o HypnoFlash.</strong> Um método exclusivo da Omni, ensinado só a hipnoterapeutas certificados, criado pra agir em segundos sobre um sintoma específico, principalmente dor: a dor de cabeça que volta toda semana, a tensão nas costas que não cede, a dor que piora sempre que a sua fase de vida fica mais tensa.</p>
+<p>Antes de tudo vem a conversa que tira cada medo que você tem sobre hipnose. Essa conversa já é parte do trabalho. Depois, em hipnose, a gente vai direto ao ponto. Quando o alvo é um medo, um tique ou uma compulsão, eu te conduzo até a primeira vez em que aquela reação foi registrada, e aquela lembrança perde a carga emocional que mantinha o sintoma vivo. Quando o alvo é dor, entra o HypnoFlash, junto com estados de relaxamento profundo em que o próprio corpo dissolve essa sensação.</p>
+<p><strong>O que você leva.</strong> Uma frase construída com você durante a sessão, que continua reforçando a mudança toda vez que você a repete. A explicação clara de por que aquilo acontecia com você: a ligação entre o que apareceu na sessão e o sintoma que te trouxe, pra sua mente entender por que ele não precisa mais existir. E uma segunda sessão, três dias depois, em que a gente conversa pra confirmar que aquilo se resolveu e, se for preciso, reforça ali mesmo. Nos dias seguintes, a mente continua assentando o que foi trabalhado.</p>
+<p><strong>Investigação médica primeiro.</strong> Se o sintoma é físico e ainda não foi investigado clinicamente, esse é o primeiro passo, antes deste. O DVÄRA Reset trabalha a causa emocional de um sintoma, nunca no lugar da avaliação médica.</p>
+</details>
+</article>
+<article class="proc" id="descida-para-si">
+<h4>Descida para Si</h4><p class="meta">Meditação guiada</p>
+<p><strong>Pra quem:</strong> quem precisa de chão pra sustentar uma virada, como mudar de carreira, sair de uma relação ou mudar de rotina, e quem sai do eixo por dias com o caos de fora.</p>
+<details class="mais"><summary><span class="vm">Ver mais</span><span class="vn">Ver menos</span></summary>
+<p><strong>Como funciona:</strong> meditação guiada, sem hipnose, conduzida pela minha voz.</p>
+<p><strong>O que se busca:</strong> sustentar no dia a dia uma frequência mais calma, em que o caos de fora deixa de tirar você do eixo.</p>
+<p>Você quer se fortalecer por dentro, sem hipnose? Todo mundo carrega trauma. A diferença é que umas pessoas sabem disso e outras não. Quem não sabe costuma ter razão ao dizer que não tem, porque o registro está numa camada que a consciência não alcança. O trauma aparece de outro jeito: na forma de lidar com o mundo, com as pessoas, consigo. Na atitude que se repete sem que a pessoa tenha decidido nada.</p>
+<p>A Descida para Si é esse caminho, pela meditação guiada, em que você desce até si com a minha voz como guia. A Descida é baixar a frequência da mente acelerada do dia a dia até um estado mais calmo e receptivo, onde dá pra se escutar de verdade. A partir dali, você aprende a manter essa frequência no cotidiano, mesmo diante do caos e dos desafios da vida. É isso que a Descida para Si constrói: raiz própria de sustentação. A situação que antes te tirava do eixo por dias continua acontecendo, mas passa por você sem te derrubar, porque você aprendeu a transmutar a frequência por dentro.</p>
+<p>O que se trabalha aqui: amor-próprio, autoconfiança, poder pessoal e a reconexão com a sua inocência, que não tem nada a ver com ingenuidade. Dá pra seguir de olhos abertos pra vida e, ainda assim, olhar pra ela sem as camadas que o medo foi colocando.</p>
+<p>É o caso de quem sente o chamado de trabalhar com o que ama e recua toda vez que chega a hora de decidir, porque as contas não esperam. Eu sei disso por experiência própria. O trabalho atual toma o tempo inteiro, e largar esse trabalho significa não ter como pagar o aluguel ou pôr comida na mesa. Aqui a gente monta junto uma estratégia de transição possível e, depois de cada meditação, os passos concretos pra sua semana. E eu sigo com você pra sustentar essa travessia. Porque sustentação se constrói por dentro, numa base sólida que nasce do entusiasmo, da vontade visceral, do desejo real de evolução.</p>
+</details>
+</article>
+</div>
+
+<div class="estreito compromisso">
+<h3 class="subt">O meu compromisso com você</h3>
+<p>Trabalhar com a mente de alguém não é brincadeira. Quem confia no meu direcionamento ativa em mim uma autorresponsabilidade imensa, e eu levo isso com o peso que merece. Por isso existe uma coisa que eu posso te garantir: enquanto você estiver no seu processo comigo, eu não solto a sua mão.</p>
+<p>Eu te acompanho com acolhimento e firmeza na mesma medida: acolhimento, porque você não precisa de mais julgamento; firmeza, porque você não precisa de mais vitimismo. Se no meio do percurso ficar claro que outro caminho te serve melhor, a gente muda de caminho junto. Se algo se mexer em você entre um encontro e outro, você me conta, e eu estarei lá.</p>
+<p>O que eu não faço é atravessar por você. A transmutação acontece dentro de você, no seu tempo, com a sua coragem de olhar, dentro de si, pro que é preciso. O que fica no escuro continua decidindo por você e se disfarça de destino. O que vem à luz vira escolha. Eu seguro a lanterna; o passo é seu.</p>
+<p>Eu me conecto com quem tem disposição. O meu papel como Medicina Viva é ser canal e abrir as informações e os acessos pra que você desperte. Deixar florescer depende de você. E quando floresce, eu fico junto até o fim, até você perceber que chegou querendo uma coisa só, e a sua vida se abriu em todos os sentidos.</p>
+<div class="acao"><a class="btn" href="/mapeamento">Fazer o Mapeamento Visceral gratuito</a></div>
+<p class="aviso">Hipnoterapia não substitui avaliação nem acompanhamento médico em curso.</p>
+</div>
+
+<h3 class="subt" id="avulsos">Atendimentos avulsos</h3>
+<div class="estreito"><p>Sem Panorama, sem pré-requisito. Você agenda direto.</p></div>
+<div class="procs">
+<article class="proc com-foto" id="expansao-a-seco">
+ <img src="assets/fotos/charlotte-floresta-720.webp" alt="Charlotte sentada num tronco na floresta" width="720" height="1026" loading="lazy">
+ <div>
+ <h4>Expansão a Seco</h4><p class="meta">R$ 222 · 1h30 · online ou presencial em Campinas</p>
+ <p><strong>Pra quem:</strong> quem vive as medicinas da floresta ou está na jornada espiritual e quer preparo antes, escuta durante e direção depois; e quem precisa de acompanhamento pra organizar o que sente numa fase difícil.</p>
+<details class="mais"><summary><span class="vm">Ver mais</span><span class="vn">Ver menos</span></summary>
+<p><strong>Como funciona:</strong> escuta, em sessões de 1h30, sem hipnose e sem meditação, na frequência que você escolher.</p>
+<p><strong>O que se busca:</strong> clareza pra decidir no meio da turbulência, um lugar fixo dentro de você pra organizar o que sente e a capacidade de levar pro dia comum o que você já entendeu.</p>
+<p>Antes de uma cerimônia ou de uma imersão chegam os medos: de não voltar, de perder o controle na frente dos outros, de passar mal, de não aguentar. Depois, às vezes fica uma experiência que a pessoa não sabe onde colocar, ou a sensação de voltar ritual após ritual pro mesmo lugar. São sete anos de processos, onze medicinas diferentes e mais de trinta rituais na minha história, então eu conheço por dentro o que acontece num processo profundo e intenso. Na sessão, a gente faz a anamnese, tira as suas dúvidas, trabalha os medos que vêm antes e recolhe o que veio depois. Você chega com preparo e sai com direção pra levar o que se abriu pro dia comum.</p>
+<p>Cada um desses medos tem origem, e origem se escava, não se acalma com “confia no processo”. Isso vale pra primeira vez e pra quem já perdeu a conta das cerimônias. E pra quem volta sempre ao mesmo lugar, olhando pra mesma coisa que não dissolve, a pergunta que ninguém faz é outra: se você já sabe, por que continua acontecendo? É isso que a gente investiga junto.</p>
+<p>Serve também pra quem viveu uma expansão num retiro, num curso ou na própria fé e não sabe o que fazer com ela no dia a dia, e pra quem está passando por uma separação, uma mudança de cidade, um luto, e precisa de um chão contínuo, sem entrar em estado nenhum. Você traz o que aconteceu desde o nosso último encontro, a gente entende o que se abriu, ajusta o que precisa ser ajustado e vai transmutando até que a nova realidade vire hábito.</p>
+<p>Você marca quando precisa: semanal, quinzenal, mensal ou de vez em quando. O que envolve saúde e medicação continua sendo conversa com o seu médico e com a casa que conduz o ritual.</p>
+</details>
+ <a class="btn sec" href="/expansao">Agendar Expansão a Seco</a>
+ </div>
+</article>
+<article class="proc" id="espelho">
+ <h4>Sessão Espelho</h4><p class="meta">R$ 333</p>
+ <p>Uma leitura com o Tarô Zen de Osho, um atendimento místico, a consulta com a bruxa. São 40 minutos ao vivo, online ou presencial em Campinas, e a tiragem é feita na sua frente.</p>
+<details class="mais"><summary><span class="vm">Ver mais</span><span class="vn">Ver menos</span></summary>
+<p>O tarô tradicional costuma ser usado pra tentar saber o que vai acontecer. O Tarô Zen de Osho olha pro agora e funciona como um conselheiro. Ele parte de um princípio: o que acontece do lado de fora reflete o que você pensa e sente por dentro, mesmo quando você ainda não sabe nomear. Você não precisa chegar com uma pergunta pronta. A energia que você traz naquele momento conduz a tiragem, e as cartas mostram o que está acontecendo dentro de você, o que você está segurando e o que já está pronto pra mudar.</p>
+<p>Pra quem não quer entrar em processo agora, mas precisa de um conselho pro momento que está vivendo: uma decisão que você vem adiando, um relacionamento que você não consegue ler, um momento que pede direção. Você me conta o que está atravessando, eu me conecto com o seu campo e é a sua energia naquele momento que conduz a tiragem. Leio pra você cada carta, a gente conversa, e eu levo a fundo o que elas revelam sobre a sua vida, os seus padrões, o seu agora. Junto vêm as orientações práticas, com ervas, banhos, conselhos e ajustes de rotina pensados pro que apareceu, e um primeiro movimento, dentro do que cabe na sua vida, pra você começar a mudar o que as cartas mostraram. Em até 24 horas depois do atendimento, chega no seu e-mail a leitura completa em PDF, feita só pra você: eu junto as cartas num conselho escrito a partir do que se mostrou na leitura.</p>
+<p>E uma vela ritualística da Chama da Serpente, moldada e imantada à mão em cera de abelha, com as ervas e os cristais que se mostraram durante a leitura, enviada pra sua casa com o frete incluso. Ela segura a direção que a leitura trouxe: cada vez que você acende, volta ao que as cartas mostraram e ao primeiro movimento que a gente definiu. Ela já faz parte da Sessão Espelho.</p>
+</details>
+ <a class="btn sec" href="/espelho">Agendar Sessão Espelho</a>
+</article>
+<article class="proc" id="velas">
+ <h4>Velas ritualísticas</h4><p class="meta">A Chama da Serpente · <a href="https://instagram.com/chamadaserpente" target="_blank" rel="noopener">@chamadaserpente</a></p>
+ <p>Tem dias em que você sai de casa centrada e volta drenada: um ambiente de trabalho pesado, uma conversa que suga, uma casa em conflito, uma fase em que tudo puxa você pra fora de si. A vela ritualística existe pra esses dias. Ela vira o seu ponto de recolhimento. Cada vez que você acende, a chama te devolve à intenção que foi colocada nela, e você volta pro seu eixo antes de reagir ao que está em volta. É uma proteção que você sente na rotina, num gesto que cabe em dois minutos.</p>
+<details class="mais"><summary><span class="vm">Ver mais</span><span class="vn">Ver menos</span></summary>
+<p>Cada vela é 100% natural, de cera de abelha, moldada e imantada à mão, uma de cada vez. Antes de começar, eu faço a minha própria limpeza e a defumação do ambiente e dos objetos. Depois me conecto com o seu campo e sinto o que a sua vela pede: as ervas, os cristais, a cor, o formato. Não existem duas iguais.</p>
+<p>Você me conta o momento que está vivendo e a sua intenção: proteção, um ciclo que precisa fechar, um começo que pede coragem, clareza pra uma decisão, poder pessoal, amor-próprio, saúde, amor, abundância, tirar o peso que ficou no ambiente e chamar o que te faz bem. A sua vela é feita pra essa intenção, sob encomenda.</p>
+</details>
+ <a class="btn sec" href="https://wa.me/5519989278989?text=Ol%C3%A1%2C%20Charlotte.%20Gostaria%20de%20encomendar%20uma%20vela." target="_blank" rel="noopener">Encomendar Vela</a>
+</article>
+</div>
+
+<div class="estreito imersoes" id="imersoes">
+<h3 class="subt">Tornar-se Medicina Viva: imersões e comunidade</h3>
+<p>Aqui você aprende a conduzir o próprio processo.</p>
+<details class="mais"><summary><span class="vm">Ver mais</span><span class="vn">Ver menos</span></summary>
+<p>Existem capacidades da mente que quase ninguém desenvolve porque ninguém ensinou que elas podiam ser treinadas: transmutar a própria realidade, criar formas de pensamento novas, sustentar isso no dia a dia comum. É aqui que moram os saltos que apareceram ao longo desta página: direcionar a sua energia pro que você quer, alimentar o pensamento que cria em vez do que trava, sustentar o que se abriu pra que ele se expanda. Na prática, é aprender a perceber o pensamento que te sabota no momento em que ele chega, trocar por outro que te move, e repetir isso até virar o seu jeito natural de pensar. O que eu faço nas meditações guiadas da Descida para Si, você aprende por dentro, com os fundamentos, até conseguir conduzir o seu próprio processo.</p>
+<p>Existe muito mais motivo pra agradecer do que pra pedir. E, quando for pedir, existe um jeito. Quem cria é o sentir: pedir do jeito certo é sentir o que você quer como se já fosse seu, com o prazer de quem já recebeu. Às vezes você sente com todas as forças e, numa camada que a consciência não alcança, mora um registro herdado, como a crença de que dinheiro é sinônimo de esforço. Por isso dá pra querer muito e continuar no mesmo lugar. Nas imersões você aprende a sentir desse jeito e a transmutar esses registros.</p>
+<p>As imersões são dias inteiros de aprendizado, em grupos de até seis pessoas ou individuais, com aulas avulsas. Acontecem online ou presencial em Campinas, e também em vídeos gravados pra você assistir no seu tempo. Não exigem Panorama: você pode entrar direto.</p>
+</details>
+<p>Existe um canal do DVÄRA no WhatsApp onde eu solto o que não cabe aqui: conteúdo que não vai pro site, datas das imersões e dos workshops, online e presenciais, antes de qualquer outro lugar, com condições especiais e vagas abertas antes de todo mundo. É onde eu falo de perto com quem caminha junto com o projeto.</p>
+<a class="btn sec" href="https://whatsapp.com/channel/0029VbEGAVv4o7qHgGaSmh0U" target="_blank" rel="noopener">Seguir o canal</a>
+</div>
+</section>
+
+<section class="bloco" id="duvidas">
+<h2>O que eu garanto é verdade: se um caminho não for pra você, eu digo.</h2>
+<p>O mercado adora prometer transformação garantida em sete dias. Eu não vou fazer isso, porque seria vender ilusão, e ilusão é justamente o que o DVÄRA desintegra. Se eu perceber que um caminho não é pra você agora, eu te mostro o que faz sentido pro seu momento.</p>
+<h3 class="subt">As perguntas que você está fazendo em silêncio</h3>
+<div class="faqs"><details class="faq"><summary>Já tentei terapia de vários tipos, constelação, cerimônias, rituais, cursos de desenvolvimento mental, estudos. Por que isso seria diferente?</summary><p>Porque cada prática alcança uma parte, e nenhuma sozinha alcança o todo. Você fica no meio, expandindo de um lado, sabotando do outro, tratando mente, corpo, fé e alma como se fossem departamentos separados. O padrão automático mora num lugar mais fundo do que tudo isso, e é ele que decide como você reage no calor do momento. Por isso é comum o que se abriu não chegar ao dia a dia. O DVÄRA opera nesse intervalo, por caminhos diferentes pra cada pessoa: a hipnose que vai até o registro onde o padrão mora, a meditação que ensina a sustentar uma frequência nova, a escuta que acompanha e elabora estratégias junto com você até a mudança virar hábito cotidiano.</p></details><details class="faq"><summary>E se eu não quiser hipnose?</summary><p>Você não precisa. Na Panorama, o teste de imersão pode ser feito com meditação guiada, e a Descida para Si, um dos caminhos que pode sair dali, não usa hipnose. A Expansão a Seco, que você agenda direto, também não. Ninguém entra num estado que não escolheu.</p></details><details class="faq"><summary>Qual a diferença entre hipnose e meditação guiada?</summary><p>Nas duas você entra num estado mais calmo e receptivo, com a minha voz conduzindo. A diferença está no que acontece dentro desse estado. Na hipnose da Medicina a Seco, a atenção vai até o registro onde o padrão nasceu, e é ali que a gente trabalha a causa: a lembrança perde a carga emocional e ganha um significado novo. Na meditação guiada da Descida para Si, o foco é o agora: você aprende a baixar a frequência da mente acelerada, a se escutar e a sustentar esse estado no dia a dia. Uma vai até a raiz do que te prende. A outra constrói raiz pra você se sustentar. E se você não souber qual é a sua, é pra isso que existe a Panorama.</p></details><details class="faq"><summary>Preciso ter alguma prática espiritual?</summary><p>Não. O DVÄRA atende quem vive processos espirituais profundos, quem segue uma religião, quem estuda a própria mente e quem nunca fez nada disso, e só reconhece um fato: o automático existe, e entender não bastou pra mudá-lo. O cuidado é o mesmo. A linguagem se adapta a você.</p></details><details class="faq"><summary>Vou perder o controle na hipnose?</summary><p>Não. Toda hipnose é auto-hipnose: você permanece consciente, ouvindo tudo, no comando o tempo todo, e nada acontece contra a sua vontade. O que existe de verdade é o contrário do mito: na hipnose você recupera um comando que o automático vinha exercendo por você.</p></details><details class="faq"><summary>A hipnose serve pra qualquer pessoa?</summary><p>Pra quase todo mundo. A exceção é quadro de psicose, como esquizofrenia ou um surto ativo: aí o primeiro cuidado é médico. Qualquer outra condição de saúde entra na sua ficha antes da sessão, pra eu adaptar a condução.</p></details><details class="faq"><summary>O que eu conto fica entre nós?</summary><p>Fica. A sessão, as suas respostas do Mapeamento e a sua ficha não são compartilhadas com ninguém.</p></details><details class="faq"><summary>Atende menores de idade?</summary><p>A partir de 16 anos, com autorização por escrito do responsável.</p></details><details class="faq"><summary>Como eu pago?</summary><p>Pix ou cartão em até 12 vezes, pela Ticto, logo depois de escolher o dia e o horário.</p></details><details class="faq"><summary>Online funciona igual ao presencial?</summary><p>O protocolo é o mesmo nos dois formatos. A hipnose acontece pela sua atenção e pela condução da minha voz, e isso chega por vídeo do mesmo jeito que chega no presencial. A meditação guiada e a escuta também. Pra sessão online, você só precisa de um lugar silencioso onde ninguém te interrompa, fone de ouvido e uma conexão estável. Ninguém fica preso em hipnose. Se a conexão cair, você simplesmente volta ao seu estado normal, como quem abre os olhos depois de um descanso. E, caso aconteça, a gente remarca e recomeça.</p></details><details class="faq"><summary>Quantas sessões até eu ver resultado?</summary><p>Depende do caminho, e é na Panorama que ele se define. O DVÄRA Reset foi feito pra resolver na primeira sessão, com retorno em três dias. Todos os caminhos têm o mesmo objetivo: que um dia você não precise mais de mim.</p></details></div>
+</section>
+
+<section id="final">
+ <div class="final-txt">
+  <h2>A vida real volta amanhã de qualquer jeito. A pergunta é: igual à de sempre?</h2>
+  <p>Você pode fechar esta página e voltar pra busca. Tem sempre um próximo curso, um próximo retiro, uma próxima promessa. E o looping é paciente, ele espera você voltar.</p>
+<p>O DVÄRA tem um caminho pra cada momento, e todos pedem a mesma coisa: disposição pra olhar. Se em algum ponto desta página alguma coisa te incomodou, repara onde foi. Quase sempre é ali, naquele parágrafo exato, que mora o que você veio buscar.</p>
+<p>O primeiro passo é gratuito e irreversível: olhar pro próprio Filtro. São 8 perguntas, que levam poucos minutos. E depois de ver, você não consegue mais não ver. A partir daí, continuar igual deixa de ser inconsciência e vira escolha.</p>
+  <a class="btn" href="/mapeamento">FAZER O MAPEAMENTO VISCERAL GRATUITO</a>
+ </div>
+</section>
+<footer>
+ <img src="assets/marca/logo-dvara-branco-720.png" alt="DVÄRA" width="720" height="185" loading="lazy">
+ <p>DVÄRA. Medicina Viva. Transmutação de consciência.</p>
+ <p class="peq"><a href="/privacidade">Política de privacidade</a></p>
+</footer>
 
 </main>
 
@@ -268,6 +586,20 @@ function rolar(){
 }
 addEventListener('scroll',()=>{ if(!pend){pend=true;requestAnimationFrame(rolar);} },{passive:true});
 rolar();
+
+// Barra de atalhos e botão fixo: aparecem depois do topo e o botão some quando o convite final está na tela
+const barra=document.getElementById('atalhos'), fixo=document.getElementById('fixo'), fim=document.getElementById('final');
+const links=[...barra.querySelectorAll('nav a')], alvos=links.map(a=>document.querySelector(a.getAttribute('href')));
+function estado(){
+ const passou = scrollY > topo.offsetHeight*.8;
+ const rf = fim.getBoundingClientRect();
+ barra.classList.toggle('on', passou);
+ fixo.classList.toggle('on', passou && rf.top > innerHeight*.9);
+ let at=-1; alvos.forEach((el,k)=>{ if(el && el.getBoundingClientRect().top < innerHeight*.35) at=k; });
+ links.forEach((a,k)=>{ const sim=k===at; a.classList.toggle('at',sim); if(sim && a.dataset.v!=='1'){ links.forEach(x=>x.dataset.v=''); a.dataset.v='1'; const nv=a.parentElement; nv.scrollTo({left:Math.max(0,a.offsetLeft-nv.offsetLeft-6)}); } });
+}
+addEventListener('scroll',()=>requestAnimationFrame(estado),{passive:true});
+estado();
 }
 </script>
 </body>
