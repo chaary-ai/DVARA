@@ -775,5 +775,21 @@ document.addEventListener('click',ev=>{
  if(a.matches('.mais summary')) return marcar('ver_mais');
 },{passive:true});
 </script>
+<script>
+// Âncoras internas rolam a página sem gravar o "#" no endereço. Assim, quem compartilha o link
+// depois de tocar em "Continuar lendo" ou num atalho manda a página do começo, e não do meio.
+(function(){
+  var limpar=function(){ if(location.hash) history.replaceState(null,'',location.pathname+location.search); };
+  document.addEventListener('click',function(e){
+    var a=e.target.closest && e.target.closest('a[href^="#"]'); if(!a) return;
+    var id=a.getAttribute('href').slice(1), alvo=id?document.getElementById(id):null;
+    e.preventDefault();
+    if(alvo) alvo.scrollIntoView({block:'start'}); else window.scrollTo(0,0);
+    limpar();
+  });
+  // Links que já circularam com um marcador do meio do texto abrem no começo da página.
+  if(/^#(teste-segue)$/.test(location.hash)){ limpar(); window.scrollTo(0,0); }
+})();
+</script>
 </body>
 </html>
