@@ -10,11 +10,11 @@ Percorre TODAS as combinações de respostas das 6 perguntas de escolha
 
 Como rodar:  python3 tests/testar_combinacoes.py
 Limitação conhecida: a regra de pontuação está reescrita aqui em Python.
-Se a função calc() do index.html mudar, este teste precisa mudar junto.
+Se a função calc() do mapeamento.html mudar, este teste precisa mudar junto.
 """
 import collections, itertools, json, pathlib, re, sys
 
-HTML = pathlib.Path(__file__).resolve().parent.parent / "index.html"
+HTML = pathlib.Path(__file__).resolve().parent.parent / "mapeamento.html"
 D = json.loads(re.search(r"const D = (\{.*?\});\n", HTML.read_text(encoding="utf-8"), re.S).group(1))
 ORDEM = ["M", "CF", "B", "V", "C"]
 NOMES = dict(M="Merecimento", CF="Conforto", B="Busca", V="Vítima", C="Controle")

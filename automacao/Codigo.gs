@@ -28,7 +28,7 @@ const FUSO = 'America/Sao_Paulo';
 const PLANILHA_ID = '1mfjpQeJc7Ups1gChC6-SFkMr9QYvu3PmGBIlqY7YkBo'; // planilha DVÄRA · Mapeamentos
 const WHATS_CHARLOTTE = '5519989278989';
 const ENDERECO = 'R. Hilário Magro Junior, 113, Bosque, Campinas';
-const SITE_URL = 'https://dvara.com.br'; // endereço oficial do Mapeamento
+const SITE_URL = 'https://dvara.com.br'; // endereço oficial do site (Mapeamento em /mapeamento)
 const COR_BOTAO = '#8b1e1e';
 const WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbzCNlmo9rC4Qy0Neo0WJUIsSS93OVcimLUQHcigZYUzyXv0sIy-DbvMH3JFd31x2_KB/exec'; // o endereço deste próprio script
 const SEGUIMENTO_DESDE = new Date('2026-12-22T03:00:00Z'); // só Mapeamentos a partir de 22/12/2026
@@ -263,7 +263,7 @@ function enviarLeitura_(d) {
     '<p>Como prometido, aqui está a sua leitura do Mapeamento Visceral.</p>' +
     '<div style="border-left:3px solid ' + COR_BOTAO + ';padding-left:16px;margin:24px 0">' + corpo + '</div>' +
     '<p>Quando quiser dar o próximo passo, a Sessão Panorama é onde a gente olha pra isso junto. Eu já li as suas respostas, então você não começa do zero.</p>' +
-    '<p><a href="' + SITE_URL + '/?agendar" style="background:' + COR_BOTAO + ';color:#fff;padding:14px 22px;text-decoration:none;display:inline-block;font-weight:bold;letter-spacing:.06em">AGENDAR A SESSÃO PANORAMA</a></p>' +
+    '<p><a href="' + SITE_URL + '/mapeamento?agendar" style="background:' + COR_BOTAO + ';color:#fff;padding:14px 22px;text-decoration:none;display:inline-block;font-weight:bold;letter-spacing:.06em">AGENDAR A SESSÃO PANORAMA</a></p>' +
     '<p>Se ficou alguma dúvida antes de agendar, me chama no WhatsApp.</p>' +
     '<p><a href="https://wa.me/' + WHATS_CHARLOTTE + '?text=' + encodeURIComponent('Olá, Charlotte. Fiz o Mapeamento Visceral e fiquei com uma dúvida.') + '" style="border:2px solid ' + COR_BOTAO + ';color:' + COR_BOTAO + ';padding:12px 20px;text-decoration:none;display:inline-block;font-weight:bold;letter-spacing:.06em">FALAR COM A CHARLOTTE</a></p>' +
     '<p>Charlotte · DVÄRA</p></div>';
@@ -688,7 +688,7 @@ function avisarClienteLiberada_(x) {
     '<p>Oi, ' + esc_(primeiro) + '.</p>' +
     '<p>Como o pagamento não foi concluído, o horário de ' + dia + ' às ' + hora + ' voltou pra agenda.</p>' +
     '<p>Se você ainda quiser fazer a Panorama, é só escolher um novo horário.</p>' +
-    botaoVermelho_('ESCOLHER UM NOVO HORÁRIO', SITE_URL + '/?agendar') +
+    botaoVermelho_('ESCOLHER UM NOVO HORÁRIO', SITE_URL + '/mapeamento?agendar') +
     '<p>E se aconteceu alguma coisa no meio do caminho, me chama no <a href="https://wa.me/' + WHATS_CHARLOTTE + '">WhatsApp</a>.</p>' +
     '<p>Charlotte · DVÄRA</p></div>';
   MailApp.sendEmail({ to: x.email, subject: 'O seu horário de ' + dia + ' voltou pra agenda', htmlBody: html,
@@ -865,8 +865,8 @@ function enviarSeguimentos_() {
 
 function enviarSeguimento_(x, qual) {
   const primeiro = String(x.nome || '').split(' ')[0];
-  const botao = '<p><a href="' + SITE_URL + '/?agendar" style="background:' + COR_BOTAO + ';color:#fff;padding:14px 22px;text-decoration:none;display:inline-block;font-weight:bold;letter-spacing:.06em">AGENDAR A SESSÃO PANORAMA</a></p>';
-  const botaoCupom = '<p><a href="' + SITE_URL + '/?agendar&c=eumeescolho" style="background:' + COR_BOTAO + ';color:#fff;padding:14px 22px;text-decoration:none;display:inline-block;font-weight:bold;letter-spacing:.06em">AGENDAR COM A CONDIÇÃO DE R$ 177</a></p>';
+  const botao = '<p><a href="' + SITE_URL + '/mapeamento?agendar" style="background:' + COR_BOTAO + ';color:#fff;padding:14px 22px;text-decoration:none;display:inline-block;font-weight:bold;letter-spacing:.06em">AGENDAR A SESSÃO PANORAMA</a></p>';
+  const botaoCupom = '<p><a href="' + SITE_URL + '/mapeamento?agendar&c=eumeescolho" style="background:' + COR_BOTAO + ';color:#fff;padding:14px 22px;text-decoration:none;display:inline-block;font-weight:bold;letter-spacing:.06em">AGENDAR COM A CONDIÇÃO DE R$ 177</a></p>';
   const whats = '<p>Se ficou alguma dúvida, me chama no <a href="https://wa.me/' + WHATS_CHARLOTTE + '?text=' +
     encodeURIComponent('Olá, Charlotte. Fiz o Mapeamento Visceral e fiquei com uma dúvida.') + '">WhatsApp</a>.</p>';
   const sair = '<p style="font-size:13px;color:#777">Se não quiser receber mais e-mails como este, <a href="' + linkSair_(x.email) + '" style="color:#777">toque aqui</a>.</p>';
