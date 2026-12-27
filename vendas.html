@@ -602,11 +602,14 @@ const topoP = (()=>{
  function mexer(ev){
   if(reduz) return;
   const agora=performance.now();
-  if(ev.type==='pointermove' && (agora-redim<700 || (ev.clientX===ux && ev.clientY===uy))){ ux=ev.clientX; uy=ev.clientY; return; }
+  if(ev.type==='pointermove' && ev.pointerType==='mouse' && (agora-redim<700 || (ev.clientX===ux && ev.clientY===uy))){ ux=ev.clientX; uy=ev.clientY; return; }
   ux=ev.clientX; uy=ev.clientY;
   toque={x:ev.clientX,y:ev.clientY,t:agora}; ultimoToque=agora; acordar();
  }
  box.addEventListener('pointermove',mexer); box.addEventListener('pointerdown',mexer);
+ // no celular: o dedo arrastando por cima da foto também solta a poeira, mesmo enquanto a página rola
+ function dedo(ev){ if(reduz) return; const t=ev.touches[0]; if(!t) return; const agora=performance.now(); toque={x:t.clientX,y:t.clientY,t:agora}; ultimoToque=agora; acordar(); }
+ box.addEventListener('touchstart',dedo,{passive:true}); box.addEventListener('touchmove',dedo,{passive:true});
  addEventListener('resize',()=>{ redim=performance.now(); medir(); });
  medir();
  return { definir(v){ p=v; if(v>0) acordar(); } };
