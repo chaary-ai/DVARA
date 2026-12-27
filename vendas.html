@@ -621,9 +621,8 @@ const topoP = (()=>{
  for(let i=0;i<n;i++){
   hx[i]=d[i*3]/GT; hy[i]=d[i*3+1]/GT; const br=d[i*3+2]/255;
   dx[i]=(Math.random()-.5); pl[i]= i%15===0 ? 1 : 0; px[i]=Math.random(); py[i]=Math.random(); cai[i]=.35+Math.random()*.75; fs[i]=Math.random()*6.283;
-  // a maioria dos grãos acesa em vinho, azul noite e verde musgo; o resto em luz clara
-  const tom = Math.random()<.62 ? 1+Math.floor(Math.random()*3) : 0;
-  grupo[tom*5+Math.min(4,Math.floor(Math.max(br,tom?.35:0)*5))].push(i);
+  const tom = br>.2 && br<.75 && Math.random()<.16 ? 1+Math.floor(Math.random()*3) : 0;
+  grupo[tom*5+Math.min(4,Math.floor(br*5))].push(i);
  }
  const cores=grupo.map((_,k)=>{const t=TONS[Math.floor(k/5)],a=[.14,.28,.46,.66,.88][k%5];return `rgba(${t},${a})`;});
  let dpr=1, W=0, H=0, rodando=false, toque=null, ultimoToque=-9e9, p=0, snap=true, ag=0; const img=box.querySelector('img');
