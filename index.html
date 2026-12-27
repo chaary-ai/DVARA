@@ -792,5 +792,21 @@ document.addEventListener('click',ev=>{
   if(/^#(teste-segue)$/.test(location.hash)){ limpar(); window.scrollTo(0,0); }
 })();
 </script>
+<script>
+// Centraliza a geometria do final entre o botão e o logo do rodapé, em qualquer tamanho de tela.
+(function(){
+  var g=document.querySelector('.geo'); if(!g) return;
+  var btn=g.previousElementSibling, logo=document.querySelector('footer img');
+  function centrar(){
+    if(!btn||!logo) return;
+    var r=g.getBoundingClientRect(), meio=(btn.getBoundingClientRect().bottom+logo.getBoundingClientRect().top)/2;
+    var atual=parseFloat(g.style.top)||33;
+    g.style.top=(atual+meio-(r.top+r.height/2)).toFixed(1)+'px';
+  }
+  window.addEventListener('load',centrar); window.addEventListener('resize',centrar);
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(centrar);
+  if(logo&&!logo.complete) logo.addEventListener('load',centrar);
+})();
+</script>
 </body>
 </html>
