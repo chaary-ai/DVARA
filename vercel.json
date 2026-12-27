@@ -1,6 +1,6 @@
 {
   "framework": null,
-  "buildCommand": "mkdir -p dist && cp *.html dist/ && cp -r assets dist/",
+  "buildCommand": "mkdir -p dist && cp *.html favicon.ico dist/ && cp -r assets dist/",
   "outputDirectory": "dist",
   "redirects": [
     {
