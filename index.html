@@ -132,7 +132,7 @@ h1{text-shadow:0 2px 24px rgba(0,0,0,.55)}
 /* Barra de atalhos e botão fixo, que aparecem depois do topo */
 #atalhos{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;gap:18px;padding:0 max(5vw,16px);padding-top:env(safe-area-inset-top);height:calc(50px + env(safe-area-inset-top));background:rgba(0,0,0,.82);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid rgba(167,169,172,.15);transform:translateY(-110%);transition:transform .45s ease}
 #atalhos.on{transform:none}
-#atalhos>a:first-child{flex:none;display:flex}
+#atalhos>a:first-child{flex:none;display:flex;align-items:center;align-self:stretch;padding:0 12px;margin:0 -12px}
 #atalhos img{height:15px;width:auto}
 #atalhos nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
 #atalhos nav::-webkit-scrollbar{display:none}
@@ -262,7 +262,6 @@ a.discreto{text-decoration:underline;text-decoration-color:rgba(167,169,172,.55)
 .final-txt .btn{margin-top:.8em}
 footer{max-width:1180px;margin:0 auto;padding:clamp(64px,12vh,120px) max(6vw,22px) calc(110px + env(safe-area-inset-bottom));text-align:center;color:#8d8f93}
 footer img{height:22px;width:auto;opacity:.8}
-footer a[aria-label="Voltar ao topo"]{display:inline-block;padding:11px 12px;margin:-11px -12px}
 footer p{margin:.8em 0 0}
 footer .peq{font-size:.85rem}
 /* crédito da Charkali: menor e mais apagado que o resto do rodapé */
