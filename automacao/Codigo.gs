@@ -34,6 +34,8 @@ const WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbzCNlmo9rC4Qy0Neo0WJ
 const SEGUIMENTO_DESDE = new Date('2026-12-22T03:00:00Z'); // só Mapeamentos a partir de 22/12/2026
 // Reserva sem pagamento: quem escolheu horário no Calendly e não pagou.
 const RESERVA_DESDE = new Date('2026-12-22T06:00:00Z');   // só reservas feitas a partir de 22/12/2026, 3h
+const DEPOIMENTO_ATIVO = false;   // liga o pedido de depoimento depois da sessão (só pra quem topou na ficha)
+const DEPOIMENTO_DIAS = 3;        // quantos dias depois da sessão o pedido sai
 const LEMBRAR_RESERVA_HORAS = 2;    // lembrete pra pessoa, X horas depois de reservar
 const LIBERAR_RESERVA_HORAS = 24;
 const MAX_REMARCACOES = 2; // depois disso, a pessoa fala com a Charlotte   // libera o horário, X horas depois de reservar
@@ -48,7 +50,7 @@ const CAB_ANA = ['Data', 'Nome', 'E-mail', 'WhatsApp', 'Nascimento', 'Cidade', '
 const CAB_SAIR = ['Data', 'E-mail'];
 const CAB_FUN = ['Dia', 'Etapa', 'Pessoas'];
 const CAB_RES = ['Reservado em', 'Evento', 'Nome', 'E-mail', 'Início', 'Valor', 'Lembrete em', 'Liberar em', 'Lembrete enviado', 'Situação'];
-const CAB_PAG = ['Data', 'Transação', 'Produto', 'Nome', 'E-mail', 'WhatsApp', 'Status', 'Mapeamento encontrado', 'Agendamento', 'Início', 'Lembrete em', 'Lembrete enviado', 'Presença'];
+const CAB_PAG = ['Data', 'Transação', 'Produto', 'Nome', 'E-mail', 'WhatsApp', 'Status', 'Mapeamento encontrado', 'Agendamento', 'Início', 'Lembrete em', 'Lembrete enviado', 'Presença', 'Depoimento pedido'];
 
 function doPost(e) {
   const trava = LockService.getScriptLock();
@@ -288,6 +290,63 @@ function salvarAnamnese_(d) {
 }
 
 
+// ---------- Pedido de depoimento ----------
+// Só pra quem marcou na ficha que topa o pedido. Sai DEPOIMENTO_DIAS depois da sessão, uma vez só,
+// em horário comercial, e nunca pra quem faltou ou pediu pra sair da lista.
+function topouDepoimento_() {
+  const aba = aba_('Anamneses', CAB_ANA);
+  const n = aba.getLastRow();
+  const m = {};
+  if (n < 2) return m;
+  aba.getRange(2, 1, n - 1, CAB_ANA.length).getValues().forEach(function (l) {
+    const email = String(l[2] || '').trim().toLowerCase();
+    if (email) m[email] = /^sim/i.test(String(l[CAB_ANA.length - 1] || ''));
+  });
+  return m;
+}
+
+function pedirDepoimentos_() {
+  if (!DEPOIMENTO_ATIVO) return;
+  const agora = new Date();
+  const hora = Number(Utilities.formatDate(agora, FUSO, 'H'));
+  if (hora < 9 || hora >= 21) return;
+  const aba = aba_('Pagamentos', CAB_PAG);
+  const n = aba.getLastRow();
+  if (n < 2) return;
+  const linhas = aba.getRange(2, 1, n - 1, CAB_PAG.length).getValues();
+  const topou = topouDepoimento_(), sairam = descadastrados_();
+  const DIA = 24 * 60 * 60 * 1000, ja = {};
+  for (let i = 0; i < linhas.length; i++) {
+    const l = linhas[i], email = String(l[4] || '').trim().toLowerCase();
+    if (!email) continue;
+    if (l[13]) { ja[email] = true; continue; }
+    const inicio = l[9] instanceof Date ? l[9] : new Date(l[9]);
+    if (isNaN(inicio)) continue;
+    const passou = agora - inicio;
+    if (passou < DEPOIMENTO_DIAS * DIA || passou > (DEPOIMENTO_DIAS + 7) * DIA) continue; // janela de uma semana: não pede pra sessões antigas
+    if (/faltou/i.test(String(l[12] || ''))) { aba.getRange(i + 2, 14).setValue('não: faltou'); continue; }
+    if (!topou[email]) continue;
+    if (sairam[email] || ja[email]) { aba.getRange(i + 2, 14).setValue(ja[email] ? 'não: já pedido antes' : 'não: saiu da lista'); continue; }
+    if (!podeVender_()) break;
+    enviarPedidoDepoimento_({ nome: l[3], email: email, sessao: nomeSessao_(l[2]) });
+    aba.getRange(i + 2, 14).setValue(formatar_(agora, 'dd/MM/yyyy HH:mm'));
+    ja[email] = true;
+  }
+}
+
+function enviarPedidoDepoimento_(x) {
+  const primeiro = String(x.nome || '').split(' ')[0];
+  const whats = 'https://wa.me/' + WHATS_CHARLOTTE + '?text=' + encodeURIComponent('Olá, Charlotte. Quero te contar como estou depois da sessão.');
+  const html = '<div style="max-width:600px;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.6;color:#1a1a1a">' +
+    '<p>Oi, ' + esc_(primeiro) + '.</p>' +
+    '<p>Faz alguns dias da nossa ' + esc_(x.sessao) + '. Nos dias seguintes, muita coisa ainda está se assentando, e eu gosto de saber como isso chegou na sua vida.</p>' +
+    '<p>Na sua ficha, você topou que eu te pedisse um depoimento. Se fizer sentido pra você, me conta em poucas linhas o que ficou com você desde a sessão. Pode ser respondendo este e-mail ou pelo <a href="' + whats + '">WhatsApp</a>.</p>' +
+    '<p>Você decide como ele aparece: com o seu nome, só com as iniciais ou sem identificação. Nada é publicado sem você aprovar o texto final.</p>' +
+    '<p>Se não quiser escrever, tudo bem. Esse pedido não se repete.</p>' +
+    '<p>Charlotte · DVÄRA</p></div>';
+  MailApp.sendEmail({ to: x.email, subject: 'Como você está depois da sessão?', htmlBody: html, name: 'Charlotte · DVÄRA', replyTo: EMAIL_AVISO });
+}
+
 // ---------- Ticto ----------
 
 function tratarTicto_(d) {
@@ -435,6 +494,7 @@ function instalarLembretes() {
 
 function enviarLembretes() {
   try { enviarSeguimentos_(); } catch (e) { console.error(e); }
+  try { pedirDepoimentos_(); } catch (e) { console.error(e); }
   try { verificarReservas_(); } catch (e) { console.error(e); }
   try { relatorioDiario_(); } catch (e) { console.error(e); }
   try { limpezaMensal_(); } catch (e) { console.error(e); }
