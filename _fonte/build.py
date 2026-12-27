@@ -8,8 +8,8 @@ src = root / '_fonte'
 CONTACT = re.search(r'mailto:([^)?\s]+)', (src / 'privacidade.md').read_text()).group(1)
 
 # Geometria do símbolo (viewBox 0 0 200 200): triângulo + espiral num traço só
-TRI = 'M100 28 L174 156 L26 156 Z'
-SPI = ('M100 28.5 L100 71.646 A33 33 0 0 1 126.5 104 A26.5 26.5 0 0 1 73.5 104 '
+TRI = 'M100 156 L26 156 L100 28 L174 156 Z'
+SPI = ('M100 29.5 L100 71.646 A33 33 0 0 1 126.5 104 A26.5 26.5 0 0 1 73.5 104 '
        'A20 20 0 0 1 113.5 104 A13.5 13.5 0 0 1 86.5 104 A7 7 0 0 1 100.5 104')
 
 
@@ -21,20 +21,7 @@ def mark(sw=7, cls='', label=True):
 
 
 # Desenho grande da página inicial: o símbolo com as linhas de construção (régua e compasso)
-HERO_MARK = f'''<svg class="draw" viewBox="-40 -10 280 210" role="img" aria-label="Símbolo da Charkali: um triângulo que desce e se enrola numa espiral, num traço só">
-<g class="guides" fill="none">
-  <line x1="100" y1="-10" x2="100" y2="200"/>
-  <line x1="-40" y1="104" x2="240" y2="104"/>
-  <line x1="-40" y1="156" x2="240" y2="156"/>
-  <line x1="111.5" y1="8" x2="185.5" y2="176"/>
-  <line x1="88.5" y1="8" x2="14.5" y2="176"/>
-  <circle cx="100" cy="113.33" r="85.33"/>
-  <circle cx="93.5" cy="104" r="33"/><circle cx="100" cy="104" r="26.5"/>
-  <circle cx="93.5" cy="104" r="20"/><circle cx="100" cy="104" r="13.5"/>
-  <circle cx="93.5" cy="104" r="7"/>
-  <circle class="pt" cx="93.5" cy="104" r="1.3"/><circle class="pt" cx="100" cy="104" r="1.3"/>
-  <circle class="pt" cx="100" cy="28" r="1.3"/><circle class="pt" cx="174" cy="156" r="1.3"/><circle class="pt" cx="26" cy="156" r="1.3"/>
-</g>
+HERO_MARK = f'''<svg class="draw" viewBox="12 14 176 156" role="img" aria-label="Símbolo da Charkali: um triângulo que desce e se enrola numa espiral, num traço só">
 <path class="stroke s1" pathLength="1" d="{TRI}" fill="none" stroke-width="4.2" stroke-linejoin="miter" stroke-miterlimit="10"/>
 <path class="stroke s2" pathLength="1" d="{SPI}" fill="none" stroke-width="4.2" stroke-linejoin="miter"/>
 </svg>'''
@@ -65,13 +52,10 @@ body.home{background:var(--grafite);color:var(--marfim)}
 .hero .contato{display:inline-block;margin-top:clamp(28px,4vw,48px);font-size:16px;color:var(--nevoa);text-decoration:none;
   border-bottom:1px solid var(--linha-escura);padding-bottom:6px;transition:color .2s,border-color .2s}
 .hero .contato:hover{color:var(--marfim);border-color:var(--marfim)}
-.hero .figura{justify-self:end;width:min(118%,820px);margin-right:clamp(-180px,-9vw,-40px);color:var(--marfim)}
+.hero .figura{justify-self:center;width:min(86%,520px);color:var(--marfim)}
 .draw{display:block;width:100%;height:auto;overflow:visible}
-.draw .guides line,.draw .guides circle{stroke:var(--marfim);stroke-opacity:.24;stroke-width:.35;stroke-dasharray:1.6 2.2}
-.draw .guides .pt{fill:var(--marfim);fill-opacity:.55;stroke:none}
 .draw .stroke{stroke:var(--marfim);stroke-dasharray:1;stroke-dashoffset:0}
 @media (prefers-reduced-motion:no-preference){
-  .draw .guides{opacity:0;animation:aparece 1.4s ease .1s forwards}
   .draw .s1{stroke-dashoffset:1;animation:traca 1.5s cubic-bezier(.65,0,.35,1) .5s forwards}
   .draw .s2{stroke-dashoffset:1;animation:traca 1.9s cubic-bezier(.45,0,.25,1) 1.95s forwards}
 }
@@ -122,7 +106,7 @@ body.home{background:var(--grafite);color:var(--marfim)}
 
 @media (max-width:860px){
   .hero{grid-template-columns:1fr;align-content:center;gap:8px;min-height:auto;padding-top:40px;padding-bottom:56px}
-  .hero .figura{order:-1;justify-self:center;width:min(92vw,520px);margin:0 -4vw 0 0}
+  .hero .figura{order:-1;justify-self:start;width:min(68vw,340px);margin:0 0 12px}
   .hero .id{padding-bottom:0}
   .rodape .in{grid-template-columns:1fr 1fr}
   .rodape .marca-col{grid-column:1/-1}
