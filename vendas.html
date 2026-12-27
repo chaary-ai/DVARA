@@ -173,8 +173,9 @@ a.discreto{text-decoration:underline;text-decoration-color:rgba(167,169,172,.55)
 @media (prefers-reduced-motion:reduce){.tq-r.in{animation:none}}
 #teste-segue{scroll-margin-top:90px}
 
-.ganhos{list-style:none;margin:0;padding:0;display:grid;gap:1px;background:rgba(167,169,172,.18);border:1px solid rgba(167,169,172,.18)}
-.ganhos li{background:#030303;padding:20px 22px}
+.ganhos{list-style:none;margin:0;padding:0;display:grid}
+.ganhos li{position:relative;padding:22px 4px}
+.ganhos li::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(167,169,172,.3),transparent)}
 .ganhos h3{font:700 1rem/1.3 var(--mono);color:var(--titulo);margin:0 0 .45em}
 .ganhos p{margin:0;font-size:.98rem}
 
@@ -193,7 +194,7 @@ a.discreto{text-decoration:underline;text-decoration-color:rgba(167,169,172,.55)
 
 /* Oferta */
 .portas{list-style:none;padding:0;margin:1.6em 0 0;display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
-.porta{display:flex;flex-direction:column;gap:12px;padding:24px;border:1px solid rgba(167,169,172,.25);background:rgba(255,255,255,.025)}
+.porta{display:flex;flex-direction:column;gap:12px;padding:24px;position:relative;isolation:isolate}
 .porta p{margin:0;flex:1;font-size:.98rem}
 .porta-t{text-decoration:none;display:grid;gap:4px}
 .porta-t span{font:700 1.08rem/1.25 var(--mono);color:var(--titulo)}
@@ -207,7 +208,9 @@ a.discreto{text-decoration:underline;text-decoration-color:rgba(167,169,172,.55)
 .meta{color:var(--prata);font-size:.95rem;margin:0 0 1.2em}
 .meta a{color:var(--prata)}
 .procs{display:grid;gap:14px;margin:1.6em 0 0;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));align-items:start}
-.proc{padding:26px;border:1px solid rgba(167,169,172,.25);background:rgba(255,255,255,.025);scroll-margin-top:70px}
+.proc{padding:26px;position:relative;isolation:isolate;scroll-margin-top:70px}
+/* cards sem moldura: uma linha fina em cima que some nas pontas e um brilho leve atrás do texto */
+.porta::before,.proc::before{content:"";position:absolute;inset:0 -8px;z-index:-1;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(167,169,172,.35),transparent) top/100% 1px no-repeat,radial-gradient(ellipse 75% 70% at 50% 40%,rgba(255,255,255,.055),transparent 75%)}
 .proc h4{font:700 1.15rem/1.25 var(--mono);color:var(--titulo);margin:0 0 .25em}
 .proc p{font-size:.98rem}
 .proc .btn{margin-top:1em;width:100%;font-size:.78rem}
