@@ -180,11 +180,12 @@ a.discreto{text-decoration:underline;text-decoration-color:rgba(167,169,172,.55)
 .ganhos p{margin:0;font-size:.98rem}
 
 /* Quem conduz */
-#conduz{max-width:1180px;margin:0 auto;padding:clamp(72px,14vh,160px) max(6vw,22px) 0;display:grid;gap:clamp(22px,4vw,64px)}
-.foto{position:relative;width:min(86vw,520px);aspect-ratio:1;margin:0 auto;-webkit-mask-image:radial-gradient(ellipse 72% 82% at 50% 38%,#000 62%,transparent);mask-image:radial-gradient(ellipse 72% 82% at 50% 38%,#000 62%,transparent)}
+#conduz{overflow-x:clip;max-width:1180px;margin:0 auto;padding:clamp(72px,14vh,160px) max(6vw,22px) 0;display:grid;gap:clamp(22px,4vw,64px)}
+.foto{position:relative;width:min(86vw,520px);aspect-ratio:1;margin:0 auto}
 .foto img,.foto canvas{position:absolute;inset:0;width:100%;height:100%}
-.foto img{object-fit:cover;opacity:0;transition:opacity 1.4s}
-.foto canvas{transition:opacity 1.4s}
+.foto img{object-fit:cover;opacity:0;transition:opacity 1.4s;-webkit-mask-image:radial-gradient(ellipse 72% 82% at 50% 38%,#000 62%,transparent);mask-image:radial-gradient(ellipse 72% 82% at 50% 38%,#000 62%,transparent)}
+/* a tela da poeira passa da foto pra cima e pros lados: é de lá que os grãos vêm */
+.foto canvas{inset:auto;left:-30%;top:-130%;width:160%;height:240%;pointer-events:none;transition:opacity 1.4s}
 .foto.inteira img{opacity:1}.foto.inteira canvas{opacity:0}
 .assina{color:var(--prata);margin:-.4em 0 1.6em;font-size:.95rem}
 .bio{max-width:38em}
@@ -520,45 +521,64 @@ function ler(b64,max){
  return a;
 }
 function poeira(cv, dados, modo, aoInteirar){
+ // Retrato de Quem conduz: a poeira vem de cima, de onde a pessoa acabou de ler, e é puxada pra foto como por um ímã
  const cx = cv.getContext('2d');
  const n = dados.length/3;
- const hx=new Float32Array(n),hy=new Float32Array(n),x=new Float32Array(n),y=new Float32Array(n),vx=new Float32Array(n),vy=new Float32Array(n),dx=new Float32Array(n),dy=new Float32Array(n),fs=new Float32Array(n);
+ const hx=new Float32Array(n),hy=new Float32Array(n),x=new Float32Array(n),y=new Float32Array(n),vx=new Float32Array(n),vy=new Float32Array(n),fs=new Float32Array(n);
+ const sx=new Float32Array(n),sy=new Float32Array(n),z=new Float32Array(n),cu=new Float32Array(n),st=new Float32Array(n),su=new Float32Array(n);
  const grupo=[]; for(let i=0;i<TONS.length*5;i++) grupo.push([]);
  for(let i=0;i<n;i++){
-  hx[i]=dados[i*3]/G; hy[i]=dados[i*3+1]/G; const b=dados[i*3+2]/255;
-  dx[i]=(Math.random()-.5)*1.1; dy[i]=(modo==='junta'?-1:1)*(.25+Math.random()*1.5); fs[i]=Math.random()*6.283;
+  hx[i]=dados[i*3]/G; hy[i]=dados[i*3+1]/G;
+  // a mesma borda esfumada da foto, já embutida no brilho de cada grão
+  const ex=(hx[i]-.5)/.72, ey=(hy[i]-.38)/.82, w=Math.max(0,Math.min(1,(1-Math.sqrt(ex*ex+ey*ey))/.38));
+  const b=dados[i*3+2]/255*w;
+  fs[i]=Math.random()*6.283;
+  // ponto de partida: espalhado acima da foto, um pouco pros lados
+  sx[i]=.5+(Math.random()-.5)*1.5; sy[i]=-1.25+Math.random()*.95;
+  z[i]=Math.random(); cu[i]=(Math.random()-.5)*.9; st[i]=Math.random()*.35;
+  if(w<.04) continue;
   const tom = b>.2 && b<.75 && Math.random()<.16 ? 1+Math.floor(Math.random()*3) : 0;
   grupo[tom*5+Math.min(4,Math.floor(b*5))].push(i);
  }
  const cores = grupo.map((_,k)=>{const t=TONS[Math.floor(k/5)], a=[.14,.28,.46,.66,.88][k%5]; return `rgba(${t},${a})`;});
- let L=0, dpr=1, esp=0, toque=null, ativo=false, p=modo==='junta'?1:1, alvoP=modo==='junta'?1:0, nasceu=performance.now();
+ let L=0, W=0, H=0, OX=0, OY=0, dpr=1, esp=0, toque=null, ativo=false, p=1, alvoP=1;
  function medir(){
   const r=cv.getBoundingClientRect(); dpr=Math.min(devicePixelRatio||1,1.5);
-  L=r.width; cv.width=Math.round(L*dpr); cv.height=Math.round(L*dpr);
+  W=r.width; H=r.height; L=W/1.6; OX=L*.3; OY=L*1.3;
+  cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr);
   esp=Math.max(.9,L/G*.95);
-  for(let i=0;i<n;i++){ if(!ativo){x[i]=hx[i]*L; y[i]=hy[i]*L;} }
+  for(let i=0;i<n;i++){ if(!ativo){x[i]=OX+hx[i]*L; y[i]=OY+hy[i]*L;} }
   if(reduz) quadro(performance.now());
  }
  function quadro(t){
-  cx.setTransform(dpr,0,0,dpr,0,0); cx.clearRect(0,0,L,L);
-  // integração inicial no topo: o rosto se forma da poeira ao abrir
-  let pi=0; if(modo==='desfaz' && !reduz){ const k=Math.min(1,(t-nasceu)/2200); pi=Math.pow(1-k,3); }
-  p += (alvoP-p)*.08;
-  const q = reduz ? 0 : Math.max(p,pi), e=q*q, S=L*.95;
+  cx.setTransform(dpr,0,0,dpr,0,0); cx.clearRect(0,0,W,H);
+  // formar é mais lento que desfazer: mesmo rolando rápido, dá pra ver os grãos sendo puxados
+  p += (alvoP-p)*(alvoP<p ? .028 : .06);
+  const q = reduz ? 0 : p;
   const R=L*.16, R2=R*R;
   for(let i=0;i<n;i++){
-   let tx=hx[i]*L+dx[i]*e*S, ty=hy[i]*L+dy[i]*e*S;
-   if(!reduz){ tx+=Math.sin(t*.0011+fs[i])*.35; ty+=Math.cos(t*.0009+fs[i])*.35; }
+   const li=Math.max(0,Math.min(1,(1-q)*1.35-st[i])), u=1-li;
+   const g=Math.pow(u,.62);                       // longe anda devagar, perto acelera: efeito ímã
+   const h0x=OX+hx[i]*L, h0y=OY+hy[i]*L, ax0=OX+sx[i]*L-h0x, ay0=OY+sy[i]*L-h0y;
+   const curva=Math.sin(Math.PI*u)*cu[i]*.35;     // caminho em curva, em vez de linha reta
+   let tx=h0x+ax0*g-ay0*curva, ty=h0y+ay0*g+ax0*curva;
+   su[i]=u;
+   if(!reduz){ tx+=Math.sin(t*.0011+fs[i])*(.35+u*6); ty+=Math.cos(t*.0009+fs[i])*(.35+u*6); }
    if(toque && !reduz){
-    const ax=x[i]-toque.x, ay=y[i]-toque.y, d2=ax*ax+ay*ay;
-    if(d2<R2){ const f=(1-d2/R2)*2.6/Math.sqrt(d2+1); vx[i]+=ax*f; vy[i]+=ay*f; }
+    const bx=x[i]-toque.x, by=y[i]-toque.y, d2=bx*bx+by*by;
+    if(d2<R2){ const f=(1-d2/R2)*2.6/Math.sqrt(d2+1); vx[i]+=bx*f; vy[i]+=by*f; }
    }
    vx[i]=(vx[i]+(tx-x[i])*.055)*.84; vy[i]=(vy[i]+(ty-y[i])*.055)*.84;
    x[i]+=vx[i]; y[i]+=vy[i];
   }
-  const alfa = 1-q*.85;
-  cx.globalAlpha=alfa;
-  for(let k=0;k<grupo.length;k++){ const g=grupo[k]; if(!g.length) continue; cx.fillStyle=cores[k]; for(const i of g) cx.fillRect(x[i],y[i],esp,esp); }
+  // os grãos aparecem quando o puxão começa e ganham brilho ao chegar
+  // longe ainda são quase transparentes (não brigam com o texto); perto da foto ganham brilho
+  const base=Math.min(1,(1-q)*1.6), faixas=[[0,.3,1],[.3,.6,.42],[.6,1.01,.16]];
+  for(const [u0,u1,fa] of faixas){
+   cx.globalAlpha=base*fa;
+   for(let k=0;k<grupo.length;k++){ const gr=grupo[k]; if(!gr.length) continue; cx.fillStyle=cores[k];
+    for(const i of gr){ const u=su[i]; if(u<u0||u>=u1) continue; const sz=esp*(1+z[i]*u*1.3); cx.fillRect(x[i]-sz/2+esp/2,y[i]-sz/2+esp/2,sz,sz); } }
+  }
   cx.globalAlpha=1;
   if(toque && t-toque.t>220) toque=null;
   if(aoInteirar) aoInteirar(q);
@@ -668,7 +688,7 @@ function rolar(){
  marca.style.setProperty('--p',(p*100)+'%');
  topoP.definir(Math.max(0,Math.min(1,scrollY/(innerHeight*1.7))));
  const r=foto.getBoundingClientRect();
- b.definir(Math.max(0,Math.min(1,(r.top-innerHeight*.38)/(innerHeight*.5))));
+ b.definir(Math.max(0,Math.min(1,(r.top-innerHeight*.30)/(innerHeight*.85))));
 }
 addEventListener('scroll',()=>{ if(!pend){pend=true;requestAnimationFrame(rolar);} },{passive:true});
 rolar();
