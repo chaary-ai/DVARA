@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DVÄRA · Medicina Viva</title>
+<meta name="claude:search" content="Página de vendas do DVÄRA, projeto de transmutação de consciência. Abre com um aquário de vidro vazio desenhado em linhas de prata, onde uma luz em vinho, azul noite e verde musgo nasce de dentro e responde ao toque. Fundo preto, texto claro e um convite para fazer o Mapeamento Visceral gratuito.">
+<meta name="description" content="Você faz o trabalho, sente abrir, sai mais forte. Dias depois, o automático volta. O DVÄRA trabalha na camada onde o padrão foi gravado.">
+<style>
+@font-face{font-family:'Intel One Mono';src:url(assets/fonts/intel-one-mono-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Intel One Mono';src:url(assets/fonts/intel-one-mono-latin-700-normal.woff2) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'Inter';src:url(assets/fonts/inter-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Inter';src:url(assets/fonts/inter-latin-500-normal.woff2) format('woff2');font-weight:500;font-display:swap}
+/* Paleta oficial DVÄRA: preto, consciência, mineral, kali, prata, branco. A luz do aquário usa versões acesas das três cores. */
+:root{color-scheme:dark;--preto:#000;--consc:#0b1d3a;--mineral:#043927;--kali:#280b0b;--prata:#a7a9ac;--branco:#fff;--texto:#e6e6e8;--mono:'Intel One Mono',ui-monospace,Menlo,monospace;--sans:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--preto);color:var(--texto);font:18px/1.65 var(--sans);overflow-x:clip}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--branco);outline-offset:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+/* Luz que desce com a leitura (fixa atrás de tudo) e linha de profundidade */
+#fundo{position:fixed;inset:0;z-index:0;pointer-events:none;background:
+ radial-gradient(60vmax 50vmax at 70% var(--y,10%),rgba(42,86,184,.10),transparent 70%),
+ radial-gradient(55vmax 45vmax at 25% calc(var(--y,10%) + 18%),rgba(156,36,51,.09),transparent 70%),
+ radial-gradient(50vmax 40vmax at 60% calc(var(--y,10%) + 36%),rgba(18,122,85,.07),transparent 70%)}
+#prof{position:fixed;left:max(10px,env(safe-area-inset-left));top:18vh;bottom:18vh;width:1px;background:rgba(167,169,172,.18);z-index:3;pointer-events:none}
+#prof i{position:absolute;left:-2px;top:var(--p,0%);width:5px;height:5px;border-radius:50%;background:var(--branco);box-shadow:0 0 10px 2px rgba(190,200,230,.6)}
+main{position:relative;z-index:1}
+</style>
+<div id="fundo" aria-hidden="true"></div>
+<div id="prof" aria-hidden="true"><i></i></div>
+
+<main>
+
+<style>
+#topo{min-height:100svh;display:grid;grid-template-rows:auto 1fr;padding:max(18px,env(safe-area-inset-top)) max(6vw,22px) 28px}
+#topo header{display:flex;justify-content:center}
+#topo header img{height:22px;width:auto;opacity:.92}
+.heroi{display:grid;align-content:center;gap:clamp(14px,2.6vh,26px);max-width:1240px;width:100%;margin:0 auto}
+.aqua{position:relative;width:min(84vw,560px);aspect-ratio:300/240;max-height:36svh;margin:0 auto;touch-action:pan-y;cursor:crosshair}
+.aqua canvas,.aqua svg{position:absolute;inset:0;width:100%;height:100%}
+.aqua svg{overflow:visible}
+.aqua svg path{fill:none;stroke:var(--prata);stroke-width:1;vector-effect:non-scaling-stroke}
+.aqua .fundo-vidro{opacity:.28}.aqua .frente{opacity:.6}
+.aqua .reflexo{stroke:var(--branco);opacity:.14}
+@media (max-height:720px) and (max-width:600px){.aqua{max-height:27svh}.heroi{gap:12px}h1{font-size:1.4rem}.sub{font-size:.95rem;line-height:1.55}}
+h1{font:700 clamp(1.5rem,6.2vw,3.1rem)/1.12 var(--mono);letter-spacing:-.02em;color:var(--branco);margin:0;text-wrap:balance}
+h1 span{display:block;margin-top:.35em}
+.sub{margin:0;color:#c9cbce;font-size:clamp(1rem,2.4vw,1.15rem);max-width:36em}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:14px 26px;background:var(--branco);color:var(--preto);text-decoration:none;font:700 .92rem/1.2 var(--mono);letter-spacing:.04em;border-radius:2px;transition:box-shadow .4s,transform .2s;justify-self:start}
+.btn:hover{box-shadow:0 0 0 1px var(--branco),0 0 38px 4px rgba(120,150,230,.35)}
+.btn:active{transform:translateY(1px)}
+@media (max-width:600px){.btn{width:100%;font-size:.78rem;padding:14px 12px;letter-spacing:.02em;text-align:center}}
+.desce{justify-self:center;margin-top:6px;width:1px;height:38px;background:linear-gradient(var(--prata),transparent);animation:desce 2.6s ease-in-out infinite}
+@keyframes desce{0%,100%{opacity:.25;transform:scaleY(.6);transform-origin:top}50%{opacity:.8;transform:scaleY(1)}}
+@media (min-width:900px){
+ .heroi{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);column-gap:5vw;align-items:center}
+ .aqua{grid-column:2;grid-row:1/span 4;width:100%;max-height:70svh}
+ .heroi>*:not(.aqua){grid-column:1}
+ .desce{justify-self:start}
+}
+</style>
+<section id="topo">
+ <header><img src="assets/marca/logo-dvara-branco-720.png" alt="DVÄRA" width="720" height="185"></header>
+ <div class="heroi">
+  <div class="aqua" id="aqua" aria-hidden="true">
+   <canvas id="luz"></canvas>
+   <svg viewBox="0 0 300 240" preserveAspectRatio="xMidYMid meet">
+    <path class="fundo-vidro" d="M60 10H290V190M60 10V190H290"/>
+    <path class="fundo-vidro" d="M60 190L10 230"/>
+    <path class="frente" d="M10 50H240V230H10Z M10 50L60 10 M240 50L290 10 M240 230L290 190"/>
+    <path class="reflexo" d="M30 58L30 150 M38 58L38 96 M252 44L280 20"/>
+   </svg>
+  </div>
+  <h1>Você faz o trabalho, sente abrir, sai mais forte. <span>Dias depois, o automático volta.</span></h1>
+  <p class="sub">Terapia, cerimônia, retiro, oração, curso: práticas em que você faz o trabalho certo, sente o campo abrir, sai mais forte. Ainda assim, dias depois, o automático reassume. A mesma reação, o mesmo padrão, resultados semelhantes.</p>
+  <a class="btn" href="https://dvara.com.br">FAZER O MAPEAMENTO VISCERAL GRATUITO</a>
+  <span class="desce" aria-hidden="true"></span>
+ </div>
+</section>
+
+<style>
+.leitura{max-width:38em;margin:0 auto;padding:clamp(40px,9vh,96px) max(6vw,22px)}
+.leitura p{margin:0 0 1.2em}
+.leitura .abre{font:700 clamp(1.25rem,4.4vw,1.7rem)/1.3 var(--mono);color:var(--branco);letter-spacing:-.01em}
+.leitura .fecho{color:var(--branco);font-weight:500}
+.convite{margin:2.4em 0 0;padding:clamp(22px,4vw,34px);border:1px solid rgba(167,169,172,.28);background:linear-gradient(160deg,rgba(11,29,58,.55),rgba(4,57,39,.25) 60%,rgba(40,11,11,.35));border-radius:2px}
+.convite h2{margin:0 0 .6em;font:700 1rem/1.3 var(--mono);color:var(--prata);letter-spacing:.02em}
+.convite p{margin:0}
+.previa{margin:56px auto 0;max-width:38em;padding:0 max(6vw,22px) 120px;color:#8d8f93;font-size:14px}
+</style>
+<section class="leitura" id="metodo">
+ <p class="abre">Reconhece isso? A cena ou as pessoas mudam, e os acontecimentos se repetem.</p>
+ <p>Enquanto nada muda por dentro, o lado de fora reflete a mesma história em cenários e rostos diferentes.</p>
+ <p>A força nunca foi pouca, e os seus aprendizados e entendimentos também não. Eles se manifestam nos dias em que você consegue responder ou decidir com calma diante do que antes te tirava do sério. Nos outros dias, o que decide é a velocidade. O subconsciente reage primeiro, num tempo menor do que você leva pra perceber que já reagiu no automático.</p>
+ <p>É nessa camada densa, gravada muito antes de qualquer consciência sua, que o DVÄRA trabalha, pra que os dias em que você responde com calma deixem de ser exceção.</p>
+ <p class="fecho">Se você chegou até esta frase, alguma parte sua já sabe que o automático não devia mais decidir sozinho.</p>
+ <div class="convite">
+  <h2>Antes de seguir, um convite</h2>
+  <p>Esta página foi escrita pra já te ajudar, mesmo que você nunca agende nada. No caminho tem um exercício pra identificar onde um registro antigo opera em você, um teste pra saber se a sua vontade tem raiz própria e uma pergunta pra separar o que é padrão do que é consciência. Estão marcados. Lê até o fim: o que você procura pode estar justamente no parágrafo que você ia pular.</p>
+ </div>
+</section>
+<!--PREVIA-->
+
+</main>
+
+<script>
+{
+const reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const aqua = document.getElementById('aqua');
+const cv = document.getElementById('luz');
+const cx = cv.getContext('2d');
+// Contorno do vidro no mesmo sistema do SVG (300 x 240)
+const VID = [[10,50],[60,10],[290,10],[290,190],[240,230],[10,230]];
+const LUZES = [
+ {c:[156,36,51], x:120,y:150,r:95, ax:38,ay:22,s:.00011,f:0},
+ {c:[42,86,184], x:200,y:110,r:110,ax:30,ay:28,s:.00009,f:2},
+ {c:[18,122,85], x:150,y:190,r:85, ax:44,ay:16,s:.00013,f:4},
+ {c:[42,86,184], x:90, y:90, r:70, ax:24,ay:20,s:.00016,f:1},
+ {c:[156,36,51], x:230,y:170,r:65, ax:22,ay:26,s:.00014,f:3}
+];
+let W=0,H=0,esc=1,ox=0,oy=0,ondas=[],alvo=null,rodando=false,visivel=true;
+
+function medir(){
+ const r = aqua.getBoundingClientRect();
+ const dpr = Math.min(devicePixelRatio||1,1.5);
+ W = r.width; H = r.height;
+ cv.width = Math.round(W*dpr); cv.height = Math.round(H*dpr);
+ esc = Math.min(W/300,H/240); ox=(W-300*esc)/2; oy=(H-240*esc)/2;
+ cx.setTransform(dpr*esc,0,0,dpr*esc,dpr*ox,dpr*oy);
+ if(reduz) desenhar(0);
+}
+function clip(){cx.beginPath();VID.forEach(([x,y],i)=>i?cx.lineTo(x,y):cx.moveTo(x,y));cx.closePath();cx.clip();}
+function desenhar(t){
+ cx.save(); cx.clearRect(-50,-50,400,340); clip();
+ cx.globalCompositeOperation='lighter';
+ const resp = reduz ? 1 : .72 + .28*Math.sin(t*2*Math.PI/10000); // respiração calma, ciclo de 10 s
+ for(const L of LUZES){
+  let x = L.x + (reduz?0:Math.sin(t*L.s*6.28+L.f)*L.ax), y = L.y + (reduz?0:Math.cos(t*L.s*4.6+L.f)*L.ay);
+  if(alvo){const k=Math.max(0,1-(t-alvo.t)/2200)*.55; x+= (alvo.x-x)*k; y+=(alvo.y-y)*k;}
+  const g = cx.createRadialGradient(x,y,0,x,y,L.r);
+  const a = .5*resp;
+  g.addColorStop(0,`rgba(${L.c},${a})`); g.addColorStop(.45,`rgba(${L.c},${a*.45})`); g.addColorStop(1,`rgba(${L.c},0)`);
+  cx.fillStyle=g; cx.fillRect(x-L.r,y-L.r,L.r*2,L.r*2);
+ }
+ cx.globalCompositeOperation='source-over';
+ ondas = ondas.filter(o=>t-o.t<2600);
+ for(const o of ondas){ // onda e o eco que vem logo depois
+  for(const d of [0,320]){
+   const p=(t-o.t-d)/2200; if(p<0||p>1) continue;
+   cx.beginPath(); cx.arc(o.x,o.y,8+p*150,0,6.2832);
+   cx.strokeStyle=`rgba(205,214,236,${.42*(1-p)*(d?.55:1)})`; cx.lineWidth=(1.6*(1-p)+.3)/esc*1.2; cx.stroke();
+  }
+ }
+ cx.restore();
+}
+function laco(t){ if(!visivel){rodando=false;return;} desenhar(t); requestAnimationFrame(laco); }
+function iniciar(){ if(reduz||rodando) return; rodando=true; requestAnimationFrame(laco); }
+function tocar(e){
+ const r = aqua.getBoundingClientRect();
+ let x=(e.clientX-r.left-ox)/esc, y=(e.clientY-r.top-oy)/esc;
+ x=Math.max(20,Math.min(280,x)); y=Math.max(30,Math.min(220,y));
+ const t=performance.now();
+ if(reduz) return;
+ if(!ondas.length || t-ondas[ondas.length-1].t>260) ondas.push({x,y,t});
+ alvo={x,y,t};
+}
+aqua.addEventListener('pointerdown',tocar);
+aqua.addEventListener('pointermove',e=>{ if(e.pointerType==='mouse') { const t=performance.now(); if(!alvo||t-alvo.t>140) tocar(e);} });
+const ro = new ResizeObserver(medir); ro.observe(aqua);
+const io = new IntersectionObserver(([en])=>{ visivel=en.isIntersecting; if(visivel) iniciar(); }); io.observe(aqua);
+medir(); iniciar();
+// Uma onda sozinha no começo, pra mostrar que a luz responde
+if(!reduz) setTimeout(()=>{ const t=performance.now(); ondas.push({x:150,y:140,t}); alvo={x:150,y:140,t}; },1400);
+
+// A luz de fundo desce com a leitura, e a linha lateral mostra a profundidade
+const fundo=document.getElementById('fundo'), marca=document.querySelector('#prof i');
+let pend=false;
+function rolar(){
+ pend=false;
+ const max = document.documentElement.scrollHeight - innerHeight;
+ const p = max>0 ? scrollY/max : 0;
+ fundo.style.setProperty('--y',(10+p*70)+'%');
+ marca.style.setProperty('--p',(p*100)+'%');
+}
+addEventListener('scroll',()=>{ if(!pend){pend=true;requestAnimationFrame(rolar);} },{passive:true});
+rolar();
+}
+</script>
+</body>
+</html>
