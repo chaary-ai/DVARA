@@ -35,6 +35,7 @@ main{position:relative;z-index:1}
 </style>
 <div id="fundo" aria-hidden="true"></div>
 <div id="prof" aria-hidden="true"><i></i></div>
+<canvas id="poeira" aria-hidden="true"></canvas>
 
 <main>
 
@@ -44,7 +45,10 @@ main{position:relative;z-index:1}
 #topo header img{height:22px;width:auto;opacity:.92}
 .heroi{display:grid;align-content:center;gap:clamp(14px,2.6vh,26px);max-width:1240px;width:100%;margin:0 auto}
 .retrato{position:relative;width:min(86vw,44svh,560px);aspect-ratio:1;margin:0 auto;touch-action:pan-y}
-.retrato canvas{position:absolute;inset:0;width:100%;height:100%}
+.retrato img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;-webkit-mask-image:radial-gradient(closest-side,#000 70%,transparent);mask-image:radial-gradient(closest-side,#000 70%,transparent);opacity:0;transition:opacity 1.1s ease}
+.retrato.nitida img{opacity:1}
+.retrato.agitada img{opacity:0;transition-duration:.3s}
+#poeira{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;pointer-events:none}
 @media (max-height:720px) and (max-width:600px){.retrato{width:min(80vw,34svh)}.heroi{gap:12px}h1{font-size:1.4rem}.sub{font-size:.95rem;line-height:1.55}}
 h1{font:700 clamp(1.5rem,6.2vw,3.1rem)/1.12 var(--mono);letter-spacing:-.02em;color:var(--branco);margin:0;text-wrap:balance}
 h1 span{display:block;margin-top:.35em}
@@ -65,7 +69,7 @@ h1 span{display:block;margin-top:.35em}
 <section id="topo">
  <header><img src="assets/marca/logo-dvara-branco-720.png" alt="DVÄRA" width="720" height="185"></header>
  <div class="heroi">
-  <div class="retrato" id="retrato" role="img" aria-label="Retrato de Charlotte formado por pontos de luz"><canvas id="poeira"></canvas></div>
+  <div class="retrato" id="retrato"><img src="assets/fotos/charlotte-topo-800.webp" alt="Charlotte Venditti Hebling" width="800" height="800" fetchpriority="high"></div>
   <h1>Você faz o trabalho, sente abrir, sai mais forte. <span>Dias depois, o automático volta.</span></h1>
   <p class="sub">Terapia, cerimônia, retiro, oração, curso: práticas em que você faz o trabalho certo, sente o campo abrir, sai mais forte. Ainda assim, dias depois, o automático reassume. A mesma reação, o mesmo padrão, resultados semelhantes.</p>
   <a class="btn" href="https://dvara.com.br">FAZER O MAPEAMENTO VISCERAL GRATUITO</a>
@@ -197,9 +201,58 @@ function poeira(cv, dados, modo, aoInteirar){
 
 const topo=document.getElementById('topo'), foto=document.getElementById('foto');
 const pequeno = innerWidth<600;
-const a = poeira(document.getElementById('poeira'), ler(PONTOS_TOPO,pequeno?6000:8000), 'desfaz');
 const b = poeira(document.getElementById('poeira2'), ler(PONTOS_CONDUZ,pequeno?7000:11000), 'junta', q=>{ foto.classList.toggle('inteira', q<.04); });
 if(reduz) foto.classList.add('inteira');
+
+// Topo: a foto nítida em repouso; vira poeira ao abrir, ao toque e na descida, e a poeira cai pela tela junto com a leitura
+const topoP = (()=>{
+ const cv=document.getElementById('poeira'), cx=cv.getContext('2d'), box=document.getElementById('retrato');
+ const d=ler(PONTOS_TOPO,pequeno?6500:9000), n=d.length/3;
+ const hx=new Float32Array(n),hy=new Float32Array(n),x=new Float32Array(n),y=new Float32Array(n),vx=new Float32Array(n),vy=new Float32Array(n),dx=new Float32Array(n),cai=new Float32Array(n),fs=new Float32Array(n);
+ const grupo=[]; for(let i=0;i<TONS.length*5;i++) grupo.push([]);
+ for(let i=0;i<n;i++){
+  hx[i]=d[i*3]/G; hy[i]=d[i*3+1]/G; const br=d[i*3+2]/255;
+  dx[i]=(Math.random()-.5); cai[i]=.35+Math.random()*.75; fs[i]=Math.random()*6.283;
+  const tom = br>.2 && br<.75 && Math.random()<.16 ? 1+Math.floor(Math.random()*3) : 0;
+  grupo[tom*5+Math.min(4,Math.floor(br*5))].push(i);
+  x[i]=innerWidth*Math.random(); y[i]=innerHeight*(Math.random()*.6);
+ }
+ const cores=grupo.map((_,k)=>{const t=TONS[Math.floor(k/5)],a=[.14,.28,.46,.66,.88][k%5];return `rgba(${t},${a})`;});
+ let dpr=1, W=0, H=0, rodando=false, toque=null, ultimoToque=-9e9, nasceu=performance.now(), p=0;
+ function medir(){ dpr=Math.min(devicePixelRatio||1,1.5); W=innerWidth; H=innerHeight; cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr); acordar(); }
+ function quadro(t){
+  const r=box.getBoundingClientRect(), L=r.width, esp=Math.max(.9,L/G*.95);
+  const intro = Math.pow(1-Math.min(1,(t-nasceu)/2300),3);
+  const e = p*p*(3-2*p); // suave no começo e no fim
+  const agitada = t-ultimoToque<1300;
+  const poeiraVisivel = intro>.003 || p>.004 || agitada;
+  box.classList.toggle('nitida', !poeiraVisivel);
+  box.classList.toggle('agitada', agitada);
+  cx.setTransform(dpr,0,0,dpr,0,0); cx.clearRect(0,0,W,H);
+  const R=L*.17, R2=R*R;
+  for(let i=0;i<n;i++){
+   let tx=r.left+hx[i]*L, ty=r.top+hy[i]*L;
+   tx += dx[i]*e*W*.9;
+   ty += scrollY*cai[i]*e + e*H*.12*cai[i]; // a poeira desce pela tela enquanto a página sobe
+   tx += Math.sin(t*.0011+fs[i])*.35; ty += Math.cos(t*.0009+fs[i])*.35;
+   if(toque){ const ax=x[i]-toque.x, ay=y[i]-toque.y, d2=ax*ax+ay*ay; if(d2<R2){ const f=(1-d2/R2)*2.6/Math.sqrt(d2+1); vx[i]+=ax*f; vy[i]+=ay*f; } }
+   vx[i]=(vx[i]+(tx-x[i])*.055)*.84; vy[i]=(vy[i]+(ty-y[i])*.055)*.84;
+   x[i]+=vx[i]; y[i]+=vy[i];
+  }
+  cx.globalAlpha = poeiraVisivel ? Math.max(0,1-Math.pow(p,1.6)) : 0;
+  if(cx.globalAlpha>0) for(let k=0;k<grupo.length;k++){ const g=grupo[k]; if(!g.length) continue; cx.fillStyle=cores[k]; for(const i of g){ const yy=y[i]; if(yy>-4&&yy<H+4) cx.fillRect(x[i],yy,esp,esp); } }
+  cx.globalAlpha=1;
+  if(toque && t-toque.t>220) toque=null;
+  return poeiraVisivel || p<1 && p>0;
+ }
+ function laco(t){ if(quadro(t)) requestAnimationFrame(laco); else { cx.clearRect(0,0,W,H); rodando=false; } }
+ function acordar(){ if(reduz){ box.classList.add('nitida'); return; } if(!rodando){ rodando=true; requestAnimationFrame(laco); } }
+ function mexer(ev){ toque={x:ev.clientX,y:ev.clientY,t:performance.now()}; ultimoToque=toque.t; acordar(); }
+ box.addEventListener('pointermove',mexer); box.addEventListener('pointerdown',mexer);
+ addEventListener('resize',medir);
+ medir();
+ return { definir(v){ p=v; if(v>0) acordar(); } };
+})();
 
 // A luz de fundo desce com a leitura, o topo se desfaz e o retrato de baixo se junta
 const fundo=document.getElementById('fundo'), marca=document.querySelector('#prof i');
@@ -209,7 +262,7 @@ function rolar(){
  const max=document.documentElement.scrollHeight-innerHeight, p=max>0?scrollY/max:0;
  fundo.style.setProperty('--y',(10+p*70)+'%');
  marca.style.setProperty('--p',(p*100)+'%');
- a.definir(Math.max(0,Math.min(1,scrollY/(topo.offsetHeight*.75))));
+ topoP.definir(Math.max(0,Math.min(1,scrollY/(innerHeight*1.1))));
  const r=foto.getBoundingClientRect();
  b.definir(Math.max(0,Math.min(1,(r.top-innerHeight*.2)/(innerHeight*.6))));
 }
