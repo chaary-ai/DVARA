@@ -43,8 +43,8 @@ const MSG_WHATS = 'Oi, {nome}. Aqui é a Charlotte, do DVÄRA. Recebi a confirma
 const MSG_WHATS_SEM_DATA = 'Oi, {nome}. Aqui é a Charlotte, do DVÄRA. Recebi a confirmação do seu pagamento. Já estou com as suas respostas do Mapeamento. Qualquer coisa, é só me chamar aqui.';
 // ========================
 
-const CAB_MAP = ['Data', 'Nome', 'WhatsApp', 'E-mail', 'Resultado', 'Frase', 'Emoção', 'Respostas', 'Pago', 'Seguimento 1', 'Seguimento 2'];
-const CAB_ANA = ['Data', 'Nome', 'E-mail', 'WhatsApp', 'Nascimento', 'Cidade', 'Já foi hipnotizada(o)', 'O que trouxe', 'Intensidade (0 a 10)', 'Como afeta a vida', 'Há quanto tempo', 'Medicação contínua', 'Acompanhamento médico ou psicológico', 'Terapias e práticas', 'Como chegou', 'Concordou', 'Condições de saúde', 'Sobre as condições', 'Responsável (menor de 18)', 'WhatsApp do responsável'];
+const CAB_MAP = ['Data', 'Nome', 'WhatsApp', 'E-mail', 'Resultado', 'Frase', 'Emoção', 'Respostas', 'Pago', 'Seguimento 1', 'Seguimento 2', 'Origem'];
+const CAB_ANA = ['Data', 'Nome', 'E-mail', 'WhatsApp', 'Nascimento', 'Cidade', 'Já foi hipnotizada(o)', 'O que trouxe', 'Intensidade (0 a 10)', 'Como afeta a vida', 'Há quanto tempo', 'Medicação contínua', 'Acompanhamento médico ou psicológico', 'Terapias e práticas', 'Como chegou', 'Concordou', 'Condições de saúde', 'Sobre as condições', 'Responsável (menor de 18)', 'WhatsApp do responsável', 'Topa pedido de depoimento'];
 const CAB_SAIR = ['Data', 'E-mail'];
 const CAB_FUN = ['Dia', 'Etapa', 'Pessoas'];
 const CAB_RES = ['Reservado em', 'Evento', 'Nome', 'E-mail', 'Início', 'Valor', 'Lembrete em', 'Liberar em', 'Lembrete enviado', 'Situação'];
@@ -233,7 +233,7 @@ function salvarMapeamento_(d) {
   const aba = aba_('Mapeamentos', CAB_MAP);
   aba.appendRow([
     new Date(), d.nome || '', d.whatsapp || '', (d.email || '').toLowerCase(),
-    d.resultado || '', d.frase || '', d.emocao || '', JSON.stringify(d.respostas || {}), ''
+    d.resultado || '', d.frase || '', d.emocao || '', JSON.stringify(d.respostas || {}), '', '', '', String(d.origemVisita || '').slice(0, 200)
   ]);
   if (AVISAR_CADA_MAPEAMENTO || /acolhimento/i.test(String(d.resultado || ''))) { // acolhimento sempre avisa: essa pessoa fica com a Charlotte
     MailApp.sendEmail({
@@ -277,7 +277,7 @@ function salvarAnamnese_(d) {
   const aba = aba_('Anamneses', CAB_ANA);
   const linha = [new Date(), d.nome, d.email, d.whatsapp, d.nascimento, d.cidade, d.hipnose, (d.motivos || []).join(', '),
     d.intensidade, d.afeta, d.tempo, d.medicacao, d.acompanhamento, d.praticas, d.chegou, d.concordo ? 'sim' : 'não',
-    (d.condicoes || []).join(', '), d.condicoesDetalhe, d.responsavel, d.responsavelWhats]
+    (d.condicoes || []).join(', '), d.condicoesDetalhe, d.responsavel, d.responsavelWhats, d.depoimento ? 'sim' : 'não']
     .map(function (v, i) { return i === 0 ? v : (v == null ? '' : String(v).slice(0, 3000)); });
   aba.appendRow(linha);
   const itens = CAB_ANA.slice(1).map(function (c, i) {
@@ -349,7 +349,7 @@ function confirmarCliente_(x) {
     '<li>Evite bebida alcoólica no dia anterior.</li></ul>' +
     '<p><b>Se precisar mudar</b></p><ul style="padding-left:20px;margin:0 0 14px">' +
     '<li>Você pode remarcar até 2 vezes, com pelo menos 24 horas de antecedência, pelo botão Reagendar do e-mail de lembrete.</li>' +
-    '<li>Se desistir em até 7 dias depois da compra, antes da sessão e sem ter remarcado, o valor volta inteiro.</li>' +
+    '<li>Se desistir em até 7 dias depois da compra, antes da sessão, o valor volta inteiro.</li>' +
     '<li>Depois da primeira remarcação, o valor não é mais devolvido.</li>' +
     '<li>Falta sem aviso com 24 horas de antecedência conta como sessão realizada, sem reembolso.</li></ul>' +
     '<p>Está tudo na <a href="' + SITE_URL + '/remarcacao.html">política de remarcação</a>.</p>' +

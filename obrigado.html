@@ -1,5 +1,9 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/assets/marca/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="/assets/marca/apple-touch-icon.png">
+<meta name="theme-color" content="#000000">
 <meta name="robots" content="noindex">
 <title>Sessão confirmada · DVÄRA</title>
 <style>
@@ -212,6 +216,7 @@
   <select id="a-chegou" class="campo"><option value="">Escolha</option><option>Indicação</option><option>Instagram</option><option>Google</option><option>WhatsApp</option><option>Outro</option></select>
 
   <label class="lgpd" style="margin-top:22px"><input type="checkbox" id="a-ok" required><span>Entendo que a hipnoterapia não substitui avaliação nem tratamento médico, e que nenhuma medicação deve ser mudada sem orientação do meu médico. Entendo que o resultado depende também do meu envolvimento. As minhas respostas são confidenciais. Em caso de risco sério à minha vida ou à de outra pessoa, autorizo a Charlotte a acionar ajuda. Detalhes na <a href="/privacidade.html" target="_blank" rel="noopener">política de privacidade</a>.</span></label>
+  <label class="lgpd" style="margin-top:12px"><input type="checkbox" id="a-dep"><span>Topo que a Charlotte me peça um depoimento depois da sessão. Eu decido na hora se quero dar e como ele aparece.</span></label>
   <button class="btn" type="submit" id="a-btn" style="width:100%;max-width:360px">ENVIAR MINHA FICHA</button>
 </form>
 <div id="ficha-ok" class="hidden"><p style="color:#fff;font-weight:500">Recebi a sua ficha. Eu leio antes da nossa sessão.</p></div>
@@ -250,7 +255,7 @@ function enviarFicha(e){
   const menor=(idade()??99)<18;
   const dados={origem:'anamnese',nome:val('a-nome'),email:val('a-email').toLowerCase(),whatsapp:val('a-whats'),nascimento:val('a-nasc').split('-').reverse().join('/'),cidade:val('a-cidade'),
     hipnose:(document.querySelector('input[name=hip]:checked')||{}).value||'',motivos,intensidade:val('a-int'),afeta:val('a-afeta'),tempo:val('a-tempo'),
-    medicacao:val('a-med'),acompanhamento:val('a-acomp'),praticas:val('a-prat'),chegou:val('a-chegou'),concordo:document.getElementById('a-ok').checked,
+    medicacao:val('a-med'),acompanhamento:val('a-acomp'),praticas:val('a-prat'),chegou:val('a-chegou'),concordo:document.getElementById('a-ok').checked,depoimento:document.getElementById('a-dep').checked,
     condicoes,condicoesDetalhe:val('a-cond'),responsavel:menor?val('a-resp'):'',responsavelWhats:menor?val('a-resp-whats'):''};
   const b=document.getElementById('a-btn'); b.disabled=true; b.textContent='ENVIANDO…';
   const fim=()=>{ document.getElementById('form-ana').classList.add('hidden'); document.getElementById('ficha-ok').classList.remove('hidden'); document.getElementById('ficha').scrollIntoView({behavior:'smooth',block:'start'}); };
