@@ -150,6 +150,24 @@ a.discreto{text-decoration:underline;text-decoration-color:rgba(167,169,172,.55)
 .quadro .qt{display:flex;align-items:center;gap:10px;font:700 .9rem/1 var(--mono);color:var(--branco);letter-spacing:.06em;margin:0 0 1.1em}
 .quadro .qt::before{content:"";width:8px;height:8px;transform:rotate(45deg);background:var(--prata)}
 .quadro p:last-child{margin:0;color:#f3f3f5}
+/* Teste interativo: uma pergunta, duas respostas, e o caminho opcional pro Mapeamento */
+.tq{margin-top:1.5em;padding-top:1.3em;border-top:1px solid rgba(167,169,172,.25)}
+.quadro .tq-p{font:700 1.05rem/1.35 var(--mono);color:var(--titulo);margin:0 0 .9em}
+.tq-b{display:flex;flex-wrap:wrap;gap:10px}
+.tq-b button{font:500 .95rem/1.2 var(--sans);color:var(--branco);background:transparent;border:1px solid rgba(255,255,255,.45);border-radius:2px;min-height:46px;padding:10px 18px;cursor:pointer;transition:background .3s,border-color .3s,color .3s}
+.tq-b button:hover{border-color:var(--branco)}
+.tq-b button[aria-pressed=true]{background:var(--titulo);border-color:var(--titulo);color:#000}
+.tq-b button:focus-visible{outline:2px solid var(--branco);outline-offset:3px}
+@media (max-width:600px){.tq-b button{flex:1 1 100%}}
+.tq-r{margin-top:1.2em}
+.quadro .tq-r p{margin:0 0 .9em;color:#f3f3f5}
+.quadro .tq-r p.tq-l{margin:0;font-size:.92rem;display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px}
+.tq-l span{color:var(--prata)}
+@media (max-width:600px){.tq-l span{display:none}.quadro .tq-r p.tq-l{flex-direction:column;align-items:flex-start;gap:12px}}
+.tq-r.in{animation:tqin .45s ease-out}
+@keyframes tqin{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.tq-r.in{animation:none}}
+#teste-segue{scroll-margin-top:90px}
 
 .ganhos{list-style:none;margin:0;padding:0;display:grid;gap:1px;background:rgba(167,169,172,.18);border:1px solid rgba(167,169,172,.18)}
 .ganhos li{background:#030303;padding:20px 22px}
@@ -241,8 +259,20 @@ footer .peq{font-size:.85rem}
 <aside class="quadro consc" id="teste">
  <p class="qt">Teste</p>
  <p>Existe um teste simples pra reconhecer se a sua vontade tem raiz própria: se o motivo desaparecesse, ela continuaria? Imagina alguém que quer mudar “pela família”, ou por outra pessoa. No dia em que quem motivava a mudança decepciona, o motivo esfria, e a vontade esfria junto. Vontade com endereço negocia assim, na primeira crise. A vontade genuína não tem com quem negociar, porque não tem endereço.</p>
+ <div class="tq" data-tq>
+  <p class="tq-p" id="tq-p">Se o motivo desaparecesse, a sua vontade continuaria?</p>
+  <div class="tq-b" role="group" aria-labelledby="tq-p">
+   <button type="button" aria-pressed="false" data-r="sim">Sim, continuaria</button>
+   <button type="button" aria-pressed="false" data-r="nao">Não, ou não sei</button>
+  </div>
+  <div class="tq-r" aria-live="polite" hidden>
+   <p data-para="sim" hidden>Então a sua vontade tem raiz própria. Se mesmo assim algo trava, o que segura costuma estar mais fundo que a vontade: num registro que opera sem você ver.</p>
+   <p data-para="nao" hidden>Então vale olhar pra onde a sua vontade está presa. Vontade com endereço esfria quando o endereço muda. Perceber isso já deixa o padrão à vista, e o que está à vista dá pra trabalhar.</p>
+   <p class="tq-l"><a class="discreto" href="/mapeamento?utm_source=pagina&amp;utm_content=teste">Ver onde isso opera em você, no Mapeamento</a><span aria-hidden="true">·</span><a class="discreto" href="#teste-segue">Continuar lendo</a></p>
+  </div>
+ </div>
 </aside>
-<p>Mas cuidado: nem toda vontade travada tem endereço visível. Às vezes a pessoa quer de verdade, só por ela mesma, sem ser pela família nem por ninguém, e mesmo assim não consegue. Isso vale pra tudo que trava desse jeito: vício, compulsão, ansiedade, um relacionamento que adoece, uma transição de vida que não anda. Todo mundo quer mudar, curar, resolver. Poucos querem encarar a transmutação. Quando o que trava é um trauma, a pergunta que decide tudo é outra: você quer encarar o que está operando por trás, camuflado, sem você nem saber que está ali? Às vezes o inconsciente prefere a dor que já conhece ao desconhecido que viria depois dela. Mas nem sempre é preciso voltar aos registros do passado. Dependendo do caso, o trabalho é com quem você é agora. E é na Sessão Panorama que eu identifico qual é o seu.</p>
+<p id="teste-segue">Mas cuidado: nem toda vontade travada tem endereço visível. Às vezes a pessoa quer de verdade, só por ela mesma, sem ser pela família nem por ninguém, e mesmo assim não consegue. Isso vale pra tudo que trava desse jeito: vício, compulsão, ansiedade, um relacionamento que adoece, uma transição de vida que não anda. Todo mundo quer mudar, curar, resolver. Poucos querem encarar a transmutação. Quando o que trava é um trauma, a pergunta que decide tudo é outra: você quer encarar o que está operando por trás, camuflado, sem você nem saber que está ali? Às vezes o inconsciente prefere a dor que já conhece ao desconhecido que viria depois dela. Mas nem sempre é preciso voltar aos registros do passado. Dependendo do caso, o trabalho é com quem você é agora. E é na Sessão Panorama que eu identifico qual é o seu.</p>
 <p>Tem gente que não tem abertura pras medicinas ou não pode fazer uso delas. Foi pensando nessas pessoas também que o DVÄRA nasceu sem substância nenhuma. O método inteiro é uma ferramenta que aprendi a usar pra que o acesso à sua própria raiz seja mais rápido, sem precisar de nada além de você. Eu ensino o como e seguro a sua mão no caminho. O que falta em todo tipo de desenvolvimento, espiritual, mental ou pessoal, é isto: a gente acessa informações e aprendizados novos e não sabe o que fazer com eles no dia a dia. Às vezes até sabe, mas precisa de treino assistido de perto até os novos hábitos e padrões se integrarem. É esse o acompanhamento que eu faço, lado a lado, até o novo virar hábito e aparecer na sua vida.</p>
 <p>O DVÄRA é a Engenharia de Transmutação que faz a ponte entre aquilo em que você acredita e aquilo que ainda decide por você sem você saber. Quem faz essa travessia com você é a Medicina Viva, que é como eu me chamo. Vício químico, compulsão, relacionamento tóxico, 120 quilos: eu passei por tudo isso sozinha, e conto como mais abaixo.</p>
 <p>Tem muita gente com o coração bom, com a consciência desperta, que faz práticas espirituais, que tem fé, e continua presa. A essência dessas pessoas está viva. O que falta é o mesmo acesso que eu tive que abrir por conta própria, no escuro. O DVÄRA é o mapa que eu não tive e precisei criar. Não substitui crença, não passa a mão na cabeça. É pra quem quer e tem desejo real de mudança.</p>
@@ -646,6 +676,16 @@ function estado(){
 addEventListener('scroll',()=>requestAnimationFrame(estado),{passive:true});
 estado();
 }
+</script>
+<script>
+document.querySelectorAll('[data-tq]').forEach(q=>{
+ const bs=q.querySelectorAll('.tq-b button'), r=q.querySelector('.tq-r');
+ bs.forEach(b=>b.addEventListener('click',()=>{
+  bs.forEach(x=>x.setAttribute('aria-pressed', String(x===b)));
+  r.querySelectorAll('[data-para]').forEach(p=>p.hidden = p.dataset.para!==b.dataset.r);
+  r.hidden=false; r.classList.remove('in'); void r.offsetWidth; r.classList.add('in');
+ }));
+});
 </script>
 </body>
 </html>
