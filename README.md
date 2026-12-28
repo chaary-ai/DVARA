@@ -1,31 +1,56 @@
-# Mapeamento Visceral · DVÄRA
+# DVÄRA · funil de agendamento e pagamento
 
-Questionário de autoconhecimento que devolve, na hora, uma leitura personalizada e leva a pessoa a agendar e pagar a primeira sessão, sem nenhuma etapa manual no meio.
+[![testes](https://github.com/chaary-ai/DVARA/actions/workflows/testes.yml/badge.svg)](https://github.com/chaary-ai/DVARA/actions/workflows/testes.yml)
 
-**No ar:** [dvara.com.br](https://dvara.com.br)
+![Topo da página de vendas em dvara.com.br](docs/capa.jpg)
+
+Sistema que leva a pessoa da primeira visita até a sessão paga e confirmada, sem nenhuma etapa manual no meio: página de vendas, questionário com leitura personalizada, agenda, pagamento e toda a comunicação por e-mail funcionando sozinhos.
+
+**No ar:** [dvara.com.br](https://dvara.com.br) · Desenvolvido pela [Charkali](https://charkali.pages.dev)
 
 ## O contexto, com honestidade
 
-O DVÄRA é o meu trabalho com hipnose e meditação guiada. Montei este funil **antes de atender o primeiro cliente**: ainda não existe histórico de uso real nem número de conversão para mostrar. O que o projeto mostra é como eu desenhei, testei e corrigi o sistema antes de abrir a porta.
+O DVÄRA é o meu trabalho com hipnose e meditação guiada. Construí este sistema **antes de atender o primeiro cliente**: ainda não existe histórico de uso real nem número de conversão para mostrar. O que o projeto mostra é como eu desenhei, testei e corrigi o sistema antes de abrir a porta.
+
+Construí usando IA como ferramenta. Eu defini o problema, as regras de negócio e a voz da marca, tomei as decisões técnicas registradas abaixo e conferi cada parte funcionando antes de publicar.
 
 ## O problema
 
 Quem chega a um trabalho como esse quase nunca sabe dizer o que procura. Uma página de vendas comum pede que a pessoa escolha um serviço logo de cara. O Mapeamento faz o caminho inverso: primeiro devolve à pessoa uma leitura do que ela está vivendo, explica por que o próximo passo faz sentido no caso dela e só então mostra a agenda.
 
-## Como funciona
+## O que tem no sistema
 
-1. **Perguntas.** 8 perguntas, mais 2 extras que só aparecem para quem diz estar num impasse prático (dinheiro, sustento, outra pessoa envolvida).
-2. **Classificação.** Cada resposta soma pontos em cinco padrões. A combinação decide entre nove resultados possíveis. Respostas que indicam crise levam a um resultado de acolhimento, que não pede contato nem empurra venda.
-3. **Leitura.** O texto é montado a partir de blocos escritos e revisados por mim. Algumas frases trocam sozinhas quando contradiriam o que a pessoa respondeu. Exemplo: quem diz "não consigo nomear o que me incomoda" não lê "você já entendeu esse padrão inteiro".
-4. **Agenda e pagamento.** Calendly embutido na própria página, já preenchido com nome, e-mail, WhatsApp e resultado. A pessoa escolhe ali o horário e o local (online pelo Zoom ou presencial). Depois de marcar, o botão leva ao checkout da Ticto.
-5. **Aviso automático** (pasta `automacao/`). Um Google Apps Script guarda cada Mapeamento numa planilha. Quando a Ticto avisa que um pagamento foi aprovado, ele junta a compra, o Mapeamento e o horário marcado no Calendly num único e-mail para mim, com um botão que abre o WhatsApp da pessoa com a mensagem pronta. Depois, manda para a cliente um lembrete por e-mail para confirmar a sessão: 24 horas antes, ou 3 horas antes se ela comprou para o mesmo dia. Antes de mandar, confere no Calendly se a sessão não foi cancelada ou remarcada.
+| Parte | O que faz |
+|---|---|
+| Página de vendas (`index.html`) | Apresenta o método, a história e a oferta, em rolagem contínua com atalhos no topo. |
+| Mapeamento (`mapeamento.html`) | 8 perguntas, mais 2 que só aparecem para quem está num impasse prático. As respostas somam pontos em cinco padrões e chegam a um de nove resultados. Quem sinaliza crise recebe um resultado de acolhimento, que não pede contato nem oferece venda. |
+| Leitura personalizada | Montada com blocos de texto escritos e revisados à mão. Frases trocam sozinhas quando contradiriam o que a pessoa respondeu. Uma cópia vai por e-mail. |
+| Agenda e pagamento | Calendly dentro da página, já preenchido com os dados da pessoa. Depois de marcar, o checkout da Ticto. Agendando na hora, a primeira sessão sai com desconto. |
+| Páginas de serviço | `espelho.html` e `expansao.html`, para os atendimentos que não passam pelo Mapeamento. |
+| Depois da compra | `obrigado.html` com a ficha de anamnese e o consentimento da LGPD; `remarcacao.html` para remarcar dentro das regras. |
+| Privacidade | `privacidade.html`. A medição de uso roda só na página de vendas, nunca nas páginas com dados sensíveis. |
+
+## A automação (`automacao/Codigo.gs`)
+
+Um Google Apps Script que roda sozinho, sem servidor e sem mensalidade:
+
+- Guarda cada Mapeamento numa planilha e manda a leitura por e-mail.
+- Manda dois e-mails de acompanhamento: no dia seguinte e três dias depois.
+- Recebe o aviso de pagamento da Ticto, confere o token, ignora avisos repetidos e junta compra, Mapeamento e horário do Calendly num único e-mail para mim, com um botão que abre o WhatsApp da pessoa com a mensagem pronta.
+- Confirma a sessão para a cliente e manda lembrete na véspera e no dia.
+- Lembra quem reservou e não pagou em 2 horas e libera o horário em 24 horas.
+- Limita as remarcações e guarda a ficha de anamnese.
+- Pede depoimento três dias depois da sessão, só para quem autorizou na ficha.
+- Manda um relatório diário do funil, apaga dados com mais de 12 meses e avisa quando a cota de e-mails do dia está perto do fim.
 
 ```
-quiz (index.html) ──► Apps Script ──► planilha "Mapeamentos"
-Ticto (webhook) ────► Apps Script ──► planilha "Pagamentos"
-                                  ├─► API do Calendly (dia e horário)
-                                  ├─► e-mail único + link de WhatsApp
-gatilho a cada 15 min ──► Apps Script ──► lembrete de confirmação para a cliente
+página e Mapeamento ──► Apps Script ──► planilha (Mapeamentos, Anamneses)
+                                   └──► leitura por e-mail + 2 acompanhamentos
+Ticto (aviso, token conferido) ──► Apps Script ──► planilha (Pagamentos)
+                                            ├──► API do Calendly (dia e horário)
+                                            └──► e-mail único + WhatsApp pronto
+gatilho a cada 15 min ──► lembretes, reservas sem pagamento, depoimentos,
+                          relatório diário e limpeza de dados antigos
 ```
 
 ## Decisões técnicas e por quê
@@ -34,28 +59,48 @@ gatilho a cada 15 min ──► Apps Script ──► lembrete de confirmação 
 |---|---|
 | Leitura montada com textos prontos, sem IA gerando na hora | A primeira versão (junho/2026) chamava a API da Anthropic. Troquei porque a voz da marca precisa ser sempre a mesma, o custo por pessoa vira zero e não sobra nenhuma chave para proteger. A IA não acrescentava nada que os textos revisados já não fizessem. |
 | Apagar o endpoint `api/interpret.js` | A chave estava em variável de ambiente, mas o endpoint aceitava qualquer instrução vinda do navegador. Qualquer pessoa podia usar os meus créditos através dele. Com a leitura sem IA, o endpoint deixou de ser necessário e foi removido. |
-| Uma página HTML só, sem framework | O quiz é um fluxo linear de telas. React acrescentava build, dependências e um ponto a mais para quebrar, sem ganho real. |
+| HTML, CSS e JavaScript, sem framework | Cada página é um fluxo simples. React acrescentava build, dependências e um ponto a mais para quebrar, sem ganho real. |
 | Google Apps Script em vez de n8n | Não tem período de teste que vence nem mensalidade, e o código fica versionado aqui. Já perdi um sistema inteiro no n8n quando o teste grátis acabou. |
 | Aviso da Ticto processado uma vez só | A Ticto pode reenviar o mesmo aviso. O script guarda o código da transação e ignora repetidos, para não mandar dois e-mails da mesma compra. |
 | Token da Ticto conferido | O endereço do script é público. Sem conferir o token, qualquer um poderia simular uma compra. |
 | Segredos fora do código | Os tokens da Ticto e do Calendly ficam nas Propriedades do script, nunca no repositório. |
+| Horário reservado tem prazo | Quem marca e não paga recebe um lembrete em 2 horas. Em 24 horas a automação libera o horário, para a agenda não ficar presa. |
+| Medição longe de dado sensível | A ferramenta que grava a navegação roda só na página de vendas. Nas páginas com respostas pessoais ou ficha de saúde, ela nem carrega. |
+| Dado com prazo de validade | Mapeamentos e reservas com mais de 12 meses são apagados sozinhos, uma vez por mês. O que não existe mais não vaza. |
+| Cloudflare Pages com domínio próprio | Publica direto deste repositório a cada atualização, sem custo de hospedagem. |
+
+## O que deu errado e como corrigi
+
+| O que aconteceu | Como corrigi |
+|---|---|
+| A primeira versão tinha um endereço que repassava qualquer instrução do navegador para a API paga. A chave estava escondida, mas qualquer pessoa podia gastar os meus créditos. | Troquei a leitura por textos revisados e apaguei o endpoint. |
+| Escrevi a política de privacidade e os redirecionamentos pensando na Vercel, e o domínio era servido pela Cloudflare. | Conferi o cabeçalho da resposta do site no ar e refiz o que dependia disso. |
+| No celular, a parte de baixo da geometria do topo aparecia cortada. Minha conferência media a posição e não via o corte. | Ajustei o `overflow` da seção e a conferência passou a detectar corte. |
+| Em outro projeto, um agente no WhatsApp feito em n8n se perdeu quando o período de teste acabou, sem cópia dos fluxos. | Neste, o código da automação fica versionado aqui. |
 
 ## Testes
 
 ```
 python3 tests/testar_combinacoes.py   # percorre as 14.000 combinações de respostas
 node automacao/teste_node.js          # simula planilha, e-mail, Ticto e Calendly
+node automacao/teste_reservas.js      # reserva sem pagamento: lembrete e liberação
+node automacao/teste_depoimento.js    # pedido de depoimento só para quem autorizou
+node automacao/teste_cota.js          # cota de e-mails e limpeza mensal
+python3 tests/teste_clarity.py        # medição só na página de vendas
 ```
 
-O primeiro confere que toda combinação chega a um resultado, que os nove resultados aparecem, que os textos seguem as regras de voz da marca e que as frases com variação continuam batendo com o texto original. O segundo testa a automação com os serviços do Google simulados: aviso de Pix gerado (ignorado), token errado (ignorado), compra aprovada, o mesmo aviso reenviado (não duplica), compra de quem não passou pelo quiz, sessão online e presencial, lembrete na hora certa e sem repetir, e sessão cancelada (não manda lembrete).
+O teste das combinações confere que toda combinação chega a um resultado, que os nove resultados aparecem, que os textos seguem as regras de voz da marca e que as frases com variação continuam batendo com o texto original. Os testes da automação rodam com os serviços do Google simulados.
 
 ## O que ainda não faz
 
 - **Sem dados de uso.** Ainda não houve nenhum atendimento.
-- **Regra de pontuação duplicada.** O teste em Python reescreve a regra do `index.html` em vez de executar a mesma função. Se uma mudar, a outra precisa mudar junto. Próximo passo: testar a própria função do site.
-- **Agendar antes de pagar.** O horário fica reservado no Calendly antes do pagamento. Quem marcar e não pagar ocupa a agenda até eu cancelar.
-- **Mensagem de WhatsApp com um clique.** A mensagem para a cliente vai com um toque meu, não sozinha. Mandar automaticamente exigiria uma API de WhatsApp paga.
+- **Regra de pontuação duplicada.** O teste em Python reescreve a regra do `mapeamento.html` em vez de executar a mesma função. Se uma mudar, a outra precisa mudar junto. Próximo passo: testar a própria função do site.
+- **WhatsApp com um toque meu.** A mensagem para a cliente sai com um toque, não sozinha. A integração com a API oficial do WhatsApp está em análise na Meta.
 
 ## Configuração
 
 Os passos para colocar os links da Ticto, do Calendly e da automação estão em [CONFIGURACAO.md](CONFIGURACAO.md).
+
+---
+
+Charlotte Venditti Hebling · [Charkali](https://charkali.pages.dev) · [chaarkali@gmail.com](mailto:chaarkali@gmail.com)

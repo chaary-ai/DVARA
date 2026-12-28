@@ -1,0 +1,26 @@
+name: testes
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  testes:
+    runs-on: ubuntu-latest
+    env:
+      TZ: America/Sao_Paulo
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: python3 tests/testar_combinacoes.py
+      - run: python3 tests/teste_clarity.py
+      - run: node automacao/teste_node.js
+      - run: node automacao/teste_reservas.js
+      - run: node automacao/teste_depoimento.js
+      - run: node automacao/teste_cota.js
