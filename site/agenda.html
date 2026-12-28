@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Charkali · Agenda que se confirma sozinha</title>
+<meta name="description" content="Teste como cliente uma agenda que confirma, lembra e libera horário sozinha. Negócio fictício.">
+<meta name="theme-color" content="#24272C">
+<link rel="canonical" href="https://charkali.pages.dev/agenda">
+<link rel="icon" href="/favicon.png" type="image/png">
+<meta property="og:title" content="Charkali · Agenda que se confirma sozinha"><meta property="og:description" content="Teste como cliente uma agenda que confirma, lembra e libera horário sozinha. Negócio fictício."><meta property="og:type" content="website"><meta property="og:url" content="https://charkali.pages.dev/agenda"><meta property="og:image" content="https://charkali.pages.dev/assets/icone.png">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Instrument+Sans:wght@400;500;600&display=swap');
+:root{color-scheme:light;--grafite:#24272C;--fundo:#1D1F23;--marfim:#ECE6DA;--papel:#F3EFE7;--tinta:#2A2C30;--apoio:#5B574F;--linha:#D9D2C4;--verde:#2F6B52;--ambar:#8A5A14;
+--serif:'Cormorant Garamond',Georgia,serif;--sans:'Instrument Sans',system-ui,-apple-system,'Segoe UI',sans-serif}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--papel);color:var(--tinta);font:400 17px/1.6 var(--sans)}
+.in{max-width:1080px;margin:0 auto;padding:0 clamp(20px,5vw,48px)}
+header{background:var(--grafite);color:var(--marfim);padding:22px 0 clamp(40px,6vw,72px)}
+.marca{display:inline-block;padding:8px 0;margin:-8px 0;color:inherit;text-decoration:none;font:600 20px var(--serif);letter-spacing:.16em}
+h1,h2{font-family:var(--serif);font-weight:600;line-height:1.06;margin:0;text-wrap:balance}
+h1{font-size:clamp(38px,6vw,66px);max-width:15ch;margin-top:clamp(36px,6vw,64px)}
+header p{max-width:50ch;margin:18px 0 0;color:#CFC8BA}
+h2{font-size:clamp(28px,3.6vw,40px)}
+section{padding:clamp(40px,6vw,72px) 0}
+.pares{display:grid;grid-template-columns:1fr 1fr;gap:28px 56px;margin-top:22px}
+.pares h3{font:600 17px var(--sans);margin:0 0 8px}
+.pares ul{margin:0;padding-left:1.1em}.pares li{margin:6px 0}
+.demo{background:var(--fundo);color:var(--marfim)}
+.demo .aviso{color:#CFC8BA;max-width:56ch;margin:12px 0 28px}
+.telas{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+.tela{background:var(--papel);color:var(--tinta);border-radius:18px;padding:20px;min-height:430px;display:flex;flex-direction:column}
+.tela h3{font:600 16px var(--sans);margin:0}.tela .sub{font-size:14.5px;color:var(--apoio);margin:2px 0 16px}
+.horas{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+button{font:500 16px var(--sans);min-height:46px;border-radius:9px;border:1px solid var(--tinta);background:transparent;color:inherit;padding:9px 14px;cursor:pointer}
+button.cheio{background:var(--tinta);color:var(--papel)}
+button:focus-visible,a:focus-visible{outline:3px solid #B98A3A;outline-offset:2px}
+.msgs{display:flex;flex-direction:column;gap:10px;flex:1}
+.msg{background:#fff;border:1px solid var(--linha);border-radius:4px 14px 14px 14px;padding:10px 13px;font-size:15.5px;line-height:1.5;max-width:92%}
+.msg.eu{align-self:flex-end;background:#DDEBDF;border-color:#C5D9C9;border-radius:14px 4px 14px 14px}
+.msg small{display:block;color:var(--apoio);font-size:13px}
+.acoes{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.linha{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--linha);font-size:15.5px}
+.linha b{font-weight:500}.ok{color:var(--verde);font-weight:600}.esp{color:var(--ambar);font-weight:600}.liv{color:var(--apoio)}
+.nota{margin-top:16px;font-size:15px;color:var(--apoio)}
+footer{background:var(--grafite);color:var(--marfim);padding:clamp(40px,6vw,64px) 0}
+footer p{max-width:52ch;color:#CFC8BA;margin:12px 0 22px}
+.zap{display:inline-block;background:var(--marfim);color:var(--grafite);text-decoration:none;font-weight:600;padding:13px 22px;border-radius:9px}
+@media(max-width:760px){.pares,.telas{grid-template-columns:minmax(0,1fr)}.tela{min-height:0}}
+</style></head><body>
+<header><div class="in"><a class="marca" href="/">CHARKALI</a>
+<h1>Agenda que se confirma sozinha</h1>
+<p>A pessoa marca, recebe a confirmação, é lembrada na véspera e, se não pagar, o horário volta pra agenda. Você acompanha sem precisar mandar mensagem por mensagem.</p></div></header>
+
+<section><div class="in"><h2>O que muda no seu dia</h2><div class="pares">
+<div><h3>Hoje, na mão</h3><ul><li>Responder cada pessoa pra achar um horário.</li><li>Lembrar uma por uma na véspera.</li><li>Cobrar quem reservou e não pagou.</li></ul></div>
+<div><h3>Com o sistema</h3><ul><li>A pessoa escolhe o horário livre e recebe a confirmação.</li><li>O lembrete sai sozinho.</li><li>Reserva sem pagamento recebe um aviso e depois é liberada.</li></ul></div>
+</div></div></section>
+
+<section class="demo"><div class="in"><h2>Teste agora, como cliente</h2>
+<p class="aviso">O Estúdio Lume é um negócio fictício. Nenhuma mensagem é enviada e nada do que você tocar fica guardado.</p>
+<div class="telas">
+<div class="tela"><h3>Celular da cliente</h3><p class="sub" id="quando">Estúdio Lume, limpeza de pele</p><div class="msgs" id="msgs" aria-live="polite"></div><div class="acoes" id="acoes"></div></div>
+<div class="tela"><h3>Agenda do estúdio</h3><p class="sub">O que você vê, sem fazer nada</p><div id="agenda"></div><p class="nota" id="nota"></p></div>
+</div></div></section>
+
+<footer><div class="in"><h2>Quer ver isso com a sua agenda?</h2>
+<p>Me conta como você marca hoje. Eu digo o que dá pra automatizar e o que não compensa.</p>
+<a class="zap" href="https://wa.me/5519997365999?text=Oi%2C%20testei%20a%20demonstra%C3%A7%C3%A3o%20da%20agenda%20e%20quero%20conversar." target="_blank" rel="noopener">Chamar no WhatsApp</a></div></footer>
+<script>
+const $=i=>document.getElementById(i),HORAS=['9h','11h','14h','16h30'];let hora,estado;
+function msg(t,q,eu){const d=document.createElement('div');d.className='msg'+(eu?' eu':'');d.textContent=t;if(q){const s=document.createElement('small');s.textContent=q;d.prepend(s)}$('msgs').append(d)}
+function acoes(l){$('acoes').replaceChildren(...l.map(([t,f],i)=>{const b=document.createElement('button');b.textContent=t;if(!i)b.className='cheio';b.onclick=f;return b}))}
+function agenda(e,cl,nota){estado=e;$('agenda').replaceChildren(...HORAS.map(h=>{const d=document.createElement('div');d.className='linha';const b=document.createElement('b'),s=document.createElement('span');b.textContent='Quinta, '+h;const m=h===hora&&e;s.textContent=m?e:'Livre';s.className=m?cl:'liv';d.append(b,s);return d}));$('nota').textContent=nota||''}
+function inicio(){hora=null;$('msgs').replaceChildren();msg('Oi, qual horário de quinta fica melhor pra você?','Estúdio Lume');
+ acoes(HORAS.map(h=>[h,()=>reservar(h)]));$('acoes').querySelectorAll('button').forEach(b=>b.className='');agenda('', '', 'Escolha um horário no celular da cliente.')}
+function reservar(h){hora=h;msg('Quinta, '+h,null,1);msg('Horário reservado: quinta, '+h+'. Pra garantir, é só concluir o pagamento.','Agora');
+ agenda('Reservado','esp','O horário saiu da agenda. Ninguém mais consegue marcar por cima.');acoes([['Pagar',pagar],['Não pagar',esperar]])}
+function pagar(){msg('Pagamento feito',null,1);msg('Tudo certo. Sua limpeza de pele está confirmada pra quinta, '+hora+'.','Agora');
+ agenda('Pago','ok','Você recebe um aviso só, com nome, horário e pagamento.');acoes([['Avançar pra véspera',vespera]])}
+function esperar(){msg('Seu horário de quinta, '+hora+', ainda está guardado. Quer concluir o pagamento?','2 horas depois');
+ agenda('Aguardando pagamento','esp','O lembrete saiu sozinho. Você pode segurar a reserva com um toque.');acoes([['Pagar',pagar],['Continuar sem pagar',liberar]])}
+function liberar(){msg('Liberei o horário de quinta. Quando quiser, é só escolher outro.','24 horas depois');
+ agenda('', '', 'O horário voltou pra agenda e pode ser marcado por outra pessoa.');acoes([['Começar de novo',inicio]])}
+function vespera(){msg('Passando pra lembrar: sua limpeza de pele é amanhã, '+hora+'. Você confirma?','Quarta, véspera');acoes([['Confirmo',confirmar],['Preciso remarcar',remarcar]]);agenda('Lembrete enviado','esp','O lembrete saiu sozinho na véspera.')}
+function confirmar(){msg('Confirmo',null,1);msg('Combinado. Até amanhã.','Quarta, véspera');agenda('Confirmado','ok','Cliente confirmada. Você não mandou nenhuma mensagem.');acoes([['Começar de novo',inicio]])}
+function remarcar(){msg('Preciso remarcar',null,1);msg('Sem problema. Escolha outro horário e o seu pagamento continua valendo.','Quarta, véspera');agenda('', '', 'O horário voltou pra agenda na hora.');acoes([['Começar de novo',inicio]])}
+inicio();
+</script></body></html>
