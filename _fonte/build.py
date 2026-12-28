@@ -5,6 +5,8 @@ out = root / 'site'
 src = root / '_fonte'
 
 # Contato público aprovado, lido do texto aprovado da política
+# WhatsApp da Charkali (número aprovado em 27/12/2026)
+WHATSAPP = 'https://wa.me/5519997365999?text=Oi%2C%20vim%20pelo%20site%20da%20Charkali%20e%20quero%20conversar%20sobre%20um%20sistema.'
 CONTACT = re.search(r'mailto:([^)?\s]+)', (src / 'privacidade.md').read_text()).group(1)
 
 # Geometria do símbolo (viewBox 0 0 200 200): triângulo + espiral num traço só
@@ -49,9 +51,11 @@ body.home{background:var(--grafite);color:var(--marfim)}
 .hero .id{align-self:end;padding-bottom:clamp(24px,8vh,96px)}
 .hero h1{margin:0;font-size:clamp(48px,6.6vw,108px);line-height:.9;font-weight:600;font-family:var(--serif);letter-spacing:.12em;margin-left:-.04em}
 .hero .ramo{margin:clamp(18px,2.4vw,30px) 0 0;max-width:20ch;font-size:clamp(19px,1.7vw,25px);line-height:1.32;font-weight:400;color:var(--marfim)}
-.hero .contato{display:inline-block;margin-top:clamp(28px,4vw,48px);font-size:16px;color:var(--nevoa);text-decoration:none;
-  border-bottom:1px solid var(--linha-escura);padding-bottom:6px;transition:color .2s,border-color .2s}
+.hero .contato{display:inline-block;margin-top:calc(clamp(28px,4vw,48px) - 11px);font-size:16px;color:var(--nevoa);text-decoration:none;
+  border-bottom:1px solid var(--linha-escura);padding-top:11px;padding-bottom:6px;transition:color .2s,border-color .2s}
 .hero .contato:hover{color:var(--marfim);border-color:var(--marfim)}
+.contato+br+.contato{margin-top:3px}
+@media (max-width:359px){.home h1{font-size:38px}}
 .hero .figura{justify-self:center;width:min(86%,520px);color:var(--marfim)}
 .draw{display:block;width:100%;height:auto;overflow:visible}
 .draw .stroke{stroke:var(--marfim);stroke-dasharray:1;stroke-dashoffset:0}
@@ -80,7 +84,7 @@ body.home{background:var(--grafite);color:var(--marfim)}
 /* Páginas de documento */
 .topo{background:var(--grafite);color:var(--marfim)}
 .topo .in{max-width:1180px;margin:0 auto;padding:18px clamp(20px,4vw,48px);display:flex;align-items:center;justify-content:space-between;gap:20px}
-.topo a.marca{display:flex;align-items:center;gap:12px;text-decoration:none}
+.topo a.marca{display:flex;align-items:center;gap:12px;text-decoration:none;padding:7px 0;margin:-7px 0}
 .topo svg{width:28px;height:28px}
 .topo .wordmark{font-size:20px}
 .topo nav{display:flex;gap:22px;font-size:14.5px}
@@ -129,7 +133,7 @@ def rodape():
             f'<p>Desenvolvimento de sistemas e automação</p></div></div></div>'
             f'<div><h2>Documentos</h2><ul>{links}</ul></div>'
             f'<div><h2>Empresa</h2><p>65.542.364 Charlotte Venditti Hebling<br>CNPJ 65.542.364/0001-49<br>Campinas, SP, Brasil</p>'
-            f'<p style="margin-top:10px"><a href="mailto:{CONTACT}">{CONTACT}</a></p></div>'
+            f'<p style="margin-top:10px"><a href="mailto:{CONTACT}">{CONTACT}</a><br><a href="{WHATSAPP}">WhatsApp (19) 99736-5999</a></p></div>'
             f'<p class="fim">© 2026 Charkali</p></div></footer>')
 
 
@@ -183,7 +187,7 @@ for s, n in DOCS:
 home = (head('Charkali · Desenvolvimento de sistemas e automação', 'Charkali: desenvolvimento de sistemas e automação.', '/')
         + '<body class="home"><main class="hero"><div class="id"><h1>CHARKALI</h1>'
         + '<p class="ramo">Desenvolvimento de sistemas e automação</p>'
-        + f'<a class="contato" href="mailto:{CONTACT}">{CONTACT}</a></div>'
+        + f'<a class="contato" href="mailto:{CONTACT}">{CONTACT}</a><br><a class="contato" href="{WHATSAPP}">WhatsApp (19) 99736-5999</a></div>'
         + f'<div class="figura">{HERO_MARK}</div></main>{rodape()}</body></html>\n')
 (out / 'index.html').write_text(home)
 

@@ -28,9 +28,11 @@ body.home{background:var(--grafite);color:var(--marfim)}
 .hero .id{align-self:end;padding-bottom:clamp(24px,8vh,96px)}
 .hero h1{margin:0;font-size:clamp(48px,6.6vw,108px);line-height:.9;font-weight:600;font-family:var(--serif);letter-spacing:.12em;margin-left:-.04em}
 .hero .ramo{margin:clamp(18px,2.4vw,30px) 0 0;max-width:20ch;font-size:clamp(19px,1.7vw,25px);line-height:1.32;font-weight:400;color:var(--marfim)}
-.hero .contato{display:inline-block;margin-top:clamp(28px,4vw,48px);font-size:16px;color:var(--nevoa);text-decoration:none;
-  border-bottom:1px solid var(--linha-escura);padding-bottom:6px;transition:color .2s,border-color .2s}
+.hero .contato{display:inline-block;margin-top:calc(clamp(28px,4vw,48px) - 11px);font-size:16px;color:var(--nevoa);text-decoration:none;
+  border-bottom:1px solid var(--linha-escura);padding-top:11px;padding-bottom:6px;transition:color .2s,border-color .2s}
 .hero .contato:hover{color:var(--marfim);border-color:var(--marfim)}
+.contato+br+.contato{margin-top:3px}
+@media (max-width:359px){.home h1{font-size:38px}}
 .hero .figura{justify-self:center;width:min(86%,520px);color:var(--marfim)}
 .draw{display:block;width:100%;height:auto;overflow:visible}
 .draw .stroke{stroke:var(--marfim);stroke-dasharray:1;stroke-dashoffset:0}
@@ -59,7 +61,7 @@ body.home{background:var(--grafite);color:var(--marfim)}
 /* Páginas de documento */
 .topo{background:var(--grafite);color:var(--marfim)}
 .topo .in{max-width:1180px;margin:0 auto;padding:18px clamp(20px,4vw,48px);display:flex;align-items:center;justify-content:space-between;gap:20px}
-.topo a.marca{display:flex;align-items:center;gap:12px;text-decoration:none}
+.topo a.marca{display:flex;align-items:center;gap:12px;text-decoration:none;padding:7px 0;margin:-7px 0}
 .topo svg{width:28px;height:28px}
 .topo .wordmark{font-size:20px}
 .topo nav{display:flex;gap:22px;font-size:14.5px}
@@ -112,4 +114,4 @@ body.home{background:var(--grafite);color:var(--marfim)}
 <p>As conversas que ficam no próprio aplicativo do WhatsApp, no seu celular e no da empresa que te atendeu, não são controladas pela Charkali. Para apagá-las, use as opções do próprio WhatsApp ou fale com a empresa. Dados que a lei obriga a guardar são mantidos apenas pelo prazo legal.</p>
 <h2 id="para-nao-receber-mais-mensagens">Para não receber mais mensagens</h2>
 <p>Avise a empresa que te atende ou escreva para <a href="mailto:chaarkali@gmail.com">chaarkali@gmail.com</a>. O sistema da Charkali deixa de enviar mensagens automáticas para o seu número.</p>
-<p>Veja também: <a href="/privacidade">Política de Privacidade</a></p></article></main><footer class="rodape"><div class="in"><div class="marca-col"><div class="marca"><svg class="" viewBox="0 0 200 200" aria-hidden="true"><path d="M100 156 L26 156 L100 28 L174 156 L100 156" fill="none" stroke="currentColor" stroke-width="9" stroke-linejoin="miter" stroke-miterlimit="10"/><path d="M100 29.5 L100 71.646 A33 33 0 0 1 126.5 104 A26.5 26.5 0 0 1 73.5 104 A20 20 0 0 1 113.5 104 A13.5 13.5 0 0 1 86.5 104 A7 7 0 0 1 100.5 104" fill="none" stroke="currentColor" stroke-width="9" stroke-linejoin="miter"/></svg><div><span class="wordmark">CHARKALI</span><p>Desenvolvimento de sistemas e automação</p></div></div></div><div><h2>Documentos</h2><ul><li><a href="/privacidade">Política de Privacidade</a></li><li><a href="/termos">Termos de Uso</a></li><li><a href="/exclusao-de-dados">Exclusão de dados</a></li></ul></div><div><h2>Empresa</h2><p>65.542.364 Charlotte Venditti Hebling<br>CNPJ 65.542.364/0001-49<br>Campinas, SP, Brasil</p><p style="margin-top:10px"><a href="mailto:chaarkali@gmail.com">chaarkali@gmail.com</a></p></div><p class="fim">© 2026 Charkali</p></div></footer></body></html>
+<p>Veja também: <a href="/privacidade">Política de Privacidade</a></p></article></main><footer class="rodape"><div class="in"><div class="marca-col"><div class="marca"><svg class="" viewBox="0 0 200 200" aria-hidden="true"><path d="M100 156 L26 156 L100 28 L174 156 L100 156" fill="none" stroke="currentColor" stroke-width="9" stroke-linejoin="miter" stroke-miterlimit="10"/><path d="M100 29.5 L100 71.646 A33 33 0 0 1 126.5 104 A26.5 26.5 0 0 1 73.5 104 A20 20 0 0 1 113.5 104 A13.5 13.5 0 0 1 86.5 104 A7 7 0 0 1 100.5 104" fill="none" stroke="currentColor" stroke-width="9" stroke-linejoin="miter"/></svg><div><span class="wordmark">CHARKALI</span><p>Desenvolvimento de sistemas e automação</p></div></div></div><div><h2>Documentos</h2><ul><li><a href="/privacidade">Política de Privacidade</a></li><li><a href="/termos">Termos de Uso</a></li><li><a href="/exclusao-de-dados">Exclusão de dados</a></li></ul></div><div><h2>Empresa</h2><p>65.542.364 Charlotte Venditti Hebling<br>CNPJ 65.542.364/0001-49<br>Campinas, SP, Brasil</p><p style="margin-top:10px"><a href="mailto:chaarkali@gmail.com">chaarkali@gmail.com</a><br><a href="https://wa.me/5519997365999?text=Oi%2C%20vim%20pelo%20site%20da%20Charkali%20e%20quero%20conversar%20sobre%20um%20sistema.">WhatsApp (19) 99736-5999</a></p></div><p class="fim">© 2026 Charkali</p></div></footer></body></html>
