@@ -41,7 +41,7 @@ Um Google Apps Script que roda sozinho, sem servidor e sem mensalidade:
 - Lembra quem reservou e não pagou em 2 horas e libera o horário em 24 horas.
 - Limita as remarcações e guarda a ficha de anamnese.
 - Pede depoimento três dias depois da sessão, só para quem autorizou na ficha.
-- Manda um relatório diário do funil, apaga dados com mais de 12 meses e avisa quando a cota de e-mails do dia está perto do fim.
+- Manda um relatório diário do funil, apaga os Mapeamentos sem compra e as reservas com mais de 12 meses e avisa quando a cota de e-mails do dia está perto do fim.
 
 ```
 página e Mapeamento ──► Apps Script ──► planilha (Mapeamentos, Anamneses)
@@ -66,7 +66,7 @@ gatilho a cada 15 min ──► lembretes, reservas sem pagamento, depoimentos,
 | Segredos fora do código | Os tokens da Ticto e do Calendly ficam nas Propriedades do script, nunca no repositório. |
 | Horário reservado tem prazo | Quem marca e não paga recebe um lembrete em 2 horas. Em 24 horas a automação libera o horário, para a agenda não ficar presa. |
 | Medição longe de dado sensível | A ferramenta que grava a navegação roda só na página de vendas. Nas páginas com respostas pessoais ou ficha de saúde, ela nem carrega. |
-| Dado com prazo de validade | Mapeamentos e reservas com mais de 12 meses são apagados sozinhos, uma vez por mês. O que não existe mais não vaza. |
+| Dado com prazo de validade | Mapeamentos de quem não comprou e reservas com mais de 12 meses são apagados automaticamente, uma vez por mês. O que não existe mais não vaza. |
 | Cloudflare Pages com domínio próprio | Publica direto deste repositório a cada atualização, sem custo de hospedagem. |
 
 ## O que deu errado e como corrigi
