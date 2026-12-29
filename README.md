@@ -69,6 +69,24 @@ gatilho a cada 15 min ──► lembretes, reservas sem pagamento, depoimentos,
 | Dado com prazo de validade | Mapeamentos de quem não comprou e reservas com mais de 12 meses são apagados automaticamente, uma vez por mês. O que não existe mais não vaza. |
 | Cloudflare Pages com domínio próprio | Publica direto deste repositório a cada atualização, sem custo de hospedagem. |
 
+## Design: o que observei e ajustei
+
+Revisei a página usando de verdade, no celular e no computador. Cada ajuste partiu de algo que atrapalhava a leitura, o alinhamento ou a imersão.
+
+| O que observei | O que mudou |
+|---|---|
+| Um elemento alinhado no celular saía do lugar no monitor. | Conferi a página em 12 larguras de tela, de 320 a 2560 px. O logo acompanha o texto, e a geometria fica no centro em qualquer aparelho (design responsivo). |
+| As molduras dos blocos quebravam a imersão. | Retirei as bordas, e os blocos se fundem ao fundo. |
+| A foto do topo parecia recortada e colada. | O retrato se funde a uma nebulosa nas cores da marca, o que dá profundidade sem atrapalhar o texto. |
+| O efeito de água distorcia o retrato e dava um tom de humor. Era uma leitura literal do conceito visual, um aquário vazio iluminado por dentro. | Retirei a água e mantive o essencial da referência: a luz, a profundidade e as três cores. |
+| O movimento do topo precisava ter relação com o método, a Desintegração Visceral. | Ao toque, o retrato se solta em partículas e se forma de novo mais abaixo. O efeito traduz a ideia de desfazer e refazer. |
+| As partículas disputavam atenção com o texto. | Ficaram menores, mais translúcidas e concentradas nas laterais. |
+| As fotos dos cartões tinham tamanhos e cortes diferentes, o que deixava buracos e quebrava a simetria. | As fotos aparecem inteiras, em tamanho médio e com bordas suaves, numa grade simétrica e fácil de comparar. |
+| Alguns botões no meio do texto faziam a pessoa pular a leitura. | Retirei os desvios, e a leitura segue contínua até a decisão. |
+| A página abria no meio do texto. O problema estava no link: os atalhos internos deixavam um marcador no endereço (`#`). | Mantive os atalhos e retirei o marcador. Quem recebe o link começa do início. |
+
+No celular, ampliei a área de toque dos links. Quem prefere menos movimento no aparelho vê a página sem animações (acessibilidade).
+
 ## O que deu errado e como corrigi
 
 | O que aconteceu | Como corrigi |
