@@ -75,8 +75,8 @@ gatilho a cada 15 min ──► lembretes, reservas sem pagamento, depoimentos,
 |---|---|
 | A primeira versão tinha um endereço que repassava qualquer instrução do navegador para a API paga. A chave estava escondida, mas qualquer pessoa podia gastar os meus créditos. | Troquei a leitura por textos revisados e apaguei o endpoint. |
 | Escrevi a política de privacidade e os redirecionamentos pensando na Vercel, e o domínio era servido pela Cloudflare. | Conferi o cabeçalho da resposta do site no ar e refiz o que dependia disso. |
-| No celular, a parte de baixo da geometria do topo aparecia cortada. Minha conferência media a posição e não via o corte. | Ajustei o `overflow` da seção e a conferência passou a detectar corte. |
-| Em outro projeto, um agente no WhatsApp feito em n8n se perdeu quando o período de teste acabou, sem cópia dos fluxos. | Neste, o código da automação fica versionado aqui. |
+| Percebi no meu celular que a parte de baixo da geometria do topo estava cortada. O teste automático media a posição e não via o corte. | Ajustei o `overflow` da seção e a conferência passou a detectar corte. |
+| Em outro projeto, um agente no WhatsApp feito em n8n se perdeu quando o período de teste acabou, sem cópia dos fluxos. | Refiz o agente do zero, com o código e o fluxo guardados no GitHub: [cfo-abundancia](https://github.com/chaary-ai/cfo-abundancia). |
 
 ## Testes
 
