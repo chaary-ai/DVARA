@@ -55,6 +55,10 @@ body.home{background:var(--grafite);color:var(--marfim)}
   border-bottom:1px solid var(--linha-escura);padding-top:11px;padding-bottom:6px;transition:color .2s,border-color .2s}
 .hero .contato:hover{color:var(--marfim);border-color:var(--marfim)}
 .contato+br+.contato{margin-top:3px}
+.hero .teste{display:table;margin-top:clamp(26px,3.4vw,42px);background:var(--marfim);color:var(--grafite);font-size:17px;font-weight:600;line-height:1.3;text-align:center;text-wrap:balance;
+  text-decoration:none;padding:14px 22px;border-radius:9px;transition:background .2s}
+.hero .teste:hover{background:#fff}
+.hero .teste+.contato{margin-top:clamp(14px,2vw,24px)}
 @media (max-width:359px){.home h1{font-size:38px}}
 .hero .figura{justify-self:center;width:min(86%,520px);color:var(--marfim)}
 .draw{display:block;width:100%;height:auto;overflow:visible}
@@ -114,6 +118,7 @@ body.home{background:var(--grafite);color:var(--marfim)}
   .hero .id{padding-bottom:0;text-align:center}
   .hero h1{margin-left:0;padding-left:.12em}
   .hero .ramo{margin-left:auto;margin-right:auto}
+  .hero .teste{margin-left:auto;margin-right:auto}
   .rodape .in{grid-template-columns:1fr 1fr}
   .rodape .marca-col{grid-column:1/-1}
   .doc{grid-template-columns:1fr}
@@ -187,6 +192,7 @@ for s, n in DOCS:
 home = (head('Charkali · Desenvolvimento de sistemas e automação', 'Charkali: desenvolvimento de sistemas e automação.', '/')
         + '<body class="home"><main class="hero"><div class="id"><h1>CHARKALI</h1>'
         + '<p class="ramo">Desenvolvimento de sistemas e automação</p>'
+        + '<a class="teste" href="/agenda">Teste a agenda que se confirma sozinha</a>'
         + f'<a class="contato" href="mailto:{CONTACT}">{CONTACT}</a><br><a class="contato" href="{WHATSAPP}">WhatsApp (19) 99736-5999</a></div>'
         + f'<div class="figura">{HERO_MARK}</div></main>{rodape()}</body></html>\n')
 (out / 'index.html').write_text(home)
