@@ -51,6 +51,7 @@ body.home{background:var(--grafite);color:var(--marfim)}
 .hero .id{align-self:end;padding-bottom:clamp(24px,8vh,96px)}
 .hero h1{margin:0;font-size:clamp(48px,6.6vw,108px);line-height:.9;font-weight:600;font-family:var(--serif);letter-spacing:.12em;margin-left:-.04em}
 .hero .ramo{margin:clamp(18px,2.4vw,30px) 0 0;max-width:20ch;font-size:clamp(19px,1.7vw,25px);line-height:1.32;font-weight:400;color:var(--marfim)}
+.hero .prova{margin:clamp(12px,1.5vw,18px) 0 0;max-width:40ch;font-size:16px;line-height:1.5;color:var(--nevoa);text-wrap:balance}
 .hero .contato{display:inline-block;margin-top:calc(clamp(28px,4vw,48px) - 11px);font-size:16px;color:var(--nevoa);text-decoration:none;
   border-bottom:1px solid var(--linha-escura);padding-top:11px;padding-bottom:6px;transition:color .2s,border-color .2s}
 .hero .contato:hover{color:var(--marfim);border-color:var(--marfim)}
@@ -117,7 +118,7 @@ body.home{background:var(--grafite);color:var(--marfim)}
   .hero .figura{order:-1;justify-self:center;width:min(58vw,300px);margin:8px 0 28px}
   .hero .id{padding-bottom:0;text-align:center}
   .hero h1{margin-left:0;padding-left:.12em}
-  .hero .ramo{margin-left:auto;margin-right:auto}
+  .hero .ramo,.hero .prova{margin-left:auto;margin-right:auto}
   .hero .teste{margin-left:auto;margin-right:auto}
   .rodape .in{grid-template-columns:1fr 1fr}
   .rodape .marca-col{grid-column:1/-1}
@@ -192,6 +193,7 @@ for s, n in DOCS:
 home = (head('Charkali · Desenvolvimento de sistemas e automação', 'Charkali: desenvolvimento de sistemas e automação.', '/')
         + '<body class="home"><main class="hero"><div class="id"><h1>CHARKALI</h1>'
         + '<p class="ramo">Desenvolvimento de sistemas e automação</p>'
+        + '<p class="prova">Empresa verificada pela Meta e Provedora de Tecnologia do WhatsApp. Trabalhamos com a API oficial.</p>'
         + '<a class="teste" href="/agenda">Teste a agenda que se confirma sozinha</a>'
         + f'<a class="contato" href="mailto:{CONTACT}">{CONTACT}</a><br><a class="contato" href="{WHATSAPP}">WhatsApp (19) 99736-5999</a></div>'
         + f'<div class="figura">{HERO_MARK}</div></main>{rodape()}</body></html>\n')
