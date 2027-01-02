@@ -409,7 +409,7 @@ function confirmarCliente_(x) {
     '<p><b>Se precisar mudar</b></p><ul style="padding-left:20px;margin:0 0 14px">' +
     '<li>Você pode remarcar até 2 vezes, com pelo menos 24 horas de antecedência, pelo botão Reagendar do e-mail de lembrete.</li>' +
     '<li>Se desistir em até 7 dias depois da compra, antes da sessão, o valor volta inteiro.</li>' +
-    '<li>Depois da primeira remarcação, o valor não é mais devolvido.</li>' +
+    '<li>Depois desses 7 dias, o valor não é mais devolvido.</li>' +
     '<li>Falta sem aviso com 24 horas de antecedência conta como sessão realizada, sem reembolso.</li></ul>' +
     '<p>Está tudo na <a href="' + SITE_URL + '/remarcacao.html">política de remarcação</a>.</p>' +
     '<p>Um dia antes, chega um lembrete pra você confirmar. Qualquer dúvida, é só me chamar no <a href="https://wa.me/' + WHATS_CHARLOTTE + '">WhatsApp</a>.</p>' +
