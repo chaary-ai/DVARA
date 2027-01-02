@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#000000">
 <link rel="preload" href="assets/fonts/intel-one-mono-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fotos/charlotte-topo.webp" as="image" fetchpriority="high">
+<link rel="preload" href="assets/fotos/charlotte-topo-v2.webp" as="image" fetchpriority="high">
 <title>DVÄRA · Medicina Viva</title>
 <meta name="claude:search" content="Página de vendas do DVÄRA, projeto de transmutação de consciência. Abre com um retrato de estúdio sobre uma nebulosa escura em vinho e âmbar; o rosto se solta em poeira ao toque e se regenera e, na descida, se desfaz em poeira que boia pela página até se juntar num segundo retrato. Fundo preto, texto claro e um convite para fazer o Mapeamento Visceral gratuito.">
 <meta name="description" content="Você faz o trabalho, sente abrir, sai mais forte. Dias depois, o automático volta. O DVÄRA trabalha na camada onde o padrão foi gravado.">
@@ -51,7 +51,7 @@ a{color:inherit}
  radial-gradient(50vmax 40vmax at 60% calc(var(--y,10%) + 36%),rgba(18,122,85,.07),transparent 70%)}
 #prof{position:fixed;left:max(10px,env(safe-area-inset-left));top:18vh;bottom:18vh;width:1px;background:rgba(167,169,172,.18);z-index:3;pointer-events:none}
 #prof i{position:absolute;left:-2px;top:var(--p,0%);width:5px;height:5px;border-radius:50%;background:var(--branco);box-shadow:0 0 10px 2px rgba(190,200,230,.6)}
-main{position:relative}
+main{position:relative;z-index:1} /* na frente dos fundos fixos: sem isto, o WebKit (iPhone, Safari) pode esconder o texto */
 </style>
 <header id="atalhos">
  <a href="#topo" aria-label="Voltar ao topo"><img src="assets/marca/logo-dvara-branco-720.png" alt="DVÄRA" width="720" height="185"></a>
@@ -66,7 +66,7 @@ main{position:relative}
 <main>
 
 <style>
-#topo{position:relative;overflow:hidden;overflow:clip visible;min-height:100svh;display:grid;grid-template-rows:auto 1fr;padding:max(18px,env(safe-area-inset-top)) max(6vw,22px) 28px}
+#topo{position:relative;min-height:100svh;display:grid;grid-template-rows:auto 1fr;padding:max(18px,env(safe-area-inset-top)) max(6vw,22px) 28px}
 /* Nebulosa quente e escura atrás de tudo, derivando bem devagar */
 .nebulosa{position:fixed;inset:-6%;z-index:0;pointer-events:none;background:#0a0306 url(assets/fotos/nebulosa.webp) 62% 40%/cover no-repeat;animation:nebula 60s ease-in-out infinite alternate;will-change:transform}
 @keyframes nebula{to{transform:translate(-2.5%,1.5%) scale(1.06)}}
@@ -78,7 +78,7 @@ main{position:relative}
 #poeira{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;pointer-events:none}
 .heroi{display:grid;align-content:center;gap:clamp(14px,2.4vh,24px);max-width:1240px;width:100%;margin:0 auto}
 .retrato{position:relative;width:min(92vw,calc(50svh * .8127),540px);aspect-ratio:820/1009;margin:0 auto -34px;touch-action:pan-y}
-.retrato img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:1;mix-blend-mode:lighten}
+.retrato img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:1}
 h1{font:700 clamp(1.5rem,6.2vw,2.6rem)/1.12 var(--mono);letter-spacing:-.02em;color:var(--titulo);margin:0;text-wrap:balance}
 h1 span{display:block;margin-top:.35em}
 .sub{margin:0;color:#c9cbce;font-size:clamp(1rem,2.4vw,1.15rem);max-width:36em}
@@ -110,7 +110,7 @@ h1{text-shadow:0 2px 24px rgba(0,0,0,.55)}
 <section id="topo">
  <header><img src="assets/marca/logo-dvara-branco-720.png" alt="DVÄRA" width="720" height="185"></header>
  <div class="heroi">
-  <div class="retrato" id="retrato"><img src="assets/fotos/charlotte-topo.webp" alt="Charlotte Venditti Hebling" width="820" height="1009" fetchpriority="high"></div>
+  <div class="retrato" id="retrato"><img src="assets/fotos/charlotte-topo-v2.webp" alt="Charlotte Venditti Hebling" width="820" height="1009" fetchpriority="high"></div>
   <h1>Você faz o trabalho, sente abrir, sai mais forte. <span>Dias depois, o automático volta.</span></h1>
   <p class="sub">Terapia, cerimônia, retiro, oração, curso. A mesma reação, o mesmo padrão, resultados semelhantes.</p>
   <a class="btn" id="btn-topo" href="/mapeamento?utm_source=pagina&amp;utm_content=topo">FAZER O MAPEAMENTO VISCERAL GRATUITO</a><div class="geo-topo" aria-hidden="true"><svg viewBox="-256 -256 512 512" fill="none" stroke="currentColor" stroke-width="1" vector-effect="non-scaling-stroke" aria-hidden="true"><g vector-effect="non-scaling-stroke"><circle vector-effect="non-scaling-stroke" cx="0" cy="0" r="50"/><circle vector-effect="non-scaling-stroke" cx="0.0" cy="-100.0" r="50"/><circle vector-effect="non-scaling-stroke" cx="-86.6" cy="-50.0" r="50"/><circle vector-effect="non-scaling-stroke" cx="-86.6" cy="50.0" r="50"/><circle vector-effect="non-scaling-stroke" cx="-0.0" cy="100.0" r="50"/><circle vector-effect="non-scaling-stroke" cx="86.6" cy="50.0" r="50"/><circle vector-effect="non-scaling-stroke" cx="86.6" cy="-50.0" r="50"/><circle vector-effect="non-scaling-stroke" cx="0.0" cy="-200.0" r="50"/><circle vector-effect="non-scaling-stroke" cx="-173.21" cy="-100.0" r="50"/><circle vector-effect="non-scaling-stroke" cx="-173.21" cy="100.0" r="50"/><circle vector-effect="non-scaling-stroke" cx="-0.0" cy="200.0" r="50"/><circle vector-effect="non-scaling-stroke" cx="173.21" cy="100.0" r="50"/><circle vector-effect="non-scaling-stroke" cx="173.21" cy="-100.0" r="50"/><path vector-effect="non-scaling-stroke" d="M0 0L0.0 -100.0 M0 0L-86.6 -50.0 M0 0L-86.6 50.0 M0 0L-0.0 100.0 M0 0L86.6 50.0 M0 0L86.6 -50.0 M0 0L0.0 -200.0 M0 0L-173.21 -100.0 M0 0L-173.21 100.0 M0 0L-0.0 200.0 M0 0L173.21 100.0 M0 0L173.21 -100.0 M0.0 -100.0L-86.6 -50.0 M0.0 -100.0L-86.6 50.0 M0.0 -100.0L-0.0 100.0 M0.0 -100.0L86.6 50.0 M0.0 -100.0L86.6 -50.0 M0.0 -100.0L0.0 -200.0 M0.0 -100.0L-173.21 -100.0 M0.0 -100.0L-173.21 100.0 M0.0 -100.0L-0.0 200.0 M0.0 -100.0L173.21 100.0 M0.0 -100.0L173.21 -100.0 M-86.6 -50.0L-86.6 50.0 M-86.6 -50.0L-0.0 100.0 M-86.6 -50.0L86.6 50.0 M-86.6 -50.0L86.6 -50.0 M-86.6 -50.0L0.0 -200.0 M-86.6 -50.0L-173.21 -100.0 M-86.6 -50.0L-173.21 100.0 M-86.6 -50.0L-0.0 200.0 M-86.6 -50.0L173.21 100.0 M-86.6 -50.0L173.21 -100.0 M-86.6 50.0L-0.0 100.0 M-86.6 50.0L86.6 50.0 M-86.6 50.0L86.6 -50.0 M-86.6 50.0L0.0 -200.0 M-86.6 50.0L-173.21 -100.0 M-86.6 50.0L-173.21 100.0 M-86.6 50.0L-0.0 200.0 M-86.6 50.0L173.21 100.0 M-86.6 50.0L173.21 -100.0 M-0.0 100.0L86.6 50.0 M-0.0 100.0L86.6 -50.0 M-0.0 100.0L0.0 -200.0 M-0.0 100.0L-173.21 -100.0 M-0.0 100.0L-173.21 100.0 M-0.0 100.0L-0.0 200.0 M-0.0 100.0L173.21 100.0 M-0.0 100.0L173.21 -100.0 M86.6 50.0L86.6 -50.0 M86.6 50.0L0.0 -200.0 M86.6 50.0L-173.21 -100.0 M86.6 50.0L-173.21 100.0 M86.6 50.0L-0.0 200.0 M86.6 50.0L173.21 100.0 M86.6 50.0L173.21 -100.0 M86.6 -50.0L0.0 -200.0 M86.6 -50.0L-173.21 -100.0 M86.6 -50.0L-173.21 100.0 M86.6 -50.0L-0.0 200.0 M86.6 -50.0L173.21 100.0 M86.6 -50.0L173.21 -100.0 M0.0 -200.0L-173.21 -100.0 M0.0 -200.0L-173.21 100.0 M0.0 -200.0L-0.0 200.0 M0.0 -200.0L173.21 100.0 M0.0 -200.0L173.21 -100.0 M-173.21 -100.0L-173.21 100.0 M-173.21 -100.0L-0.0 200.0 M-173.21 -100.0L173.21 100.0 M-173.21 -100.0L173.21 -100.0 M-173.21 100.0L-0.0 200.0 M-173.21 100.0L173.21 100.0 M-173.21 100.0L173.21 -100.0 M-0.0 200.0L173.21 100.0 M-0.0 200.0L173.21 -100.0 M173.21 100.0L173.21 -100.0"/></g></svg></div>
@@ -597,7 +597,10 @@ function poeira(cv, dados, modo, aoInteirar){
 
 const topo=document.getElementById('topo'), foto=document.getElementById('foto');
 const pequeno = innerWidth<600;
-const b = poeira(document.getElementById('poeira2'), ler(PONTOS_CONDUZ,pequeno?7000:11000), 'junta', q=>{ foto.classList.toggle('inteira', q<.04); });
+let fotoJa=false, fotoT=0;
+const b = poeira(document.getElementById('poeira2'), ler(PONTOS_CONDUZ,pequeno?7000:11000), 'junta', q=>{ if(q<.04) fotoJa=false; foto.classList.toggle('inteira', q<.04||fotoJa); });
+// garantia pra aparelho lento: 3 segundos com a foto na tela e ela aparece inteira, mesmo que a poeira ainda não tenha assentado
+if('IntersectionObserver' in window) new IntersectionObserver(v=>{ clearTimeout(fotoT); if(v[0].isIntersecting) fotoT=setTimeout(()=>{ fotoJa=true; foto.classList.add('inteira'); },3000); else fotoJa=false; },{threshold:.5}).observe(foto);
 if(reduz) foto.classList.add('inteira');
 
 // Topo: a foto nítida em repouso; vira poeira ao abrir, ao toque e na descida, e a poeira cai pela tela junto com a leitura
