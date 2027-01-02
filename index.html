@@ -121,7 +121,7 @@ h1{text-shadow:0 2px 24px rgba(0,0,0,.55)}
  <p>É nessa camada densa, gravada muito antes de qualquer consciência sua, que o DVÄRA trabalha, pra que os dias em que você responde com calma deixem de ser exceção.</p>
  <p class="fecho">Se você chegou até esta frase, alguma parte sua já sabe que o automático não devia mais decidir sozinho.</p>
  <div class="convite">
-  <p><em>Antes de seguir, um convite.</em> Esta página foi escrita pra já te ajudar, mesmo que você nunca agende nada. No caminho tem um exercício pra identificar onde um padrão antigo opera em você, um teste pra saber se a vontade de mudar é sua e uma pergunta pra separar o que é padrão do que é consciência. Na última parte, o Mapeamento Visceral gratuito mostra qual é o seu Filtro, o padrão automático que decide como você reage. Lê até o fim: o que você procura pode estar justamente no parágrafo que você ia pular.</p>
+  <p><em>Antes de seguir, um convite.</em> Esta página foi escrita pra já te ajudar, mesmo que você nunca agende nada. No caminho tem um exercício pra identificar onde um padrão antigo opera em você, um teste pra saber se a vontade de mudar é sua e uma pergunta pra separar o que é padrão do que é consciência. Na última parte, o Mapeamento Visceral gratuito mostra qual é o seu Filtro, o padrão automático que decide como você reage. Lê até o fim.</p>
  </div>
 </section>
 <style>
@@ -137,7 +137,8 @@ h1{text-shadow:0 2px 24px rgba(0,0,0,.55)}
 #fixo{position:fixed;z-index:20;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translate(-50%,140%);transition:transform .45s ease;width:min(92vw,440px)}
 #fixo.on{transform:translate(-50%,0)}
 #fixo .btn{width:100%;box-shadow:0 10px 40px rgba(0,0,0,.65)}
-@media (min-width:900px){#fixo{left:auto;right:28px;transform:translateY(140%);width:auto}#fixo.on{transform:none}}
+/* No computador o botão mora na barra do topo, onde não cobre nenhum texto */
+@media (min-width:1100px){#fixo{left:auto;right:28px;bottom:auto;top:7px;z-index:30;transform:translateY(-180%);width:auto}#fixo.on{transform:none}#fixo .btn{width:auto;min-height:36px;padding:8px 16px;font-size:.68rem;box-shadow:none}#atalhos nav{-webkit-mask-image:none;mask-image:none}}
 
 /* Leitura dos blocos */
 .bloco{max-width:38em;margin:0 auto;padding:clamp(56px,12vh,128px) max(6vw,22px) 0}
@@ -217,7 +218,7 @@ a.discreto{text-decoration:underline;text-decoration-color:rgba(167,169,172,.55)
 .porta .preco{flex:0;color:var(--branco);font:700 .95rem/1 var(--mono)}
 .tambem{max-width:684px;margin:1.2em auto 0;font-size:.95rem}
 .tambem a{color:#c9cbce;text-decoration:underline;text-decoration-color:rgba(167,169,172,.5);text-underline-offset:4px}
-.servico{max-width:38em;margin:3.4em auto 0;padding-top:2.4em;border-top:1px solid rgba(167,169,172,.25);scroll-margin-top:70px}
+.servico{max-width:684px;margin:1.6em auto 0;padding-top:2em;border-top:1px solid rgba(167,169,172,.25);scroll-margin-top:70px}
 .servico h3{font:700 clamp(1.3rem,4.4vw,1.55rem)/1.2 var(--mono);color:var(--titulo);margin:0 0 .3em}
 .meta{color:var(--prata);font-size:.95rem;margin:0 0 1.2em}
 .meta a{color:var(--prata)}
@@ -240,6 +241,12 @@ a.discreto{text-decoration:underline;text-decoration-color:rgba(167,169,172,.55)
 .mais[open] summary{margin-bottom:.8em}
 .compromisso{margin-top:1em}
 .aviso{font-size:.85rem;color:#8d8f93}
+.proc .aviso{font-size:.88rem}
+.proc:not(.com-foto){max-width:736px}
+.ficha strong{color:var(--branco);font:700 1.05rem/1 var(--mono)}
+.dica{font-size:.92rem;margin:0 0 2em!important}
+.proc .abre-s{font-size:1.06rem;color:var(--titulo);font-weight:500}
+#duvidas{scroll-margin-top:84px}
 .imersoes{margin-top:1em}
 .imersoes .btn{margin-top:.6em}
 
@@ -367,133 +374,73 @@ footer .peq{font-size:.85rem}
 <div class="estreito"><p>O DVÄRA é um projeto de transmutação de consciência. O que me move é ver você desintegrar o que pesava no dia em que me procurou e integrar o que veio buscar.</p></div>
 
 <h3 class="subt" id="comecar">Por onde começar</h3>
-<div class="estreito"><p>Existem três portas abertas pra você agendar hoje. Cada uma responde a um momento diferente.</p></div>
-<ul class="portas"><li class="porta">
- <a class="porta-t" href="#panorama"><span>Sessão Panorama</span><small>a entrada dos processos</small></a>
- <p>Pra quando a mesma reação continua disparando mesmo depois de você entender de onde vem.</p>
- <a class="btn" href="/mapeamento?utm_source=pagina&amp;utm_content=portas">Fazer o Mapeamento e agendar a Panorama</a>
-</li><li class="porta">
- <a class="porta-t" href="#expansao-a-seco"><span>Expansão a Seco</span><small>pra quem está na jornada das medicinas ou de imersões espirituais</small></a>
- <p>Preparo antes da cerimônia ou da imersão, escuta e direção depois.</p><p class="preco">R$ 222</p>
- <a class="btn sec" href="/expansao">Agendar Expansão a Seco</a>
-</li><li class="porta">
- <a class="porta-t" href="#espelho"><span>Sessão Espelho</span><small>o conselho do seu momento</small></a>
- <p>Pra quando você precisa de um conselho que ninguém à sua volta consegue dar.</p><p class="preco">R$ 333</p>
- <a class="btn sec" href="/espelho">Agendar Sessão Espelho</a>
-</li></ul>
-<p class="tambem"><a href="#velas">E as velas ritualísticas da Chama da Serpente, feitas à mão sob encomenda.</a></p>
 
 <article class="servico" id="panorama">
  <h3>Sessão Panorama</h3>
- <p class="meta">1h50, individual, online ou presencial em Campinas.</p>
- <p>Você já entendeu de onde vem, já falou sobre isso, e a mesma reação continua disparando: a raiva fora de proporção, o medo sem explicação, o mesmo tipo de relação se repetindo, uma dor que o médico já investigou e continua ali.</p>
-<p>A Panorama é a porta de entrada de todo processo terapêutico do DVÄRA. A Medicina a Seco, o DVÄRA Reset e a Descida para Si só começam depois dela, porque é nela que eu vejo qual é o seu.</p>
-<p><strong>O caminho até ela começa pelo Mapeamento.</strong> São 8 perguntas, gratuitas, que levam poucos minutos. No fim você recebe na hora a leitura do seu Filtro, o padrão automático que decide como você reage antes de você pensar e te faz repetir escolhas que você já sabe que te machucam.</p>
-<p><strong>Logo abaixo da leitura já está a agenda</strong>, com os dias e horários disponíveis pra você escolher. Em seguida vem o pagamento, que garante a sua reserva. Depois dele, chega no seu e-mail a anamnese, pra você preencher com o seu histórico, e todas as informações da sessão.</p>
-<p>Eu leio tudo antes de te encontrar, então você não começa do zero.</p>
-<p><strong>Conversa.</strong> Você me conta o que está vivendo, e eu vou mapeando onde o padrão se repete, o que ele protege e há quanto tempo está ali.</p>
-<p><strong>Preparo.</strong> Eu te explico o que vai acontecer e desmonto o que você imagina sobre hipnose.</p>
-<p><strong>Teste de imersão.</strong> São duas opções: uma meditação guiada curta, da Descida para Si, ou uma hipnose curta, da Medicina a Seco. Eu te oriento sobre qual faz mais sentido pro seu caso, e a escolha final é sua. É aqui que você descobre, na experiência, se isso é pra você antes de investir em qualquer processo.</p>
-<p><strong>Os benefícios da Panorama.</strong> A experiência vivida de como é entrar nesse estado. Um direcionamento claro do que está comandando as suas reações sem você perceber, inclusive da parte sua que trava aquilo que você quer. Um desafio de 7 dias montado pra você. E um retorno de 20 minutos, sem custo, pra gente ver o que começou a se mover depois da Panorama.</p>
-<p><a class="discreto" href="#remarcar">Remarcação e cancelamento estão nas Dúvidas.</a></p>
- <div class="acao"><a class="btn" href="/mapeamento?utm_source=pagina&amp;utm_content=panorama">Fazer o Mapeamento Visceral gratuito</a></div>
+ <p class="meta">a entrada dos processos</p>
+ <p>Uma conversa pra ver o panorama da sua vida e uma experiência curta, de hipnoterapia ou de meditação guiada. Você sai sabendo qual caminho seguir.</p>
+ <p class="meta ficha"><strong>R$ 222</strong> · 1h50 · individual · online ou presencial em Campinas</p>
+ <p>Já fez o Mapeamento gratuito? Agende direto por aqui, sem responder de novo.</p>
+ <div class="acao"><a class="btn" href="/mapeamento?agendar&amp;utm_source=pagina&amp;utm_content=panorama">Agendar Sessão Panorama</a></div>
+ <p class="dica"><a class="discreto" href="/mapeamento?utm_source=pagina&amp;utm_content=cartao">Ainda não fez? Comece por ele: quem agenda no fim do Mapeamento paga R$ 177.</a></p>
+ <p><strong>Antes.</strong> Você escolhe o dia e o horário e faz o pagamento, que garante a sua reserva. A anamnese chega no seu <span style="white-space:nowrap">e-mail</span>, com todas as informações da sessão, e eu leio tudo antes de te encontrar.</p>
+ <p><strong>Na sessão.</strong> A gente conversa, e eu vou mapeando onde o padrão se repete e o que ele protege. Depois eu te explico como funciona e você experimenta uma hipnose ou uma meditação guiada. Eu te oriento, e a escolha é sua.</p>
+ <p><strong>O que você leva.</strong> Clareza sobre o que comanda as suas reações, um desafio de 7 dias montado pra você e um retorno de 20 minutos, sem custo, pra ver o que começou a se mover.</p>
+ <p><strong>Depois.</strong> A gente define junto o próximo passo: eu trago a leitura técnica, você traz o que sente que chegou a hora de encarar. Se aparecer algo que pede cuidado médico ou psicológico, eu te digo.</p>
 </article>
 
-<div class="estreito">
-<h3 class="subt">O que pode sair da Panorama</h3>
-<p>Ao fim da Panorama você não sai com uma lista de opções pra escolher no escuro. A gente olha junto pro que apareceu e define o caminho: eu trago a leitura técnica, você traz o que sente que chegou a hora de atravessar. Se aparecer algo que pede cuidado médico ou psicológico, eu te digo, e o DVÄRA passa a caminhar em paralelo com esse cuidado.</p>
-<p>Numa terapia comum, você fala, sente alívio, e a rotina te engole de volta já no dia seguinte. Aqui eu acompanho. Em todos os caminhos, depois dos encontros, a gente constrói junto os seus próximos passos: mudanças simples e concretas na rotina, na forma de pensar, na forma de conduzir alguma situação da sua vida, num movimento diário do tamanho que a sua realidade comporta, pra desintegrar o que precisa sair e integrar o novo. E eu quero saber se o movimento aconteceu, o que travou, como você está se posicionando fora da sessão.</p>
-</div>
+<h3 class="subt" id="caminhos">Da Panorama saem dois caminhos</h3>
+<div class="estreito"><p>O número de sessões a gente define junto, e você só continua se quiser.</p></div>
 <div class="procs">
 <article class="proc" id="medicina-a-seco">
-<h4>Medicina a Seco</h4><p class="meta">Protocolo Omni Hypnosis: regressão à causa</p>
-<p><strong>Pra quem:</strong> traumas e padrões que se repetem há anos.</p>
-<details class="mais"><summary><span class="vm">Ver mais</span><span class="vn">Ver menos</span></summary>
-<p><strong>Como funciona:</strong> hipnose no protocolo Omni, com regressão até a cena em que a reação foi gravada.</p>
-<p><strong>O que se busca:</strong> que a lembrança perca a carga emocional e a reação que se repetia perca a força.</p>
-<p>É o acesso profundo que muita gente só conhece pelas medicinas da floresta. Aqui ele é feito a seco, sem substância nenhuma. Trauma não mora na parte da mente que entende. Mora no registro gravado lá atrás, que reage por você toda vez que a vida toca naquela ferida, e é esse registro que a gente acessa. É pra quem repete o mesmo tipo de relação com o mundo, com as pessoas e consigo, pra raiva que explode fora de proporção, pro medo que ninguém consegue explicar, pra insegurança que sabota cada passo, pra sensação de escassez que acompanha tudo, mesmo quando falta pouco.</p>
-<p>O número de sessões a gente define depois da Panorama, de acordo com o que o seu caso pede.</p>
-<p><strong>O que é a hipnose, na prática.</strong> A hipnose carrega um tabu construído pelos shows de palco, e não pelo trabalho terapêutico. Toda hipnose é auto-hipnose: quem entra no estado é você, e eu só conduzo. Se você não quiser seguir as instruções, simplesmente não acontece. Por isso ninguém é hipnotizado contra a própria vontade, ninguém faz o que não quer e ninguém conta o que não quer contar. O estado é de relaxamento profundo com a atenção concentrada, e você fica mais consciente do que no dia a dia, não menos. Os olhos costumam ficar fechados só pra evitar distração, mas o trabalho também pode ser feito de olhos abertos. A qualquer momento você pode abrir os olhos e se mexer. E, em geral, você se lembra de tudo depois.</p>
-<p><strong>Como a lembrança perde a força.</strong> Em hipnose, você volta à cena em que aquilo foi gravado e a revive, em vez de só lembrar. Só que agora quem está ali também é a sua versão adulta, com tudo o que viveu e aprendeu desde então. É ela que acolhe a criança que passou por aquilo sem entender o que estava acontecendo, e explica o que aquela criança não tinha como saber. E é aí que acontece a descarga. As emoções que ficaram presas naquele dia finalmente saem: o choro engolido, a raiva que não teve vez, o medo que ninguém viu. Enquanto estavam guardadas, elas operavam sem você saber, decidindo a forma como você reage, como enxerga as pessoas, como conduz a própria vida. Quando saem, a lembrança continua lá, mas deixa de doer e vira só parte da sua história. Isso é ressignificar: a cena perde a carga emocional e ganha um significado novo.</p>
-<p>Sem a carga que a sustentava de forma inconsciente, a reação tende a perder a força que tinha. A raiva deixa de disparar sozinha, o medo deixa de decidir por você, e o enredo que se repetia perde o roteiro.</p>
-</details>
-</article>
-<article class="proc" id="reset">
-<h4>DVÄRA Reset</h4><p class="meta">Uma sessão pra resolver, com retorno incluído: Método HypnoFlash, da Omni Hypnosis</p>
-<p>Às vezes a vida inteira está em ordem, e uma pedra só atrapalha o caminho todo.</p>
-<details class="mais"><summary><span class="vm">Ver mais</span><span class="vn">Ver menos</span></summary>
-<p><strong>Pra quem:</strong> uma questão só, clara e delimitada: uma dor já investigada pelo médico, um medo específico (de avião, de dirigir, de agulha, de falar em público), a gagueira, um tique, uma mania, uma compulsão.</p>
-<p><strong>Como funciona:</strong> uma sessão de hipnose no protocolo Omni, com o HypnoFlash quando o alvo é dor, e um retorno três dias depois.</p>
-<p><strong>O que se busca:</strong> alívio já na primeira sessão. O retorno confirma e reforça, se for preciso.</p>
-<p><strong>O que é o HypnoFlash.</strong> Um método exclusivo da Omni, ensinado só a hipnoterapeutas certificados, que a própria Omni descreve como rápido sobre sintomas específicos, principalmente dor: a dor de cabeça que volta toda semana, a tensão nas costas que não cede, a dor que piora sempre que a sua fase de vida fica mais tensa.</p>
-<p>Antes de tudo vem a conversa que tira cada medo que você tem sobre hipnose. Essa conversa já é parte do trabalho. Depois, em hipnose, a gente vai direto ao ponto. Quando o alvo é um medo, um tique ou uma compulsão, eu te conduzo até a primeira vez em que aquela reação foi registrada, e aquela lembrança perde a carga emocional que mantinha o sintoma vivo. Quando o alvo é dor, entra o HypnoFlash, junto com estados de relaxamento profundo em que o próprio corpo dissolve essa sensação.</p>
-<p><strong>O que você leva.</strong> Uma frase construída com você durante a sessão, que continua reforçando a mudança toda vez que você a repete. A explicação clara de por que aquilo acontecia com você: a ligação entre o que apareceu na sessão e o sintoma que te trouxe, pra sua mente entender por que ele não precisa mais existir. E uma segunda sessão, três dias depois, em que a gente conversa pra confirmar que aquilo se resolveu e, se for preciso, reforça ali mesmo. Nos dias seguintes, a mente continua assentando o que foi trabalhado.</p>
-<p><strong>Investigação médica primeiro.</strong> Se o sintoma é físico e ainda não foi investigado clinicamente, esse é o primeiro passo, antes deste. O DVÄRA Reset trabalha a causa emocional de um sintoma, nunca no lugar da avaliação médica.</p>
-</details>
+<h4>Medicina a Seco</h4><p class="meta">Hipnoterapia, com o método da Omni Hypnosis</p>
+<p class="abre-s">Trauma mora no registro gravado lá atrás, que reage por você toda vez que a vida toca naquela ferida. É esse registro que a gente acessa.</p>
+<p>Medicina a Seco é o nome que eu dei ao trabalho de hipnoterapia do DVÄRA. É o acesso profundo que muita gente só conhece pelas medicinas da floresta, feito a seco, sem substância nenhuma.</p>
+<p><strong>Pra quem:</strong> traumas e padrões que se repetem há anos. E também questões pontuais, como um medo específico ou uma dor que o médico já investigou.</p>
+<p><strong>Como funciona:</strong> em hipnose, você volta à cena em que a reação foi gravada. Só que agora quem está ali também é a sua versão adulta, que acolhe a criança que passou por aquilo sem entender.</p>
+<p><strong>O que se busca:</strong> que a lembrança perca a carga emocional e a reação perca a força.</p>
 </article>
 <article class="proc com-foto" id="descida-para-si">
-<img src="assets/fotos/charlotte-tronco.webp" alt="Charlotte de olhos fechados, encostada numa árvore" width="720" height="898" loading="lazy"><div><h4>Descida para Si</h4><p class="meta">Meditação guiada</p>
-<p><strong>Pra quem:</strong> quem sente que o mesmo padrão continua dando o tom da vida, no trabalho, no amor, na forma de se tratar, e quer mudar a frequência de dentro, onde ele nasce.</p>
-<p><strong>O que se busca:</strong> reestruturar a frequência em que você vive por dentro. Quando o padrão interno muda, o externo acompanha: a forma de decidir, de se posicionar, de amar, de trabalhar. Amor-próprio, autoconfiança e poder pessoal deixam de depender do dia.</p>
-<details class="mais"><summary><span class="vm">Ver mais</span><span class="vn">Ver menos</span></summary>
-<p><strong>Como funciona:</strong> meditação guiada, sem hipnose, conduzida pela minha voz, com passos concretos pra sua semana depois de cada encontro.</p>
-<p>Você quer se fortalecer por dentro, sem hipnose? Todo mundo carrega trauma. A diferença é que umas pessoas sabem disso e outras não. Quem não sabe costuma ter razão ao dizer que não tem, porque o registro está numa camada que a consciência não alcança. O trauma aparece de outro jeito: na forma de lidar com o mundo, com as pessoas, consigo. Na atitude que se repete sem que a pessoa tenha decidido nada.</p>
-<p>A Descida para Si é esse caminho, pela meditação guiada, em que você desce até si com a minha voz como guia. A Descida é baixar a frequência da mente acelerada do dia a dia até um estado mais calmo e receptivo, onde dá pra se escutar de verdade. A partir dali, você aprende a manter essa frequência no cotidiano, mesmo diante do caos e dos desafios da vida. É isso que a Descida para Si constrói: raiz própria de sustentação. A situação que antes te tirava do eixo por dias continua acontecendo, mas passa por você sem te derrubar, porque você aprendeu a transmutar a frequência por dentro.</p>
-<p>O que se trabalha aqui: amor-próprio, autoconfiança, poder pessoal e a reconexão com a sua inocência, que não tem nada a ver com ingenuidade. Dá pra seguir de olhos abertos pra vida e, ainda assim, olhar pra ela sem as camadas que o medo foi colocando.</p>
-<p>É o caso de quem sente o chamado de trabalhar com o que ama e recua toda vez que chega a hora de decidir, porque as contas não esperam. Eu sei disso por experiência própria. O trabalho atual toma o tempo inteiro, e largar esse trabalho significa não ter como pagar o aluguel ou pôr comida na mesa. Aqui a gente monta junto uma estratégia de transição possível e, depois de cada meditação, os passos concretos pra sua semana. E eu sigo com você pra sustentar essa travessia. Porque sustentação se constrói por dentro, numa base sólida que nasce do entusiasmo, da vontade visceral, do desejo real de evolução.</p>
-</details></div>
+<img src="assets/fotos/charlotte-tronco.webp" alt="Charlotte de olhos fechados, encostada numa árvore" width="720" height="898" loading="lazy"><div><h4>Descida para Si</h4><p class="meta">Meditação guiada, sem hipnose</p>
+<p class="abre-s">O caos do dia a dia continua acontecendo. O que muda é você, que aprende a se escutar e a sustentar a sua frequência no meio dele.</p>
+<p><strong>Pra quem:</strong> quem quer se fortalecer por dentro e mudar a forma de decidir, de se posicionar, de amar, de trabalhar.</p>
+<p><strong>Como funciona:</strong> você medita com a minha voz como guia e sai de cada encontro com passos concretos pra sua semana.</p>
+<p><strong>O que se busca:</strong> amor-próprio, autoconfiança e poder pessoal que não dependem do dia.</p></div>
 </article>
-</div>
-
-<div class="estreito compromisso">
-<h3 class="subt">O meu compromisso com você</h3>
-<p>Trabalhar com a mente de alguém não é brincadeira, e eu levo isso com o peso que merece. Por isso existe uma coisa que eu posso te garantir: enquanto você estiver no seu processo comigo, eu não solto a sua mão. Eu te acompanho com acolhimento e firmeza na mesma medida: acolhimento, porque você não precisa de mais julgamento; firmeza, porque você não precisa de mais vitimismo. Se ficar claro que outro caminho te serve melhor, a gente muda de caminho junto.</p>
-<p>O que eu não faço é atravessar por você. A transmutação acontece dentro de você, no seu tempo, com a sua coragem de olhar. O que fica no escuro continua decidindo por você e se disfarça de destino. O que vem à luz vira escolha. Eu seguro a lanterna; o passo é seu.</p>
-<div class="acao"><a class="btn" href="/mapeamento?utm_source=pagina&amp;utm_content=compromisso">Fazer o Mapeamento Visceral gratuito</a></div>
-<p class="aviso">Hipnoterapia não substitui avaliação nem acompanhamento médico em curso.</p>
 </div>
 
 <h3 class="subt" id="avulsos">Atendimentos avulsos</h3>
-<div class="estreito"><p>Sem Panorama, sem pré-requisito. Você agenda direto.</p></div>
+<div class="estreito"><p>Não passam pela Panorama e não fazem parte dos dois caminhos. Você agenda direto.</p></div>
 <div class="procs">
 <article class="proc com-foto" id="expansao-a-seco">
  <img src="assets/fotos/charlotte-ceu-720.webp" alt="Charlotte olhando para o céu nublado à noite" width="720" height="980" loading="lazy">
  <div>
  <h4>Expansão a Seco</h4><p class="meta">R$ 222 · 1h30 · online ou presencial em Campinas</p>
- <p><strong>Pra quem:</strong> quem vive as medicinas da floresta ou está na jornada espiritual e quer preparo antes, escuta durante e direção depois; e quem precisa de acompanhamento pra organizar o que sente numa fase difícil.</p>
-<details class="mais"><summary><span class="vm">Ver mais</span><span class="vn">Ver menos</span></summary>
-<p><strong>Como funciona:</strong> escuta, em sessões de 1h30, sem hipnose e sem meditação, na frequência que você escolher.</p>
-<p><strong>O que se busca:</strong> clareza pra decidir no meio da turbulência, um lugar fixo dentro de você pra organizar o que sente e a capacidade de levar pro dia comum o que você já entendeu.</p>
-<p>Antes de uma cerimônia ou de uma imersão chegam os medos: de não voltar, de perder o controle na frente dos outros, de passar mal, de não aguentar. Depois, às vezes fica uma experiência que a pessoa não sabe onde colocar, ou a sensação de voltar ritual após ritual pro mesmo lugar. São sete anos de processos, onze medicinas diferentes e mais de trinta rituais na minha história, então eu conheço por dentro o que acontece num processo profundo e intenso. Na sessão, a gente faz a anamnese, tira as suas dúvidas, trabalha os medos que vêm antes e recolhe o que veio depois. Você chega com preparo e sai com direção pra levar o que se abriu pro dia comum.</p>
-<p>Cada um desses medos tem origem, e origem se escava, não se acalma com “confia no processo”. Isso vale pra primeira vez e pra quem já perdeu a conta das cerimônias. E pra quem volta sempre ao mesmo lugar, olhando pra mesma coisa que não dissolve, a pergunta que ninguém faz é outra: se você já sabe, por que continua acontecendo? É isso que a gente investiga junto.</p>
-<p>Serve também pra quem viveu uma expansão num retiro, num curso ou na própria fé e não sabe o que fazer com ela no dia a dia, e pra quem está passando por uma separação, uma mudança de cidade, um luto, e precisa de um chão contínuo, sem entrar em estado nenhum. Você traz o que aconteceu desde o nosso último encontro, a gente entende o que se abriu, ajusta o que precisa ser ajustado e vai transmutando até que a nova realidade vire hábito.</p>
-<p>Você marca quando precisa: semanal, quinzenal, mensal ou de vez em quando. O que envolve saúde e medicação continua sendo conversa com o seu médico e com a casa que conduz o ritual.</p>
-</details>
+ <p class="abre-s">Se você já sabe, por que continua acontecendo? É isso que a gente investiga junto.</p>
+ <p>Uma sessão de escuta, sem hipnose e sem meditação. Antes de uma cerimônia ou de uma imersão, a gente trabalha os medos: de não voltar, de perder o controle, de não aguentar. Depois, recolhe o que se abriu e encontra lugar pra isso na sua rotina.</p>
+ <p>Serve também pra quem atravessa uma separação, um luto ou uma mudança e precisa de chão. Você marca quando precisar.</p>
+ <p class="aviso">O que envolve saúde e medicação continua sendo conversa com o seu médico e com a casa que conduz o ritual.</p>
  <a class="btn sec" href="/expansao">Agendar Expansão a Seco</a>
  </div>
 </article>
 <article class="proc com-foto" id="espelho">
  <img src="assets/fotos/tarot-espelho-720.webp" alt="Tarô Zen de Osho, livro com o cubo de Metatron e defumador aceso sobre tecido vinho" width="720" height="818" loading="lazy">
  <div>
- <h4>Sessão Espelho</h4><p class="meta">R$ 333</p>
- <p>Uma leitura com o Tarô Zen de Osho, um atendimento místico, a consulta com a bruxa. São 40 minutos ao vivo, online ou presencial em Campinas, e a tiragem é feita na sua frente.</p>
-<details class="mais"><summary><span class="vm">Ver mais</span><span class="vn">Ver menos</span></summary>
-<p>O tarô tradicional costuma ser usado pra tentar saber o que vai acontecer. O Tarô Zen de Osho olha pro agora e funciona como um conselheiro. Ele parte de um princípio: o que acontece do lado de fora reflete o que você pensa e sente por dentro, mesmo quando você ainda não sabe nomear. Você não precisa chegar com uma pergunta pronta. A energia que você traz naquele momento conduz a tiragem, e as cartas mostram o que está acontecendo dentro de você, o que você está segurando e o que já está pronto pra mudar.</p>
-<p>Pra quem não quer entrar em processo agora, mas precisa de um conselho pro momento que está vivendo: uma decisão que você vem adiando, um relacionamento que você não consegue ler, um momento que pede direção. Você me conta o que está atravessando, eu me conecto com o seu campo e é a sua energia naquele momento que conduz a tiragem. Leio pra você cada carta, a gente conversa, e eu levo a fundo o que elas revelam sobre a sua vida, os seus padrões, o seu agora. Junto vêm as orientações práticas, com ervas, banhos, conselhos e ajustes de rotina pensados pro que apareceu, e um primeiro movimento, dentro do que cabe na sua vida, pra você começar a mudar o que as cartas mostraram. Em até 24 horas depois do atendimento, chega no seu e-mail a leitura completa em PDF, feita só pra você: eu junto as cartas num conselho escrito a partir do que se mostrou na leitura.</p>
-<p>E a sua vela da Chama da Serpente, o meu ateliê de velas ritualísticas. Cada vela é moldada à mão, uma de cada vez, em cera de abelha 100% natural. A sua só começa depois da nossa sessão: eu faço a minha limpeza, defumo o espaço, me conecto de novo com o seu campo e monto a vela com as ervas, as especiarias e os cristais que apareceram nas suas cartas. Ela sai imantada com a direção que a leitura trouxe e chega na sua casa com frete incluso. Cada vez que você acende, volta ao conselho das cartas e ao primeiro movimento que a gente definiu. Sozinha, uma vela da Chama da Serpente sai por R$ 166. Na Sessão Espelho, ela já vem incluída.</p>
-</details>
+ <h4>Sessão Espelho</h4><p class="meta">R$ 333 · 40 minutos ao vivo · online ou presencial em Campinas</p>
+ <p class="abre-s">Um atendimento místico, a consulta com a bruxa.</p>
+ <p>Uma leitura com o Tarô Zen de Osho, que olha pro agora e funciona como um conselheiro. Você não precisa chegar com uma pergunta pronta: a energia que você traz conduz a tiragem, e as cartas mostram o que você está segurando e o que já está pronto pra mudar.</p>
+ <p>Você sai com orientações práticas, com ervas, banhos e ajustes de rotina, e recebe no <span style="white-space:nowrap">e-mail</span>, em até 24 horas, a leitura completa em PDF. Depois eu faço a sua vela da Chama da Serpente, a partir do que apareceu nas cartas. Ela já vem incluída, com frete.</p>
  <a class="btn sec" href="/espelho">Agendar Sessão Espelho</a>
  </div>
 </article>
 <article class="proc com-foto" id="velas">
  <img src="assets/fotos/charlotte-vela-720.webp" alt="Charlotte segurando uma vela ritualística acesa" width="720" height="898" loading="lazy">
  <div>
- <h4>Velas ritualísticas</h4><p class="meta">R$ 166 · frete incluso · sob encomenda · produção em 1 a 3 dias, mais o prazo de entrega pra sua cidade<br>A Chama da Serpente · <a href="https://instagram.com/chamadaserpente" target="_blank" rel="noopener">@chamadaserpente</a></p>
- <p>Tem dias em que você sai de casa centrada e volta drenada: um ambiente de trabalho pesado, uma conversa que suga, uma casa em conflito, uma fase em que tudo puxa você pra fora de si. A vela ritualística existe pra esses dias. Ela vira o seu ponto de recolhimento. Cada vez que você acende, a chama te devolve à intenção que foi colocada nela, e você volta pro seu eixo antes de reagir ao que está em volta. É uma proteção que você sente na rotina, num gesto que cabe em dois minutos.</p>
-<details class="mais"><summary><span class="vm">Ver mais</span><span class="vn">Ver menos</span></summary>
-<p>Cada vela é 100% natural, de cera de abelha, moldada e imantada à mão, uma de cada vez. Antes de começar, eu faço a minha própria limpeza e a defumação do ambiente e dos objetos. Depois me conecto com o seu campo e sinto o que a sua vela pede: as ervas, as especiarias, os cristais, a cor, o formato. Não existem duas iguais.</p>
-<p>Você me conta o momento que está vivendo e a sua intenção: proteção, um ciclo que precisa fechar, um começo que pede coragem, clareza pra uma decisão, poder pessoal, amor-próprio, saúde, amor, abundância, tirar o peso que ficou no ambiente e chamar o que te faz bem. A sua vela é feita pra essa intenção, sob encomenda.</p>
-</details>
+ <h4>Velas ritualísticas</h4><p class="meta">R$ 166 · frete incluso · Chama da Serpente, <a href="https://instagram.com/chamadaserpente" target="_blank" rel="noopener">@chamadaserpente</a></p>
+ <p class="abre-s">Tem dias em que você sai de casa centrada e volta drenada. A vela ritualística existe pra esses dias.</p>
+ <p>Cada vez que você acende, a chama te devolve à intenção que foi colocada nela: proteção, um ciclo que precisa fechar, coragem pra começar, clareza, amor, abundância.</p>
+ <p>Você me conta o momento que está vivendo, eu me conecto com o seu campo e moldo a sua à mão, em cera de abelha 100% natural, com as ervas, as especiarias e os cristais que ela pede. Não existem duas iguais.</p>
+ <p class="aviso">Sob encomenda: produção em 1 a 3 dias, mais o prazo de entrega pra sua cidade.</p>
  <a class="btn sec" href="https://wa.me/5519989278989?text=Ol%C3%A1%2C%20Charlotte.%20Gostaria%20de%20encomendar%20uma%20vela." target="_blank" rel="noopener">Encomendar Vela</a>
  </div>
 </article>
@@ -501,22 +448,23 @@ footer .peq{font-size:.85rem}
 
 <div class="estreito imersoes" id="imersoes">
 <h3 class="subt">Tornar-se Medicina Viva: imersões e comunidade</h3>
-<p>Aqui você aprende a conduzir o próprio processo.</p>
-<details class="mais"><summary><span class="vm">Ver mais</span><span class="vn">Ver menos</span></summary>
-<p>Existem capacidades da mente que quase ninguém desenvolve porque ninguém ensinou que elas podiam ser treinadas: transmutar a própria realidade, criar formas de pensamento novas, sustentar isso no dia a dia comum. É aqui que moram os saltos que apareceram ao longo desta página: direcionar a sua energia pro que você quer, alimentar o pensamento que cria em vez do que trava, sustentar o que se abriu pra que ele se expanda. Na prática, é aprender a perceber o pensamento que te sabota no momento em que ele chega, trocar por outro que te move, e repetir isso até virar o seu jeito natural de pensar. O que eu faço nas meditações guiadas da Descida para Si, você aprende por dentro, com os fundamentos, até conseguir conduzir o seu próprio processo.</p>
-<p>Existe muito mais motivo pra agradecer do que pra pedir. E, quando for pedir, existe um jeito. Quem cria é o sentir: pedir do jeito certo é sentir o que você quer como se já fosse seu, com o prazer de quem já recebeu. Às vezes você sente com todas as forças e, numa camada que a consciência não alcança, mora um registro herdado, como a crença de que dinheiro é sinônimo de esforço. Por isso dá pra querer muito e continuar no mesmo lugar. Nas imersões, você vai aprender a sentir desse jeito e a transmutar esses registros.</p>
-<p>As imersões estão sendo preparadas: dias inteiros de aprendizado, em grupos de até seis pessoas ou individuais, online ou presencial em Campinas. Elas não vão exigir Panorama: você vai poder entrar direto. As primeiras datas saem antes no canal do DVÄRA.</p>
-</details>
-<p>Existe um canal do DVÄRA no WhatsApp onde eu solto o que não cabe aqui: conteúdo que não vai pro site, datas das imersões e dos workshops, online e presenciais, antes de qualquer outro lugar, com condições especiais e vagas abertas antes de todo mundo. É onde eu falo de perto com quem caminha junto com o projeto.</p>
+<p>Existe muito mais motivo pra agradecer do que pra pedir. E, quando for pedir, existe um jeito: sentir o que você quer como se já fosse seu, com o prazer de quem já recebeu.</p>
+<p>Nas imersões, você aprende a conduzir o próprio processo: perceber o pensamento que te sabota no momento em que ele chega, trocar por outro que te move e repetir até isso virar o seu jeito natural de pensar.</p>
+<p>Elas estão sendo preparadas, em grupos de até seis pessoas ou individuais, online ou presencial em Campinas, e não vão exigir a Panorama. As primeiras datas saem antes no canal do DVÄRA no WhatsApp, onde eu também solto o que não cabe aqui.</p>
 <a class="btn sec" href="https://whatsapp.com/channel/0029VbEGAVv4o7qHgGaSmh0U" target="_blank" rel="noopener">Seguir o canal</a>
 </div>
 </section>
 
-<section class="bloco" id="duvidas">
+<section class="bloco" id="garantia">
 <h2>O que eu garanto é verdade: se um caminho não for pra você, eu digo.</h2>
-<p>O mercado adora prometer transformação garantida em sete dias. Eu não vou fazer isso, porque seria vender ilusão, e ilusão é justamente o que o DVÄRA desintegra. Se eu perceber que um caminho não é pra você agora, eu te mostro o que faz sentido pro seu momento.</p>
-<h3 class="subt">As perguntas que você está fazendo em silêncio</h3>
-<div class="faqs"><details class="faq"><summary>Já tentei terapia de vários tipos, constelação, cerimônias, rituais, cursos de desenvolvimento mental, estudos. Por que isso seria diferente?</summary><p>Porque cada prática alcança uma parte, e nenhuma sozinha alcança o todo. Você fica no meio, expandindo de um lado, sabotando do outro, tratando mente, corpo, fé e alma como se fossem departamentos separados. O padrão automático mora num lugar mais fundo do que tudo isso, e é ele que decide como você reage no calor do momento. Por isso é comum o que se abriu não chegar ao dia a dia. O DVÄRA opera nesse intervalo, por caminhos diferentes pra cada pessoa: a hipnose que vai até o registro onde o padrão mora, a meditação que ensina a sustentar uma frequência nova, a escuta que acompanha e elabora estratégias junto com você até a mudança virar hábito cotidiano.</p></details><details class="faq"><summary>E se eu não quiser hipnose?</summary><p>Você não precisa. Na Panorama, o teste de imersão pode ser feito com meditação guiada, e a Descida para Si, um dos caminhos que pode sair dali, não usa hipnose. A Expansão a Seco e a Sessão Espelho, que você agenda direto, também não. Ninguém entra num estado que não escolheu.</p></details><details class="faq"><summary>Qual a diferença entre hipnose e meditação guiada?</summary><p>Nas duas você entra num estado mais calmo e receptivo, com a minha voz conduzindo. A diferença está no que acontece dentro desse estado. Na hipnose da Medicina a Seco, a atenção vai até o registro onde o padrão nasceu, e é ali que a gente trabalha a causa: a lembrança perde a carga emocional e ganha um significado novo. Na meditação guiada da Descida para Si, o foco é o agora: você aprende a baixar a frequência da mente acelerada, a se escutar e a sustentar esse estado no dia a dia. Uma vai até a raiz do que te prende. A outra constrói raiz pra você se sustentar. E se você não souber qual é a sua, é pra isso que existe a Panorama.</p></details><details class="faq"><summary>Preciso ter alguma prática espiritual?</summary><p>Não. O DVÄRA atende quem vive processos espirituais profundos, quem segue uma religião, quem estuda a própria mente e quem nunca fez nada disso, e só reconhece um fato: o automático existe, e entender não bastou pra mudá-lo. O cuidado é o mesmo. A linguagem se adapta a você.</p></details><details class="faq"><summary>Vou perder o controle na hipnose?</summary><p>Não. Toda hipnose é auto-hipnose: você permanece consciente, ouvindo tudo, no comando o tempo todo, e nada acontece contra a sua vontade. O que existe de verdade é o contrário do mito: na hipnose você recupera um comando que o automático vinha exercendo por você.</p></details><details class="faq"><summary>A hipnose serve pra qualquer pessoa?</summary><p>Pra quase todo mundo. A exceção é quadro de psicose, como esquizofrenia ou um surto ativo: aí o primeiro cuidado é médico. Qualquer outra condição de saúde entra na sua ficha antes da sessão, pra eu adaptar a condução.</p></details><details class="faq"><summary>O que eu conto fica entre nós?</summary><p>Fica. A sessão, as suas respostas do Mapeamento e a sua ficha não são compartilhadas com ninguém.</p></details><details class="faq"><summary>Atende menores de idade?</summary><p>A partir de 16 anos, com autorização por escrito do responsável.</p></details><details class="faq"><summary>Quanto custa a Panorama?</summary><p>O valor aparece no fim do Mapeamento, junto com a agenda. O Mapeamento é gratuito, leva poucos minutos, e é por ele que eu chego na sessão já conhecendo as suas respostas.</p></details><details class="faq"><summary>Como eu pago?</summary><p>Pix ou cartão em até 12 vezes, pela Ticto. Na Panorama, o pagamento abre logo depois de você escolher o dia e o horário na agenda. Na Expansão a Seco e na Sessão Espelho, a gente combina o horário pelo WhatsApp e eu te mando o link de pagamento.</p></details><details class="faq" id="remarcar"><summary>Posso remarcar ou cancelar?</summary><p>Você pode remarcar a Panorama até 2 vezes, com pelo menos 24 horas de antecedência. Se desistir em até 7 dias depois da compra, antes da sessão, o valor volta inteiro. Falta sem aviso com 24 horas de antecedência conta como sessão realizada.</p></details><details class="faq"><summary>Online funciona igual ao presencial?</summary><p>O protocolo é o mesmo nos dois formatos. A hipnose acontece pela sua atenção e pela condução da minha voz, e isso chega por vídeo do mesmo jeito que chega no presencial. A meditação guiada e a escuta também. Pra sessão online, você só precisa de um lugar silencioso onde ninguém te interrompa, fone de ouvido e uma conexão estável. Ninguém fica preso em hipnose. Se a conexão cair, você simplesmente volta ao seu estado normal, como quem abre os olhos depois de um descanso. E, caso aconteça, a gente remarca e recomeça.</p></details><details class="faq"><summary>Quantas sessões até eu ver resultado?</summary><p>Depende do caminho, e é na Panorama que ele se define. O DVÄRA Reset foi feito pra resolver na primeira sessão, com retorno em três dias. Todos os caminhos têm o mesmo objetivo: que um dia você não precise mais de mim.</p></details></div>
+<p>O mercado adora prometer transformação garantida em sete dias. Isso é ilusão, e ilusão é justamente o que o DVÄRA desintegra.</p>
+<p><strong>O meu compromisso com você é este:</strong> enquanto você estiver no seu processo comigo, eu não solto a sua mão. Depois de cada encontro, eu quero saber se o movimento aconteceu e o que travou. Eu te acompanho com acolhimento e firmeza na mesma medida: acolhimento, porque você não precisa de mais julgamento; firmeza, porque você não precisa de mais vitimismo.</p>
+<p>O que eu não faço é atravessar por você. A transmutação acontece dentro de você, no seu tempo, com a sua coragem de olhar. O que fica no escuro continua decidindo por você e se disfarça de destino. O que vem à luz vira escolha. Eu seguro a lanterna; o passo é seu.</p>
+<div class="acao"><a class="btn" href="/mapeamento?utm_source=pagina&amp;utm_content=compromisso">Fazer o Mapeamento Visceral gratuito</a></div>
+<p class="aviso">Hipnoterapia não substitui avaliação nem acompanhamento médico em curso.</p>
+
+<h3 class="subt" id="duvidas">As perguntas que você está fazendo em silêncio</h3>
+<div class="faqs"><details class="faq"><summary>Já tentei terapia, cerimônias, rituais e cursos. Por que isso seria diferente?</summary><p>Porque aqui o trabalho começa onde quase tudo para: no que você faz com o que se abriu. A hipnoterapia vai até o registro em que o padrão foi gravado. A meditação guiada te ensina a sustentar um estado novo. E eu te acompanho na rotina, que é onde a mudança vira hábito.</p></details><details class="faq"><summary>E se eu não quiser hipnose?</summary><p>Você não precisa. Na Panorama, você pode experimentar a meditação guiada, e a Descida para Si é toda feita sem hipnose. A Expansão a Seco e a Sessão Espelho também.</p></details><details class="faq"><summary>Qual a diferença entre hipnose e meditação guiada?</summary><p>Na hipnose, a atenção vai até a cena em que o padrão nasceu, pra ela perder a carga emocional. Na meditação guiada, o foco é o agora: você aprende a desacelerar a mente, a se escutar e a levar esse estado pra rotina. Se você não souber qual é a sua, é pra isso que existe a Panorama.</p></details><details class="faq"><summary>Vou perder o controle na hipnose?</summary><p>Não. Quem entra no estado é você, e eu só conduzo. Você ouve tudo, fica no comando e pode abrir os olhos quando quiser. Ninguém faz o que não quer nem conta o que não quer contar. E, em geral, você se lembra de tudo depois.</p></details><details class="faq"><summary>A hipnose serve pra qualquer pessoa?</summary><p>Pra quase todo mundo. A exceção é quadro de psicose, como esquizofrenia ou um surto ativo: aí o primeiro cuidado é médico. Qualquer outra condição de saúde entra na sua ficha antes da sessão, pra eu adaptar a condução.</p></details><details class="faq"><summary>Preciso parar algum tratamento ou remédio?</summary><p>Não. O DVÄRA caminha em paralelo com o seu acompanhamento médico e psicológico, e nenhuma medicação deve mudar sem orientação do seu médico.</p></details><details class="faq"><summary>Preciso ter alguma prática espiritual?</summary><p>Não. O cuidado é o mesmo pra quem vive processos espirituais profundos, segue uma religião, estuda a própria mente ou nunca fez nada disso. A linguagem se adapta a você.</p></details><details class="faq"><summary>Quantas sessões até eu ver resultado?</summary><p>Depende do seu caso, e a gente define isso junto depois da Panorama. Eu não prometo prazo.</p></details><details class="faq"><summary>Online funciona igual ao presencial?</summary><p>Sim, o protocolo é o mesmo. O que conduz é a minha voz e a sua atenção, e isso chega por vídeo. Você só precisa de um lugar silencioso, fone de ouvido e uma conexão estável. Ninguém fica preso em hipnose: se a conexão cair, você volta ao seu estado normal, como quem abre os olhos depois de um descanso, e a gente recomeça.</p></details><details class="faq"><summary>O que eu conto fica entre nós?</summary><p>Fica. A sessão, as suas respostas do Mapeamento e a sua ficha não são compartilhadas com ninguém.</p></details><details class="faq"><summary>Atende menores de idade?</summary><p>A partir de 16 anos, com autorização por escrito do responsável.</p></details><details class="faq"><summary>Quanto custa a Panorama?</summary><p>R$ 222. Quem faz o Mapeamento, que é gratuito, e agenda ali mesmo, no fim dele, paga R$ 177.</p></details><details class="faq"><summary>Como eu pago?</summary><p>Pix ou cartão em até 12 vezes, pela Ticto. Na Panorama, o pagamento abre logo depois de você escolher o dia e o horário. Na Expansão a Seco e na Sessão Espelho, a gente combina o horário pelo WhatsApp e eu te mando o link de pagamento.</p></details><details class="faq"><summary>Posso remarcar ou cancelar?</summary><p>Você pode remarcar a Panorama até 2 vezes, com pelo menos 24 horas de antecedência. Se desistir em até 7 dias depois da compra, antes da sessão, o valor volta inteiro. Falta sem aviso com 24 horas de antecedência conta como sessão realizada.</p></details></div>
 </section>
 
 <section id="final">
@@ -733,7 +681,7 @@ rolar();
 
 // Barra de atalhos e botão fixo: aparecem depois do topo e o botão some quando o convite final está na tela
 const barra=document.getElementById('atalhos'), fixo=document.getElementById('fixo'), fim=document.getElementById('final');
-const botoes=[...document.querySelectorAll('a.btn[href^="/mapeamento"]')].filter(a=>!fixo.contains(a)); // dois botões iguais nunca aparecem juntos
+const botoes=[...document.querySelectorAll('a.btn[href^="/mapeamento"]')].filter(a=>!fixo.contains(a) && !/[?&]agendar/.test(a.getAttribute('href'))); // dois botões iguais nunca aparecem juntos
 const links=[...barra.querySelectorAll('nav a')], alvos=links.map(a=>document.querySelector(a.getAttribute('href')));
 function estado(){
  const passou = scrollY > topo.offsetHeight*.8;
@@ -769,6 +717,7 @@ function marcar(nome){ try{ if(window.clarity) window.clarity('event',nome); }ca
 document.addEventListener('click',ev=>{
  const a=ev.target.closest('a,button,summary'); if(!a) return;
  const h=a.getAttribute('href')||'';
+ if(/[?&]agendar/.test(h)) return marcar('agendar_panorama');
  const m=h.match(/utm_content=([a-z]+)/); if(m) return marcar('mapeamento_'+m[1]);
  if(/wa\.me/.test(h)) return marcar(a.closest('.credito')?'charkali_whatsapp':(/vela/i.test(a.textContent)?'encomendar_vela':'whatsapp'));
  if(/whatsapp\.com\/channel/.test(h)) return marcar('canal');
@@ -789,7 +738,6 @@ document.addEventListener('click',ev=>{
     var a=e.target.closest && e.target.closest('a[href^="#"]'); if(!a) return;
     var id=a.getAttribute('href').slice(1), alvo=id?document.getElementById(id):null;
     e.preventDefault();
-    if(alvo && alvo.tagName==='DETAILS') alvo.open=true;
     if(alvo) alvo.scrollIntoView({block:'start'}); else window.scrollTo(0,0);
     limpar();
   });
