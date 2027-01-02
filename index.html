@@ -22,7 +22,8 @@
 /* Paleta oficial DVÄRA: preto, consciência, mineral, kali, prata, branco. A luz do aquário usa versões acesas das três cores. */
 :root{color-scheme:dark;--preto:#000;--consc:#0b1d3a;--mineral:#043927;--kali:#280b0b;--prata:#a7a9ac;--branco:#fff;--titulo:#efece7;--texto:#e6e6e8;--mono:'Intel One Mono',ui-monospace,Menlo,monospace;--sans:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif}
 *{box-sizing:border-box;min-width:0}
-html,body{overscroll-behavior-y:contain} /* desliga o puxar para atualizar: no celular ele cobria o efeito da poeira */
+/* Android: desliga o puxar para atualizar, que cobria o efeito da poeira. No iPhone fica o comportamento normal do aparelho */
+@supports not (-webkit-touch-callout:none){html,body{overscroll-behavior-y:contain}}
 html{scroll-padding-top:72px;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--preto);color:var(--texto);font:18px/1.65 var(--sans);overflow-x:clip}
 a{color:inherit}
@@ -692,9 +693,9 @@ function rolar(){
  pend=false;
  const max=document.documentElement.scrollHeight-innerHeight, p=max>0?scrollY/max:0;
  fundo.style.setProperty('--y',(10+p*70)+'%');
- neb.style.opacity=Math.max(0,1-scrollY/(innerHeight*.9));
+ neb.style.opacity=Math.max(0,Math.min(1,1-(scrollY-(window.dvFolga||0))/(innerHeight*.9)));
  marca.style.setProperty('--p',(p*100)+'%');
- topoP.definir(Math.max(0,Math.min(1,scrollY/(innerHeight*1.7))));
+ topoP.definir(Math.max(0,Math.min(1,(scrollY-(window.dvFolga||0))/(innerHeight*1.7))));
  const r=foto.getBoundingClientRect();
  b.definir(Math.max(0,Math.min(1,(r.top-innerHeight*.30)/(innerHeight*.85))));
 }
@@ -785,5 +786,6 @@ document.addEventListener('click',ev=>{
   if(logo&&!logo.complete) logo.addEventListener('load',centrar);
 })();
 </script>
+<script src="/assets/topo-ios.js" defer></script>
 </body>
 </html>
