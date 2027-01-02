@@ -22,6 +22,7 @@
 /* Paleta oficial DVÄRA: preto, consciência, mineral, kali, prata, branco. A luz do aquário usa versões acesas das três cores. */
 :root{color-scheme:dark;--preto:#000;--consc:#0b1d3a;--mineral:#043927;--kali:#280b0b;--prata:#a7a9ac;--branco:#fff;--titulo:#efece7;--texto:#e6e6e8;--mono:'Intel One Mono',ui-monospace,Menlo,monospace;--sans:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif}
 *{box-sizing:border-box;min-width:0}
+html,body{overscroll-behavior-y:contain} /* desliga o puxar para atualizar: no celular ele cobria o efeito da poeira */
 html{scroll-padding-top:72px;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--preto);color:var(--texto);font:18px/1.65 var(--sans);overflow-x:clip}
 a{color:inherit}
@@ -71,7 +72,7 @@ main{position:relative}
 @keyframes nebula{to{transform:translate(-2.5%,1.5%) scale(1.06)}}
 #topo>header,.heroi{position:relative}
 #topo>header{display:flex;justify-content:center}
-#topo>header img{height:clamp(30px,8vw,40px);width:auto}
+#topo>header img{height:clamp(36px,min(12.5vw,7.4svh),62px);width:auto}
 #poeira{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;pointer-events:none}
 .heroi{display:grid;align-content:center;gap:clamp(14px,2.4vh,24px);max-width:1240px;width:100%;margin:0 auto}
 .retrato{position:relative;width:min(92vw,calc(50svh * .8127),540px);aspect-ratio:820/1009;margin:0 auto -34px;touch-action:pan-y}
@@ -103,7 +104,7 @@ h1{text-shadow:0 2px 24px rgba(0,0,0,.55)}
 </section>
 
 <style>
-.leitura{max-width:38em;margin:0 auto;padding:clamp(40px,9vh,96px) max(6vw,22px) 0}
+.leitura{max-width:calc(684px + 2*max(6vw,22px));margin:0 auto;padding:clamp(40px,9vh,96px) max(6vw,22px) 0}
 .leitura p{margin:0 0 1.2em}
 .leitura .abre{font:700 clamp(1.25rem,4.4vw,1.45rem)/1.3 var(--mono);color:var(--titulo);letter-spacing:-.01em}
 .leitura .fecho{color:var(--branco);font-weight:500}
@@ -142,7 +143,7 @@ h1{text-shadow:0 2px 24px rgba(0,0,0,.55)}
 @media (min-width:1020px){#fixo::before{display:none}#fixo{left:auto;right:28px;bottom:auto;top:7px;z-index:30;transform:translateY(-180%);width:auto}#fixo.on{transform:none}#fixo .btn{width:auto;min-height:36px;padding:8px 16px;font-size:.68rem;box-shadow:none}#atalhos nav{-webkit-mask-image:none;mask-image:none}}
 
 /* Leitura dos blocos */
-.bloco{max-width:38em;margin:0 auto;padding:clamp(56px,12vh,128px) max(6vw,22px) 0}
+.bloco{max-width:calc(684px + 2*max(6vw,22px));margin:0 auto;padding:clamp(56px,12vh,128px) max(6vw,22px) 0}
 .bloco.largo{max-width:1180px}
 .estreito{max-width:684px;margin-left:auto;margin-right:auto}
 .bloco p,.bio p{margin:0 0 1.15em}
@@ -187,7 +188,7 @@ a.discreto{text-decoration:underline;text-decoration-color:rgba(167,169,172,.55)
 #teste-segue{scroll-margin-top:90px}
 
 .ganhos{list-style:none;margin:0;padding:0;display:grid}
-.ganhos li{position:relative;padding:22px 4px}
+.ganhos li{position:relative;padding:22px 0}
 .ganhos li::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(167,169,172,.3),transparent)}
 .ganhos h3{font:700 1rem/1.3 var(--mono);color:var(--titulo);margin:0 0 .45em}
 .ganhos p{margin:0;font-size:.98rem}
@@ -224,7 +225,7 @@ a.discreto{text-decoration:underline;text-decoration-color:rgba(167,169,172,.55)
 .meta{color:var(--prata);font-size:.95rem;margin:0 0 1.2em}
 .meta a{color:var(--prata)}
 .procs{display:grid;gap:14px;margin:1.6em 0 0;grid-template-columns:1fr}
-.proc{width:100%;max-width:760px;margin-inline:auto;box-sizing:border-box}
+.proc{width:100%;max-width:684px;margin-inline:auto;box-sizing:border-box}
 /* card com foto: lado a lado quando cabe (foto à esquerda, texto à direita), um embaixo do outro no celular */
 .proc.com-foto{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));align-items:center}
 .proc{padding:26px;position:relative;isolation:isolate;scroll-margin-top:70px}
@@ -243,7 +244,9 @@ a.discreto{text-decoration:underline;text-decoration-color:rgba(167,169,172,.55)
 .compromisso{margin-top:1em}
 .aviso{font-size:.85rem;color:#8d8f93}
 .proc .aviso{font-size:.88rem}
-.proc:not(.com-foto){max-width:736px}
+.proc:not(.com-foto){padding-inline:0}
+.proc.com-foto>div{padding:22px 0 26px 26px}
+@media (max-width:699px){.proc.com-foto>div{padding:22px 0 26px}}
 .ficha strong{color:var(--branco);font:700 1.05rem/1 var(--mono)}
 .dica{font-size:.92rem;margin:0 0 2em!important}
 .proc .abre-s{font-size:1.06rem;color:var(--titulo);font-weight:500}
@@ -261,8 +264,8 @@ a.discreto{text-decoration:underline;text-decoration-color:rgba(167,169,172,.55)
 .faq p{margin:0 0 20px;font-size:.98rem}
 
 /* Convite final e rodapé */
-#final{max-width:38em;margin:clamp(88px,16vh,180px) auto 0;padding:0 max(6vw,22px)}
-.final-txt{max-width:36em;padding-bottom:12px}
+#final{max-width:calc(684px + 2*max(6vw,22px));margin:clamp(88px,16vh,180px) auto 0;padding:0 max(6vw,22px)}
+.final-txt{max-width:none;padding-bottom:12px}
 .final-txt .btn{margin-top:.8em}
 footer{max-width:1180px;margin:0 auto;padding:clamp(34px,5vh,48px) max(6vw,22px) calc(110px + env(safe-area-inset-bottom));text-align:center;color:#8d8f93}
 footer img{height:22px;width:auto;opacity:.8}
@@ -275,7 +278,7 @@ footer .peq{font-size:.85rem}
 .credito p{margin:.25em 0}
 .credito strong{color:#b9bbbe;font-weight:500}
 .credito .cred-b{display:flex;justify-content:center;gap:10px;margin-top:1.1em}
-.credito .marca{font-size:.8rem;min-height:40px;padding:6px 18px;color:#c9cbce}
+.credito .marca{font-size:.8rem;min-height:40px;min-width:112px;justify-content:center;text-align:center;padding:6px 18px;color:#c9cbce}
 .credito .marca::before{display:none}
 </style>
 <section class="bloco" id="padrao">
