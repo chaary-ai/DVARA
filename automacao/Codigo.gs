@@ -926,7 +926,7 @@ function enviarSeguimentos_() {
 function enviarSeguimento_(x, qual) {
   const primeiro = String(x.nome || '').split(' ')[0];
   const botao = '<p><a href="' + SITE_URL + '/mapeamento?agendar" style="background:' + COR_BOTAO + ';color:#fff;padding:14px 22px;text-decoration:none;display:inline-block;font-weight:bold;letter-spacing:.06em">AGENDAR A SESSÃO PANORAMA</a></p>';
-  const botaoCupom = '<p><a href="' + SITE_URL + '/mapeamento?agendar&c=eumeescolho" style="background:' + COR_BOTAO + ';color:#fff;padding:14px 22px;text-decoration:none;display:inline-block;font-weight:bold;letter-spacing:.06em">AGENDAR COM A CONDIÇÃO DE R$ 177</a></p>';
+  const botaoCupom = '<p><a href="' + SITE_URL + '/mapeamento?agendar&c=eumeescolho" style="background:' + COR_BOTAO + ';color:#fff;padding:14px 22px;text-decoration:none;display:inline-block;font-weight:bold;letter-spacing:.06em">EU ME ESCOLHO: AGENDAR POR R$ 177</a></p>';
   const whats = '<p>Se ficou alguma dúvida, me chama no <a href="https://wa.me/' + WHATS_CHARLOTTE + '?text=' +
     encodeURIComponent('Olá, Charlotte. Fiz o Mapeamento Visceral e fiquei com uma dúvida.') + '">WhatsApp</a>.</p>';
   const sair = '<p style="font-size:13px;color:#777">Se não quiser receber mais e-mails como este, <a href="' + linkSair_(x.email) + '" style="color:#777">toque aqui</a>.</p>';
@@ -936,13 +936,13 @@ function enviarSeguimento_(x, qual) {
     miolo =
       (x.frase ? '<p>Ontem, no Mapeamento, você escreveu: "' + esc_(x.frase) + '".' + (x.emocao ? ' E deu nome ao que sente: "' + esc_(x.emocao) + '".' : '') + '</p>' : '<p>Ontem você fez o Mapeamento Visceral.</p>') +
       '<p>Vale reler isso hoje, com um dia de distância. O que incomoda de forma desproporcional quase sempre aponta pra um registro antigo, e ele continua decidindo por você até alguém olhar pra ele.</p>' +
-      '<p>É isso que a gente faz na Sessão Panorama: olhar junto pra esse padrão, entender de onde ele vem e sentir, na experiência, como ele pode se desfazer. Eu já li as suas respostas.</p>';
+      '<p>É isso que a gente faz na Sessão Panorama: olhar junto pra esse padrão, entender de onde ele vem e sentir, na experiência, como ele pode se desfazer. Antes da nossa sessão, eu leio tudo o que você respondeu.</p>';
   } else {
-    assunto = 'Três dias depois do seu Mapeamento';
+    assunto = 'A sua escolha ficou pela metade';
     miolo =
-      '<p>Faz três dias que você viu o seu ' + esc_(x.resultado && /^Filtro/.test(x.resultado) ? x.resultado : 'Filtro') + '. Depois de ver, fica difícil não ver: talvez você já tenha reparado nele em ação desde então.</p>' +
-      '<p>Entender é o primeiro passo. O que muda o padrão é ir até onde ele foi gravado, e é pra isso que existe a Panorama: 1h50, online ou presencial em Campinas, com um teste de imersão pra você sentir na experiência antes de decidir qualquer processo.</p>' +
-      '<p>Quando você fechou a página, o valor da Panorama voltou pra R$ 222. Mas eu não quero que o valor seja o que te separa desse passo. Por isso eu liberei pra você a condição de R$ 177, uma vez só. Ela se chama EUMEESCOLHO e já vem aplicada no botão abaixo.</p>';
+      '<p>Faz três dias que você viu o seu ' + esc_(x.resultado && /^Filtro/.test(x.resultado) ? x.resultado : 'Filtro') + ', e a sua Sessão Panorama ficou pendente. Talvez você já tenha reparado nele em ação desde então.</p>' +
+      '<p>Ver é o primeiro passo. O segundo é se escolher, mesmo com o automático dizendo que pode ficar pra depois.</p>' +
+      '<p>Pra te apoiar nesse passo, eu liberei pra você a condição EUMEESCOLHO: a Panorama sai por R$ 177 em vez de R$ 222. Ela já vem aplicada no botão.</p>';
   }
   const html = '<div style="max-width:600px;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.6;color:#1a1a1a">' +
     '<p>Oi, ' + esc_(primeiro) + '.</p>' + miolo + (qual === 2 ? botaoCupom : botao) +
